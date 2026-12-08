@@ -3,12 +3,26 @@
  * LocalBusinessSchema.astro — Datos estructurados del negocio (JSON-LD) para Google y buscadores con IA.
  * Todo sale de site.ts. Validar en: https://search.google.com/test/rich-results
  * Se incluye automáticamente en BaseLayout.
+ * Kit belleza: si schemaType es 'Organization' (marca sin local, como Glossy) solo se
+ * publican nombre, web, email y redes; sin dirección ni horario.
  */
 import { site } from '../config/site';
 
 const sameAs = Object.values(site.social).filter(Boolean);
+const isBrand = (site.schemaType as string) === 'Organization';
 
-const schema = {
+const brandSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'Organization',
+  name: site.name,
+  description: site.description,
+  url: site.url,
+  logo: new URL('/favicon.svg', site.url).toString(),
+  email: site.contact.email,
+  ...(sameAs.length > 0 ? { sameAs } : {}),
+};
+
+const localSchema = {
   '@context': 'https://schema.org',
   '@type': site.schemaType,
   name: site.name,
@@ -41,4 +55,4 @@ const schema = {
 };
 ---
 
-<script type="application/ld+json" set:html={JSON.stringify(schema)} />
+<script type="application/ld+json" set:html={JSON.stringify(isBrand ? brandSchema : localSchema)} />

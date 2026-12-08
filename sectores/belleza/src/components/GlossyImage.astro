@@ -1,0 +1,97 @@
+---
+/**
+ * GlossyImage.astro (kit belleza) — Foto del concepto Glossy.
+ * ---------------------------------------------------------------------------
+ * - Busca la foto por su NÚMERO en src/assets/glossy/ (p. ej. "01" → 01-hero-ojos.jpg).
+ *   Basta con dejar el archivo en la carpeta: no hay que tocar el código.
+ * - Si la foto aún no existe, pinta un hueco lila con el número que falta
+ *   (nunca imágenes de internet).
+ * - Ocupa todo su contenedor (object-fit: cover): el tamaño lo decide el padre.
+ *
+ * Uso:
+ *   <GlossyImage num="01" alt="Primer plano de unos ojos con sombra rosa brillante" priority />
+ *   <GlossyImage num="05" alt="" />   ← alt="" si es decorativa (texturas de fondo)
+ *
+ * priority = foto principal de la página: carga inmediata y prioridad alta.
+ */
+import { Image } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
+
+interface Props {
+  /** Número de la foto (dos cifras), según docs/glossy-concepto.md */
+  num: string;
+  /** Texto alternativo. Vacío ("") si la foto es decorativa */
+  alt: string;
+  /** Tamaño en pantalla, para que el navegador elija la versión justa */
+  sizes?: string;
+  /** Anchos que se generan (en píxeles) */
+  widths?: number[];
+  /** Foto principal de la página (hero) */
+  priority?: boolean;
+  /** Encuadre al recortar (CSS object-position) */
+  position?: string;
+  class?: string;
+}
+
+const {
+  num,
+  alt,
+  sizes = '100vw',
+  widths = [480, 800, 1200, 1600, 2000],
+  priority = false,
+  position = 'center',
+  class: className = '',
+} = Astro.props;
+
+// Todas las fotos de la carpeta; se elige la que empieza por el número pedido
+const files = import.meta.glob<{ default: ImageMetadata }>('../assets/glossy/*.{png,jpg,jpeg,webp,avif}', { eager: true });
+const match = Object.entries(files).find(([path]) => path.split('/').pop()!.startsWith(`${num}-`));
+const src = match?.[1].default;
+
+// Solo se pueden pedir anchos que la foto original tenga
+const usableWidths = src ? widths.filter((w) => w <= src.width) : [];
+---
+
+<div class:list={['gimg', className, { 'gimg--missing': !src }]} style={`--gimg-position: ${position}`}>
+  {src ? (
+    <Image
+      src={src}
+      alt={alt}
+      widths={usableWidths.length ? usableWidths : [src.width]}
+      sizes={sizes}
+      loading={priority ? 'eager' : 'lazy'}
+      fetchpriority={priority ? 'high' : 'auto'}
+      decoding={priority ? 'sync' : 'async'}
+    />
+  ) : (
+    <span class="gimg__missing" aria-hidden="true">Foto {num}</span>
+  )}
+</div>
+
+<style>
+  .gimg {
+    position: relative;
+    overflow: hidden;
+    background: var(--glossy-ice);
+  }
+  .gimg img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: var(--gimg-position, center);
+  }
+  /* Hueco mientras falta la foto: lila con un brillo suave */
+  .gimg--missing {
+    background:
+      radial-gradient(circle at 30% 25%, rgba(255, 255, 255, 0.55), transparent 55%),
+      linear-gradient(160deg, var(--glossy-frost), var(--glossy-ice-deep));
+    display: grid;
+    place-items: center;
+  }
+  .gimg__missing {
+    font-size: var(--text-xs);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--glossy-violet-soft);
+  }
+</style>

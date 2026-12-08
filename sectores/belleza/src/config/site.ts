@@ -15,19 +15,20 @@ export const site = {
 
   /** Frase corta que describe el negocio (se usa como descripción por defecto) */
   description:
-    'Maquillaje, pestañas, cejas y tratamientos de piel en Chamberí. Un beauty bar para salir con la piel jugosa y luminosa. Reserva por WhatsApp.',
+    'Glossy es cosmética para una piel jugosa y luminosa: maquillaje y cuidado de la piel con acabado brillante, hecha en Madrid. Descubre la colección.',
 
   /** Dominio final, sin barra al final. Debe coincidir con `site` en astro.config.mjs */
   url: 'https://kit-belleza.vercel.app',
 
   /** true = Google no indexa la web (conceptos de portfolio, webs en pruebas) */
-  noindex: true, // concepto de portfolio: no debe competir con centros reales
+  noindex: true, // concepto de portfolio: no debe competir con marcas reales
 
   /**
    * Tipo de negocio para Google (schema.org). Ejemplos:
    * HairSalon, BeautySalon, NailSalon, DaySpa, CafeOrCoffeeShop, Restaurant, ExerciseGym
+   * 'Organization' = marca sin local (como Glossy): solo nombre, web, email y redes
    */
-  schemaType: 'BeautySalon',
+  schemaType: 'Organization',
 
   /** Rango de precios orientativo: €, €€, €€€ */
   priceRange: '€€',
@@ -38,7 +39,7 @@ export const site = {
     /** WhatsApp: solo números, con prefijo de país, sin + ni espacios */
     whatsapp: '34600000000',
     /** Mensaje que aparece escrito al abrir WhatsApp */
-    whatsappMessage: 'Hola, quiero reservar una cita en Glossy.',
+    whatsappMessage: 'Hola, os escribo desde la web de Glossy.',
     email: 'hola@glossybar.example',
   },
 
@@ -82,11 +83,8 @@ export const site = {
 
   /** Menú principal. En una one-page, los enlaces van a las secciones (#servicios…) */
   nav: [
-    { label: 'Servicios', href: '/#servicios' },
-    { label: 'Ice glow', href: '/#ice-glow' },
-    { label: 'El bar', href: '/#el-bar' },
-    { label: 'Tarifas', href: '/#tarifas' },
-    { label: 'Equipo', href: '/#equipo' },
+    { label: 'Productos', href: '/#productos' },
+    { label: 'Texturas', href: '/#texturas' },
     { label: 'Contacto', href: '/#contacto' },
   ],
 

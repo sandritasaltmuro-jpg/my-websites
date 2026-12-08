@@ -1,0 +1,4 @@
+Fotos del concepto Glossy (kit belleza). GlossyImage las busca por el número del principio.
+01 hero ojos · 02 hero labios · 03 retrato piel · 04 labios con hielo · 05 textura burbujas
+06 textura hielo (generada con IA, falta descargarla de Higgsfield) · 07 piel · 08 labios · 09 ojos · 10 cuerpo
+Origen: diseño GlossyBar de Sandra (Figma, 2023), exportadas y ampliadas (EDSR). Ver docs/glossy-concepto.md.

@@ -1,0 +1,132 @@
+---
+/**
+ * Texturas.astro (kit belleza · Glossy) — Sección nueva, inventada con la estética del Figma.
+ * ---------------------------------------------------------------------------
+ * Fondo lila papel. Titular grande en serif fina y tres fotos altas con la parte de
+ * arriba en arco (un guiño a una gota) y la etiqueta en píldora encima, como en el Hero.
+ * Cada textura es una sensación de la marca: agua, hielo y cristal. Solo piel y
+ * texturas: ningún producto a la vista.
+ *
+ * Contraste: violeta sobre lila papel 11,4:1; texto secundario 5,7:1.
+ */
+import GlossyImage from './GlossyImage.astro';
+
+const texturas = [
+  { num: '05', pill: 'Agua', title: 'Jugosa', text: 'Fórmulas en gel que se funden con la piel y la dejan como recién hidratada.', alt: '', position: 'center' },
+  { num: '06', pill: 'Hielo', title: 'Fresca', text: 'Un frescor que calma y despierta la cara por la mañana.', alt: '', position: 'center' },
+  { num: '02', pill: 'Cristal', title: 'Brillante', text: 'Un acabado que refleja la luz, sin pegar y sin cargar.', alt: 'Labios con brillo intenso, en primer plano', position: '50% 70%' },
+];
+---
+
+<section id="texturas" class="texturas" aria-labelledby="texturas-title">
+  <div class="texturas__head">
+    <p class="texturas__label">Texturas</p>
+    <h2 id="texturas-title" class="texturas__title">Tres texturas, <em>una piel jugosa.</em></h2>
+  </div>
+
+  <ul class="texturas__list" role="list">
+    {texturas.map((t) => (
+      <li class="textura">
+        <div class="textura__photo">
+          <GlossyImage num={t.num} alt={t.alt} sizes="(min-width: 48rem) 28vw, 80vw" position={t.position} />
+          <span class="textura__pill" aria-hidden="true">{t.pill}</span>
+        </div>
+        <h3 class="textura__title">{t.title}</h3>
+        <p class="textura__text">{t.text}</p>
+      </li>
+    ))}
+  </ul>
+</section>
+
+<style>
+  .texturas {
+    padding: var(--section-space) var(--space-5);
+    background: var(--glossy-lilac);
+  }
+  .texturas__head {
+    max-width: 72rem;
+    margin: 0 auto var(--space-8);
+  }
+  .texturas__label {
+    margin: 0 0 var(--space-3);
+    font-style: italic;
+    font-weight: var(--weight-light);
+    color: var(--color-muted);
+  }
+  .texturas__title {
+    max-width: 14ch;
+    margin: 0;
+    font-family: var(--font-display);
+    font-weight: 400;
+    font-size: clamp(2.5rem, 1.5rem + 4.4vw, 5rem);
+    line-height: 1.02;
+  }
+  /* La segunda mitad del titular en cursiva fina de Work Sans, como "Every Day" */
+  .texturas__title em {
+    display: block;
+    font-family: var(--font-body);
+    font-weight: var(--weight-light);
+    font-size: 0.6em;
+    line-height: 1.3;
+  }
+
+  .texturas__list {
+    display: grid;
+    gap: var(--space-8);
+    max-width: 72rem;
+    margin: 0 auto;
+    padding: 0;
+    list-style: none;
+  }
+  .textura__photo {
+    position: relative;
+    aspect-ratio: 3 / 4;
+    margin-bottom: var(--space-5);
+    /* Arco arriba, recto abajo */
+    border-radius: 999px 999px var(--radius-card) var(--radius-card);
+    overflow: hidden;
+    box-shadow: var(--shadow-polaroid);
+  }
+  .textura__photo :global(.gimg) { position: absolute; inset: 0; }
+  .textura__photo::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: var(--veil);
+  }
+  .textura__pill {
+    position: absolute;
+    left: 50%;
+    bottom: var(--space-6);
+    z-index: 2;
+    transform: translateX(-50%);
+    padding: 0.35rem 1rem;
+    border: 1px solid rgba(255, 255, 255, 0.85);
+    border-radius: var(--radius-pill);
+    background: rgba(21, 0, 54, 0.25);
+    -webkit-backdrop-filter: blur(6px);
+    backdrop-filter: blur(6px);
+    font-size: var(--text-sm);
+    font-weight: var(--weight-light);
+    color: #fff;
+  }
+  .textura__title {
+    margin: 0 0 var(--space-2);
+    font-family: var(--font-display);
+    font-weight: 400;
+    font-size: var(--text-2xl);
+  }
+  .textura__text {
+    margin: 0;
+    max-width: 30ch;
+    font-weight: var(--weight-light);
+    color: var(--color-muted);
+  }
+
+  @media (min-width: 48rem) {
+    .texturas { padding-inline: var(--space-7); }
+    .texturas__list { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-7); }
+    /* La del medio, un poco más abajo: ritmo de revista */
+    .textura:nth-child(2) { margin-top: var(--space-9); }
+  }
+</style>

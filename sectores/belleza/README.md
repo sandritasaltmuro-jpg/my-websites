@@ -1,6 +1,6 @@
 # Kit belleza · Glossy
 
-Kit de sector belleza (Astro). Concepto actual: **Glossy**, beauty bar en Chamberí,
+Kit de sector belleza (Astro). Concepto actual: **Glossy**, marca de cosmética (web de escaparate),
 a partir del diseño GlossyBar de Sandra (Figma, 2023).
 
 - Contenido, textos, servicios e imágenes: `../../docs/glossy-concepto.md`

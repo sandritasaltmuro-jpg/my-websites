@@ -64,7 +64,7 @@
   /* Velo violeta sobre fotos (en el original, #150036 al 20 %). Se sube en las zonas
      con texto blanco para que llegue al contraste */
   --veil: rgba(21, 0, 54, 0.2);
-  --veil-text: linear-gradient(180deg, rgba(21, 0, 54, 0) 35%, rgba(21, 0, 54, 0.55) 100%);
+  --veil-text: linear-gradient(180deg, rgba(21, 0, 54, 0) 28%, rgba(21, 0, 54, 0.62) 100%);
   /* Vidrio escarchado (barra inferior, paneles sobre foto) */
   --frost-bg: rgba(223, 216, 221, 0.72);
   --frost-blur: blur(14px) saturate(1.1);

@@ -1,135 +1,88 @@
 # Concepto Glossy · kit belleza
 
-Concepto de portfolio para el kit belleza (8 dic 2026). Parte del diseño propio de Sandra
-"GlossyBar" (Figma, 2023), adaptado de tienda de cosmética a **beauty bar de servicios**,
-que es el tipo de cliente al que se venden las webs.
+Concepto de portfolio para el kit belleza (actualizado 9 dic 2026). Parte del diseño propio de
+Sandra "GlossyBar" (Figma, 2023). **Glossy es una marca de cosmética** (maquillaje y cuidado de la piel),
+sin equipo ni local. Web de escaparate: sin tienda online ni carrito.
 
 Proyecto conceptual: `noindex: true` y etiqueta visible "Proyecto conceptual · no es un negocio real".
 
 ---
 
 ## Posicionamiento y tono
-- **Glossy** · beauty bar en Madrid: maquillaje, pestañas y cejas, tratamientos de piel y corporales.
-  Idea de marca: piel jugosa y luminosa, sin filtros; un sitio bonito al que se viene a brillar.
-- Tono: tuteo, cercano, ligero y femenino sin ser cursi. Frases cortas. Palabras: brillo, jugosa,
-  luminosa, fresca, cuidar, mimar. Nada de "imperfecciones", "antiedad" ni promesas médicas.
-- Pequeños guiños en inglés como en el diseño original ("Glossy skin, every day"), siempre con
-  el texto importante en español.
-
-## Barrio y datos ficticios
-- Chamberí (Madrid), "a dos minutos del metro de Iglesia". Dirección y teléfono inventados.
-- Horario: martes a viernes 10:00–20:00 · sábados 10:00–15:00 · domingo y lunes cerrado.
-- Contacto: reserva por WhatsApp (acción principal) + teléfono y email.
+- Piel jugosa y luminosa, sin filtros. Frases cortas, cercanas, femeninas sin ser cursis.
+- Palabras: brillo, jugosa, luminosa, fresca, cristal, hielo, agua. Nada de "imperfecciones", "antiedad" ni promesas médicas.
+- Guiños en inglés como en el Figma ("Glossy Skin / Every Day", "Cool as ice"); el texto que informa, en español.
 
 ## SEO
-- Palabra clave principal: **centro de estética en Chamberí** (secundaria: beauty bar Madrid).
-- Secundarias: maquillaje para eventos Madrid, lifting de pestañas Chamberí, laminado de cejas Madrid,
-  limpieza facial Chamberí, tratamiento facial hidratante Madrid.
-- Title: `Centro de estética en Chamberí | Glossy Beauty Bar`
-- Description: `Maquillaje, pestañas, cejas y tratamientos de piel en Chamberí. Un beauty bar para salir con la piel jugosa y luminosa. Reserva por WhatsApp.`
-- Tipo schema.org: `BeautySalon`.
+- Palabra clave principal: **cosmética glossy** · maquillaje y cuidado de la piel.
+- Title: `Cosmética glossy: maquillaje y cuidado de la piel | Glossy`
+- Description: `Glossy es cosmética para una piel jugosa y luminosa: maquillaje y cuidado de la piel con acabado brillante, hecha en Madrid. Descubre la colección.`
+- schema.org: `Organization` (marca sin local: nombre, web, email y redes).
 
 ## Menú
-Servicios · Piel · El bar · Tarifas · Equipo · Contacto
+Productos · Texturas · Contacto (+ Instagram y TikTok a la derecha, logo centrado)
 
 ---
 
-## Estética (de tu Figma)
-- **Paleta medida del diseño**:
-  - Lila papel `#C9C5D0` (fondos de sección, página de revista)
-  - Hielo `#B8B7C5` y `#A9ACBD` (fondos con textura)
-  - Escarcha `#DFD8DD` (barra inferior translúcida)
-  - Blanco roto `#F8F8F8` y blanco `#FFFFFF` (página de servicios, polaroids)
-  - Violeta profundo `#150036` (texto sobre claro y velo sobre las fotos, como el 20 % del original)
-  - Rosa gloss (acento de las fotos de labios y ojos; se medirá con las fotos definitivas)
-- **Texturas**: hielo, burbujas, agua, piel con brillo. Fotos en primerísimo plano (ojos, labios, piel).
-- **Tipografías**:
-  - Titulares: en el original, **Bloverly** (de pago, no está instalada). Alternativa libre propuesta:
-    **Italiana** (serif fina de alto contraste); probar también **Bodoni Moda** en peso 400.
-    Si Sandra tiene licencia web de Bloverly, se usa esa.
-  - Cuerpo, menú y etiquetas: **Work Sans** (Light y Light Italic para menú y subtítulos, como el original).
-  - Logo: el wordmark "Glossy" del diseño (vector propio).
-- **Elementos de firma**:
-  - Etiquetas en píldora con borde fino encima de cada zona de la foto ("Ojos", "Labios", "Piel", "Cuerpo").
-  - Hero con dos fotos partidas a sangre.
-  - Tarjetas tipo polaroid (foto + nombre en cursiva).
-  - Doble página de revista sobre fondo de hielo.
-  - Barra inferior escarchada fija (en el original, newsletter; aquí, reserva por WhatsApp).
-  - Subrayado a mano bajo una frase clave ("all skin types").
-
-### Ojo con el contraste
-En el original hay texto blanco y fino sobre piel clara (no llega a 4,5:1). En la web:
-velo violeta (`#150036` al 20–35 %) o panel escarchado detrás del texto, titulares grandes
-(≥ 3:1) y párrafos siempre sobre fondo con contraste comprobado.
+## Estética (del Figma)
+- **Paleta medida**: lila papel `#C9C5D0` · hielo `#B8B7C5` / `#A9ACBD` · escarcha `#DFD8DD` ·
+  blanco roto `#F8F8F8` · blanco `#FFFFFF` · violeta profundo `#150036` (texto y velo sobre fotos) ·
+  violeta suave `#4A3F5C` (texto secundario) · rosa gloss `#8E2F63` (acentos).
+- **Contraste**: el blanco sobre lila del original no llega (1,7–2:1). El texto blanco va siempre
+  sobre fotos con velo violeta (`--veil`, `--veil-text`) o sobre las burbujas con velo.
+- **Tipografías**: titulares **Bloverly** (de pago, licencia web en Creative Market · ToniStudio;
+  hasta tenerla se ve Italiana, salvo en ordenadores que la tengan instalada) · cuerpo, menú y
+  etiquetas **Work Sans** (fina y fina cursiva) · logo: el wordmark "Glossy" del Figma (pendiente de
+  exportar en SVG; de momento, texto en Work Sans 800).
+- **Firma**: píldoras con borde fino sobre las fotos ("Ojos", "Labios", "Piel", "Cuerpo"),
+  fotos partidas a sangre, polaroids, doble página de revista sobre hielo, barra escarchada abajo,
+  subrayado a mano.
+- **Fotos**: solo piel y cara, primerísimos planos con brillo húmedo; ningún producto cosmético a la vista.
 
 ---
 
-## Secciones y textos
+## Secciones
 
-### 1. Hero (frame 1 del Figma)
-- Dos fotos a sangre: ojos con brillo (izquierda) y labios (derecha), con píldoras "Ojos" y "Labios".
-- H1: **Centro de estética en Chamberí** (pequeño, en Work Sans) + titular grande en serif:
-  **Glossy skin, every day.**
-- Entradilla: *Maquillaje, pestañas, cejas y tratamientos de piel para salir con la cara jugosa y luminosa. Sin filtros.*
-- Botón: `Reserva por WhatsApp`.
+### Hero · tres paneles que se superponen al hacer scroll (frames 1, 3 y 4)
+Cada panel ocupa una pantalla y se queda fijo; el siguiente sube y lo tapa. El de debajo se
+encoge y oscurece un poco.
+1. **Glossy Skin**: fotos partidas de ojos y labios con píldoras. H1:
+   "Cosmética glossy · maquillaje y cuidado de la piel" + **Glossy Skin** / *Every Day* +
+   *Descubre la magia de nuestra línea de maquillaje y rutina de cuidado de la piel, pensada para realzar tu brillo natural.*
+2. **Explora**: burbujas con velo, titular *Descubre toda la colección: tonos y texturas pensados para
+   todo tipo de piel* (subrayado a mano), foto pequeña de labios con hielo y retrato con píldora "Piel".
+3. **Cool as ice**: doble página de revista (en código) sobre fondo de hielo, "COOL AS / ICE" y píldora "Cuerpo".
 
-### 2. Explora (frame 3)
-- Fondo de burbujas, texto grande en serif centrado a la izquierda:
-  **Descubre todos nuestros tratamientos y encuentra el tuyo, sea cual sea tu piel.** (subrayado a mano en "sea cual sea tu piel").
-- Foto pequeña recortada (labios con hielo) y retrato a la derecha con píldora "Piel".
+### Productos (frame 2)
+Polaroids 2 × 2 (piel, labios, ojos, cuerpo) con frase y dos productos ficticios por línea
+(`src/data/productos.ts`): Glass Drops, Jelly Cream · Lip Glaze, Ice Balm · Wet Shadow, Clear Brow · Body Glow, Dew Mist.
 
-### 3. Servicios por zona (frame 2: polaroids)
-Cuatro polaroids (Piel · Labios · Ojos · Cuerpo); cada una abre su lista con precio y duración:
-| Zona | Servicios (ficticios) |
-|---|---|
-| **Piel** | Glow facial (60 min · 65 €) · Limpieza profunda (75 min · 70 €) · Hidratación con ácido hialurónico tópico (50 min · 60 €) |
-| **Labios** | Exfoliación + mascarilla glossy (20 min · 18 €) · Diseño de color para tu barra (30 min · 25 €) |
-| **Ojos** | Lifting de pestañas (60 min · 45 €) · Laminado de cejas (45 min · 38 €) · Tinte de pestañas (20 min · 15 €) |
-| **Cuerpo** | Body glow: exfoliación e hidratación (50 min · 55 €) · Masaje drenante (60 min · 58 €) |
-| **Maquillaje** (aparte) | Maquillaje para eventos (60 min · 55 €) · Novias: prueba + día de la boda (desde 180 €) |
+### Texturas (sección nueva)
+Fondo lila papel, *Tres texturas, una piel jugosa.* y tres fotos altas con arco arriba y píldora:
+**Agua** (jugosa) · **Hielo** (fresca) · **Cristal** (brillante).
 
-### 4. Cool as ice (frame 4: revista)
-- Doble página sobre fondo de hielo: foto de cuerpo a la izquierda, retrato a la derecha con
-  "COOL AS / ICE" en serif. Presenta el tratamiento estrella: **Ice glow facial** (crio con rodillos fríos,
-  65 min · 72 €). Texto: *Frío, brillo y cero rojeces. El facial que pedimos todas antes de un evento.*
-
-### 5. El bar (el espacio)
-- 3 fotos del local (tocador con espejo, camilla, estantería de productos) y una línea por foto.
-
-### 6. Tarifas / bonos
-- Bono Glow: 4 faciales al mes · 220 € · Bono pestañas: lifting cada 6 semanas · 120 €/3 sesiones.
-- Primera visita: 10 % en cualquier tratamiento.
-
-### 7. Equipo (ficticio)
-- **Lucía** · maquilladora (novias y eventos) · **Carmen** · esteticista, especialista en piel ·
-  **Noa** · pestañas y cejas.
-
-### 8. Preguntas frecuentes (visibles, con FAQPage)
-- ¿Tengo que reservar? · ¿Qué hago antes de un facial? · ¿Cuánto dura un lifting de pestañas? ·
-  ¿Hacéis maquillaje a domicilio? · ¿Puedo regalar un tratamiento?
-
-### 9. Pie + barra inferior escarchada
-- Barra fija (escritorio) con "Reserva por WhatsApp" + horario de hoy.
-- Pie: logo Glossy, dirección, horario, contacto, redes, legales y etiqueta de proyecto conceptual.
+### Pie + barra escarchada
+Barra fija en escritorio (en el Figma era la newsletter; aquí, sin formularios, invita a Instagram).
+Pie: wordmark gigante, *Glossy skin, every day.*, email, redes, legales y etiqueta de concepto.
 
 ---
 
-## Imágenes
-Estilo: primerísimos planos con brillo húmedo, luz suave y difusa, tonos rosados y lilas fríos,
-texturas de hielo, burbujas y agua. Sin texto ni logos.
+## Imágenes (`sectores/belleza/src/assets/glossy/`)
+| # | Archivo | Uso | Origen |
+|---|---|---|---|
+| 01 | 01-hero-ojos | Hero panel 1 | Figma, ampliada (EDSR ×2) |
+| 02 | 02-hero-labios | Hero panel 1 · Texturas "Cristal" | Figma, ampliada |
+| 03 | 03-retrato-piel | Hero panel 2 | Figma, ampliada |
+| 04 | 04-labios-hielo | Hero panel 2 (foto pequeña) | Figma, ampliada (×4) |
+| 05 | 05-textura-burbujas | Hero panel 2 · Texturas "Agua" | Figma, ampliada |
+| 06 | 06-textura-hielo | Hero panel 3 · Texturas "Hielo" | IA (Higgsfield), **falta descargarla** |
+| 07–10 | piel, labios, ojos, cuerpo | Polaroids · revista | Figma, recortadas de las polaroids y ampliadas (×4) |
 
-Dos opciones (a decidir):
-1. **Las fotos de Unsplash del Figma**: su licencia permite uso gratuito y comercial. Hay que
-   comprobar que cada una viene de Unsplash (el panel de Figma lo indica) y descargar el
-   original desde Unsplash, no el recorte del Figma.
-2. **Generadas con IA** en el mismo estilo (Higgsfield casi sin créditos: otra herramienta o recarga).
-
-Lista orientativa: 01 ojos con brillo · 02 labios · 03 retrato piel (perfil) · 04 labios con hielo ·
-05 cuerpo/vientre · 06 retrato revista · 07–10 polaroids (piel, labios, ojos, cuerpo) ·
-11 fondo burbujas · 12 fondo hielo · 13–15 el local · 16–18 equipo (sin caras reconocibles o de espaldas).
+Las fotos del Figma se exportaron a 1x; se han ampliado con IA local (EDSR). Para más nitidez,
+exportarlas a 3x o descargar los originales.
 
 ## Avisos
 - "Glossy" se parece a Glossier (marca de cosmética conocida): Sandra decide mantenerlo (8 dic).
-  Con un cliente real, comprobar el registro de marca antes.
-- Servicios estéticos, no médicos: nada de promesas de resultados ni términos sanitarios.
-- Reseñas: no se inventan. Si se añade un bloque de opiniones, va marcado como ficticio.
+- Algunas fotos del Figma no son de Unsplash y su origen no está claro (decisión de Sandra, 9 dic:
+  usarlas en el concepto). Con un cliente real, solo fotos propias o con licencia.
+- Bloverly: no publicar el archivo de uso personal; hace falta la licencia web.

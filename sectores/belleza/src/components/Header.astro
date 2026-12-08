@@ -1,0 +1,193 @@
+---
+/**
+ * Header.astro (kit belleza · Glossy) — Cabecera fija y transparente sobre el Hero.
+ * ---------------------------------------------------------------------------
+ * Como en el Figma: menú a la izquierda en Work Sans fina y cursiva, logo centrado
+ * y redes a la derecha. Texto blanco sobre las fotos (cada panel del Hero lleva un
+ * velo violeta arriba para que se lea). Al pasar el Hero, la cabecera se vuelve
+ * escarchada con texto violeta (clase .is-solid, la pone el script).
+ * Móvil: botón de menú que abre un panel a pantalla completa (Escape lo cierra).
+ *
+ * Logo: de momento el nombre en texto. Cuando Sandra exporte el logo del Figma
+ * ("Recurso 3 1") en SVG, sustituir <span class="logo__word"> por el SVG.
+ *
+ * Datos: site.name, site.nav y site.social (src/config/site.ts).
+ */
+import { site } from '../config/site';
+import Icon from './Icon.astro';
+---
+
+<header class="g-header" data-header>
+  <nav class="g-header__nav" aria-label="Principal">
+    <button class="g-header__toggle" type="button" aria-expanded="false" aria-controls="menu-principal" data-menu-toggle>
+      <span class="icon-open"><Icon name="menu" size={22} /></span>
+      <span class="icon-close"><Icon name="close" size={22} /></span>
+      <span class="sr-only">Abrir o cerrar el menú</span>
+    </button>
+    <ul id="menu-principal" class="g-header__menu" role="list" data-menu>
+      {site.nav.map((item) => (
+        <li><a href={item.href}>{item.label}</a></li>
+      ))}
+    </ul>
+  </nav>
+
+  <a href="/" class="g-header__logo" aria-label={`${site.name}, inicio`}>
+    <span class="logo__word" aria-hidden="true">{site.name}</span>
+  </a>
+
+  <div class="g-header__social">
+    {site.social.instagram && (
+      <a href={site.social.instagram} target="_blank" rel="noopener">
+        <Icon name="instagram" size={20} />
+        <span class="sr-only">Instagram (se abre en una pestaña nueva)</span>
+      </a>
+    )}
+    {site.social.tiktok && (
+      <a href={site.social.tiktok} target="_blank" rel="noopener">
+        <Icon name="tiktok" size={20} />
+        <span class="sr-only">TikTok (se abre en una pestaña nueva)</span>
+      </a>
+    )}
+  </div>
+</header>
+
+<script>
+  const header = document.querySelector<HTMLElement>('[data-header]');
+  const toggle = document.querySelector<HTMLButtonElement>('[data-menu-toggle]');
+  const menu = document.querySelector<HTMLElement>('[data-menu]');
+  const hero = document.querySelector<HTMLElement>('[data-hero]');
+
+  // Escarchada en cuanto se deja atrás el Hero. En páginas sin Hero (legales, 404),
+  // siempre escarchada: el texto blanco no se leería sobre fondo claro
+  const onScroll = () => {
+    const limit = hero ? hero.offsetTop + hero.offsetHeight - 80 : -1;
+    header?.classList.toggle('is-solid', window.scrollY > limit);
+  };
+  onScroll();
+  window.addEventListener('scroll', onScroll, { passive: true });
+  window.addEventListener('resize', onScroll);
+
+  function setOpen(open: boolean) {
+    toggle?.setAttribute('aria-expanded', String(open));
+    menu?.classList.toggle('is-open', open);
+    header?.classList.toggle('menu-open', open);
+    document.body.style.overflow = open ? 'hidden' : '';
+  }
+  toggle?.addEventListener('click', () => setOpen(toggle.getAttribute('aria-expanded') !== 'true'));
+  menu?.querySelectorAll('a').forEach((a) => a.addEventListener('click', () => setOpen(false)));
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && toggle?.getAttribute('aria-expanded') === 'true') {
+      setOpen(false);
+      toggle.focus();
+    }
+  });
+</script>
+
+<style>
+  .g-header {
+    position: fixed;
+    inset: 0 0 auto 0;
+    z-index: 50;
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+    align-items: center;
+    height: 4.5rem;
+    padding-inline: var(--space-5);
+    color: #fff;
+    transition: background-color 300ms ease, color 300ms ease, box-shadow 300ms ease;
+  }
+  .g-header.is-solid,
+  .g-header.menu-open {
+    color: var(--color-text);
+    background: var(--frost-bg);
+    -webkit-backdrop-filter: var(--frost-blur);
+    backdrop-filter: var(--frost-blur);
+    box-shadow: 0 1px 0 var(--color-border);
+  }
+
+  .g-header a { color: inherit; text-decoration: none; }
+
+  /* Menú: Work Sans fina y cursiva, como "Products · About · Contact" del Figma */
+  .g-header__menu {
+    display: none;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+  .g-header__menu a {
+    display: inline-flex;
+    align-items: center;
+    min-height: var(--tap);
+    font-weight: var(--weight-light);
+    font-style: italic;
+    font-size: var(--text-sm);
+    letter-spacing: 0.01em;
+  }
+  .g-header__menu a:hover { text-decoration: underline; text-underline-offset: 0.3em; }
+
+  .g-header__toggle {
+    display: inline-grid;
+    place-items: center;
+    width: var(--tap);
+    height: var(--tap);
+    margin-left: calc(-1 * var(--space-2));
+    border: 0;
+    background: none;
+    color: inherit;
+    cursor: pointer;
+  }
+  .g-header__toggle .icon-close { display: none; }
+  .g-header__toggle[aria-expanded='true'] .icon-open { display: none; }
+  .g-header__toggle[aria-expanded='true'] .icon-close { display: block; }
+
+  /* Logo provisional: palabra gruesa y apretada, como el wordmark del Figma */
+  .g-header__logo {
+    display: inline-flex;
+    align-items: center;
+    min-height: var(--tap);
+  }
+  .logo__word {
+    font-family: var(--font-body);
+    font-weight: 800;
+    font-size: 1.5rem;
+    letter-spacing: -0.06em;
+    line-height: 1;
+  }
+
+  .g-header__social {
+    justify-self: end;
+    display: flex;
+    gap: var(--space-1);
+  }
+  .g-header__social a {
+    display: grid;
+    place-items: center;
+    width: var(--tap);
+    height: var(--tap);
+  }
+
+  /* Móvil: panel a pantalla completa */
+  @media (max-width: 47.99rem) {
+    .g-header__menu.is-open {
+      display: flex;
+      flex-direction: column;
+      position: fixed;
+      inset: 4.5rem 0 0 0;
+      padding: var(--space-6) var(--space-5);
+      background: var(--glossy-white);
+      color: var(--color-text);
+    }
+    .g-header__menu.is-open a {
+      min-height: 3.5rem;
+      font-family: var(--font-display);
+      font-style: normal;
+      font-size: var(--text-3xl);
+    }
+  }
+
+  @media (min-width: 48rem) {
+    .g-header { padding-inline: var(--space-7); }
+    .g-header__toggle { display: none; }
+    .g-header__menu { display: flex; gap: var(--space-6); }
+  }
+</style>

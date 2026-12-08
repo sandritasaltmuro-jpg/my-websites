@@ -5,6 +5,8 @@
  * si el cliente tiene dudas, que lo valide con su gestoría o abogado.
  */
 import LegalLayout from '../layouts/LegalLayout.astro';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
 import { site } from '../config/site';
 import { fullAddress } from '../utils/contact';
 ---
@@ -14,6 +16,7 @@ import { fullAddress } from '../utils/contact';
   description={`Aviso legal e información del titular de la web de ${site.name}.`}
   heading="Aviso legal"
 >
+  <Header slot="header" />
   <h2>Titular de la web</h2>
   <p>
     Titular: {site.legal.owner}<br />
@@ -33,4 +36,5 @@ import { fullAddress } from '../utils/contact';
     Los textos, imágenes y diseño de esta web pertenecen a su titular o se usan con permiso.
     No se permite su reproducción sin autorización.
   </p>
+  <Footer slot="footer" />
 </LegalLayout>

@@ -7,6 +7,8 @@
  * y añadir un aviso de cookies. No es asesoramiento legal.
  */
 import LegalLayout from '../layouts/LegalLayout.astro';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
 import { site } from '../config/site';
 ---
 
@@ -15,6 +17,7 @@ import { site } from '../config/site';
   description={`Cómo trata ${site.name} los datos de las personas que contactan a través de su web.`}
   heading="Política de privacidad"
 >
+  <Header slot="header" />
   <h2>Responsable</h2>
   <p>{site.legal.owner} ({site.legal.taxId}), contacto: {site.contact.email}.</p>
 
@@ -35,4 +38,5 @@ import { site } from '../config/site';
     Puedes pedir acceder, corregir o borrar tus datos escribiendo a {site.contact.email}. También puedes
     reclamar ante la Agencia Española de Protección de Datos (aepd.es).
   </p>
+  <Footer slot="footer" />
 </LegalLayout>
