@@ -75,7 +75,7 @@ Pie: wordmark gigante, *Glossy skin, every day.*, email, redes, legales y etique
 | 03 | 03-retrato-piel | Hero panel 2 | Figma, ampliada |
 | 04 | 04-labios-hielo | Hero panel 2 (foto pequeña) | Figma, ampliada (×4) |
 | 05 | 05-textura-burbujas | Hero panel 2 · Texturas "Agua" | Figma, ampliada |
-| 06 | 06-textura-hielo | Hero panel 3 · Texturas "Hielo" | IA (Higgsfield), **falta descargarla** |
+| 06 | 06-textura-hielo | Hero panel 3 · Texturas "Hielo" | IA (Higgsfield) |
 | 07–10 | piel, labios, ojos, cuerpo | Polaroids · revista | Figma, recortadas de las polaroids y ampliadas (×4) |
 
 Las fotos del Figma se exportaron a 1x; se han ampliado con IA local (EDSR). Para más nitidez,
