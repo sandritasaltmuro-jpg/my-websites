@@ -15,7 +15,7 @@ base/              Infraestructura común e INVISIBLE (sin diseño): site.ts, SE
                    accesibilidad, páginas legales, 404, robots y sitemap.
 sectores/
   gym/             Kit gym (Astro). Concepto actual: BRAVA CLUB. ← se trabaja aquí ahora
-  belleza/         Kit belleza (pendiente)
+  belleza/         Kit belleza (Astro). Concepto actual: GLOSSY (marca de cosmética). ← en marcha
   cafeteria/       Kit cafetería (pendiente)
 portfolio/         Web de Sandra (pendiente)
 docs/              Documentos de referencia (concepto Brava, bases SEO)
@@ -73,10 +73,19 @@ Contenido completo, textos, precios, imágenes y reglas: **`docs/brava-concepto.
 - Pendiente: llamadas a la acción (cuando se definan). Al generar fotos nuevas, revisar que no traigan bordes de película con números o letras.
 - Imágenes: van en `sectores/gym/src/assets/brava/` con nombre numerado y descriptivo (lista y números en `docs/brava-concepto.md`, Parte 3). Ej.: `01-hero-sentadilla.png`, `05-clase-pole.png`, `13-ugc-espejo.png`, `22-estudio-fuerza.png`.
 
+## Concepto en marcha: GLOSSY (kit belleza)
+Contenido, fotos y reglas: **`docs/glossy-concepto.md`**. Marca de cosmética (web de escaparate, sin tienda),
+a partir del Figma GlossyBar de Sandra. Tema `glossy.css` (lilas, hielo, violeta `#150036`; nunca texto blanco
+sobre lila). Titulares en Bloverly (pendiente de licencia web; mientras, Italiana) y Work Sans. Hero de tres
+paneles que se superponen al hacer scroll → Productos (polaroids) → Texturas → pie con barra escarchada.
+Fotos en `sectores/belleza/src/assets/glossy/` por número (`GlossyImage`); solo piel y cara, sin productos.
+Rama de trabajo: `kit-belleza`.
+
 ## Publicación
 - GitHub: `sandritasaltmuro-jpg/my-websites`. Vercel: un proyecto por carpeta (Root Directory = la carpeta).
   - `base/` → https://base-webs.vercel.app
   - `sectores/gym/` → https://kit-gym.vercel.app
+  - `sectores/belleza/` → proyecto Vercel `kit-belleza` (se publica cuando el kit llegue a `main`)
 - Cambios grandes: rama nueva → vista previa de Vercel → revisar → `main`. Cada push a `main` publica.
 - Commits en español, describiendo el porqué.
 
