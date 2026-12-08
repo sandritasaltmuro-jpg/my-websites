@@ -1,0 +1,76 @@
+/* =========================================================
+   Tema: GLOSSY · kit belleza
+   Beauty bar con piel jugosa: lilas fríos, hielo, burbujas,
+   blanco escarchado y violeta profundo. Esquinas suaves.
+
+   Paleta MEDIDA del diseño GlossyBar de Sandra (Figma, 2023).
+   Contraste comprobado (texto normal necesita 4,5; titulares grandes 3):
+   - Violeta (#150036) sobre blanco roto (#F8F8F8): 18,2
+   - Violeta sobre lila papel (#C9C5D0): 11,4
+   - Violeta sobre hielo (#B8B7C5): 9,8
+   - Violeta suave (#4A3F5C) sobre blanco roto: 9,2 · sobre lila papel: 5,7 · sobre hielo: 4,9
+   - Rosa gloss (#8E2F63) sobre blanco roto: 7,2 · sobre lila papel: 4,5 (justo) · sobre hielo: 3,9 → NO texto pequeño
+   - Blanco sobre lila o hielo: 1,7–2 → NUNCA. Blanco solo sobre fotos con velo violeta
+     (--veil) o sobre violeta (19,4)
+   ========================================================= */
+
+/* Bloverly (titulares del diseño original) es de pago: gratis solo para uso personal.
+   Para publicarla hace falta su licencia web (Creative Market · ToniStudio).
+   Mientras tanto se usa si está instalada en el ordenador de quien mira (local)
+   y si no, Italiana. Con la licencia: dejar el .woff2 en public/fonts/ y añadir
+   url('/fonts/bloverly.woff2') format('woff2') a src. */
+@font-face {
+  font-family: 'Bloverly';
+  src: local('BLOVERLY'), local('Bloverly'), local('BLOVERLY Regular');
+  font-display: swap;
+}
+
+:root {
+  /* ---- Paleta de marca (del Figma) ---- */
+  --glossy-lilac: #c9c5d0;     /* lila papel: secciones, página de revista */
+  --glossy-ice: #b8b7c5;       /* hielo: fondos con textura */
+  --glossy-ice-deep: #a9acbd;  /* hielo en sombra */
+  --glossy-frost: #dfd8dd;     /* escarcha: barra inferior translúcida */
+  --glossy-white: #f8f8f8;     /* blanco roto: fondo general */
+  --glossy-paper: #ffffff;     /* polaroids */
+  --glossy-violet: #150036;    /* violeta profundo: texto y velo sobre fotos */
+  --glossy-violet-soft: #4a3f5c; /* texto secundario */
+  --glossy-pink: #8e2f63;      /* rosa gloss: acentos, enlaces activos */
+
+  /* ---- Roles (los usan los componentes) ---- */
+  --color-bg: var(--glossy-white);
+  --color-surface: var(--glossy-paper);
+  --color-surface-alt: var(--glossy-lilac);
+  --color-border: rgba(21, 0, 54, 0.14);
+  --color-text: var(--glossy-violet);
+  --color-muted: var(--glossy-violet-soft);  /* 4,9 sobre hielo: el mínimo para texto normal */
+  --color-link: var(--glossy-violet);
+  --color-primary: var(--glossy-violet);     /* botón principal */
+  --color-on-primary: var(--glossy-white);
+  --color-accent: var(--glossy-pink);
+  --color-on-accent: var(--glossy-white);    /* 7,9 */
+  --color-focus: var(--glossy-pink);
+
+  /* ---- Tipografía ---- */
+  /* Titulares: Bloverly (original) → Italiana (libre, misma familia de serif fina) */
+  --font-display: 'Bloverly', 'Italiana', 'Didot', 'Bodoni 72', Georgia, serif;
+  --font-heading: var(--font-display);
+  /* Cuerpo, menú, etiquetas: Work Sans (en el original, Light y Light Italic) */
+  --font-body: 'Work Sans Variable', 'Work Sans', system-ui, sans-serif;
+  --font-mono: var(--font-body);
+  --weight-light: 300;
+
+  /* ---- Velos y vidrio ---- */
+  /* Velo violeta sobre fotos (en el original, #150036 al 20 %). Se sube en las zonas
+     con texto blanco para que llegue al contraste */
+  --veil: rgba(21, 0, 54, 0.2);
+  --veil-text: linear-gradient(180deg, rgba(21, 0, 54, 0) 35%, rgba(21, 0, 54, 0.55) 100%);
+  /* Vidrio escarchado (barra inferior, paneles sobre foto) */
+  --frost-bg: rgba(223, 216, 221, 0.72);
+  --frost-blur: blur(14px) saturate(1.1);
+
+  /* ---- Forma ---- */
+  --radius: 4px;
+  --radius-card: 2px;           /* polaroids casi rectas */
+  --shadow-polaroid: 0 6px 18px rgba(21, 0, 54, 0.12), 0 1px 3px rgba(21, 0, 54, 0.08);
+}
