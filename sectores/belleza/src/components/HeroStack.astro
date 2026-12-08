@@ -73,13 +73,12 @@ import GlossyImage from './GlossyImage.astro';
     <div class="mag" data-reveal="up">
       <h2 class="sr-only">Cool as ice: la colección más fresca</h2>
       <div class="mag__page mag__page--left">
-        <GlossyImage num="10" alt="Piel de un vientre con gotas de agua, luz suave" sizes="(min-width: 48rem) 22vw, 40vw" class="mag__photo" />
+        <GlossyImage num="11" alt="Vientre con gotas de agua entre una camiseta y un pantalón de algodón blancos" sizes="(min-width: 48rem) 22vw, 40vw" class="mag__photo" />
       </div>
       <div class="mag__page mag__page--right">
         <div class="mag__photo mag__photo--portrait">
-          <GlossyImage num="07" alt="Primer plano de piel con pecas y brillo húmedo" sizes="(min-width: 48rem) 16vw, 30vw" />
-          <span class="mag__word mag__word--top" aria-hidden="true">Cool as</span>
-          <span class="mag__word mag__word--bottom" aria-hidden="true">Ice</span>
+          <!-- La foto ya trae "COOL AS / ICE" en Bloverly, del diseño original (decorativo) -->
+          <GlossyImage num="12" alt="Primer plano de un rostro con los ojos cerrados y piel luminosa" sizes="(min-width: 48rem) 16vw, 30vw" />
         </div>
       </div>
       <span class="pill pill--d" aria-hidden="true">Cuerpo</span>
@@ -330,25 +329,14 @@ import GlossyImage from './GlossyImage.astro';
   /* Pliegue: sombra suave hacia el centro en cada hoja */
   .mag__page--left { background: linear-gradient(90deg, var(--glossy-lilac) 80%, #b5b0bd 100%); }
   .mag__page--right { background: linear-gradient(90deg, #bdb8c5 0%, var(--glossy-lilac) 14%); }
-  .mag__page--left :global(.mag__photo) { width: 78%; height: 74%; }
+  /* Cada foto con su proporción real: sin recortes (el retrato lleva texto dentro) */
+  .mag__page--left :global(.mag__photo) { width: 76%; aspect-ratio: 1129 / 1412; }
   .mag__photo--portrait {
     position: relative;
-    width: 56%;
-    height: 78%;
+    width: 52%;
+    aspect-ratio: 701 / 1097;
   }
   .mag__photo--portrait :global(.gimg) { position: absolute; inset: 0; }
-  .mag__word {
-    position: absolute;
-    z-index: 2;
-    font-family: var(--font-display);
-    font-size: clamp(0.9rem, 0.5rem + 1.6vw, 1.9rem);
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
-    color: #fff;
-    text-shadow: 0 1px 12px rgba(21, 0, 54, 0.35);
-  }
-  .mag__word--top { top: 14%; left: 6%; }
-  .mag__word--bottom { bottom: 12%; right: 10%; }
   .pill--d { left: 50%; top: 50%; transform: translate(-50%, -50%); }
 
   /* =========================================================

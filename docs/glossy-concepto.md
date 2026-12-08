@@ -52,7 +52,7 @@ encoge y oscurece un poco.
    *Descubre la magia de nuestra línea de maquillaje y rutina de cuidado de la piel, pensada para realzar tu brillo natural.*
 2. **Explora** (mitad y mitad): burbujas, titular *Descubre toda la colección: tonos y texturas pensados para
    todo tipo de piel* (subrayado a mano), foto pequeña de labios con hielo y retrato con píldora "Piel".
-3. **Cool as ice**: doble página de revista (en código) sobre fondo de hielo, "COOL AS / ICE" y píldora "Cuerpo".
+3. **Cool as ice**: doble página de revista (en código) sobre fondo de hielo con las fotos de la maqueta original (vientre y retrato con "COOL AS / ICE") y píldora "Cuerpo".
 
 ### Productos (frame 2)
 Polaroids 2 × 2 (piel, labios, ojos, cuerpo) con frase y dos productos ficticios por línea
@@ -77,10 +77,11 @@ Pie: wordmark gigante, *Glossy skin, every day.*, email, redes, legales y etique
 | 04 | 04-labios-hielo | Hero panel 2 (foto pequeña) | Figma, ampliada (×4) |
 | 05 | 05-textura-burbujas | Hero panel 2 · Texturas "Agua" | Figma, ampliada |
 | 06 | 06-textura-hielo | Hero panel 3 · Texturas "Hielo" | IA (Higgsfield) |
-| 07–10 | piel, labios, ojos, cuerpo | Polaroids · revista | Figma, recortadas de las polaroids y ampliadas (×4) |
+| 07–10 | piel, labios, ojos, cuerpo | Polaroids | Figma, recortadas de las polaroids y ampliadas (×4) |
+| 11 | 11-revista-vientre | Revista, hoja izquierda | Figma (maqueta de revista, 3x) |
+| 12 | 12-revista-retrato | Revista, hoja derecha (trae "COOL AS / ICE" en Bloverly) | Figma (3x) |
 
-Las fotos del Figma se exportaron a 1x; se han ampliado con IA local (EDSR). Para más nitidez,
-exportarlas a 3x o descargar los originales.
+01–05 exportadas a 3x desde el Figma (la nitidez la limita el original que hay dentro del Figma).
 
 ## Avisos
 - "Glossy" se parece a Glossier (marca de cosmética conocida): Sandra decide mantenerlo (8 dic).
