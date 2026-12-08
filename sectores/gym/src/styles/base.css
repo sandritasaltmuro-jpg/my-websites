@@ -92,3 +92,11 @@ strong { font-weight: var(--weight-bold); }
 @media (prefers-reduced-motion: reduce) {
   .js [data-reveal] { visibility: visible; }
 }
+
+/* Máscara de cada línea de los titulares animados (SplitText crea .reveal-line-mask).
+   Se amplía hacia arriba y abajo sin mover el texto: las tildes de las mayúsculas
+   y los descendentes no se cortan con interlineados apretados (0,95) */
+.reveal-line-mask {
+  padding-block: 0.14em;
+  margin-block: -0.14em;
+}

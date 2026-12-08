@@ -60,6 +60,14 @@ const { showWhatsAppFloat = false, showPreloader = true, showFaq = true, ...seo 
           var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
           if (showPreloader && !seen && !reduce) h.classList.add('is-loading');
         } catch (e) {}
+        // Red de seguridad: si el script de animaciones no arranca en 4 s,
+        // se muestra todo el contenido (nunca debe quedar oculto)
+        setTimeout(function () {
+          if (!window.__bravaAnim) {
+            h.classList.add('reveal-done');
+            h.classList.remove('is-loading');
+          }
+        }, 4000);
       })();
     </script>
     <!-- Espacio para fuentes del tema u otras etiquetas de una página concreta -->

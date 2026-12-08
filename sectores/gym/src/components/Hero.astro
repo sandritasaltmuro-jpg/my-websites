@@ -210,17 +210,18 @@ const slides = [...clases, clasesHot[0]].map((c) => ({
     letter-spacing: 0.08em;
     text-transform: uppercase;
   }
-  /* H1 centrado. Tipografía de titulares del tema (--font-title, provisional) */
+  /* H1 centrado, en Space Mono como "Bienvenida al club" (El estudio): misma letra,
+     peso y espaciado. Algo más pequeño que aquel porque la frase es más larga */
   .hero__title {
     margin: auto;
     padding-block: var(--space-6);
-    max-width: 22ch;
-    font-family: var(--font-title);
-    font-weight: 600;
-    /* 34px en móvil → 88px en pantallas grandes; limitado también por la altura */
-    font-size: clamp(2.125rem, min(1rem + 4.6vw, 9.5svh), 5.5rem);
-    line-height: 0.98;
-    letter-spacing: -0.035em;
+    max-width: 24ch;
+    font-family: var(--font-mono);
+    font-weight: 400;
+    /* 26px en móvil → 56px en pantallas grandes; limitado también por la altura */
+    font-size: clamp(1.625rem, min(0.9rem + 2.6vw, 7svh), 3.5rem);
+    line-height: 1.12;
+    letter-spacing: 0.04em;
     text-align: center;
     text-transform: uppercase;
     text-wrap: balance;

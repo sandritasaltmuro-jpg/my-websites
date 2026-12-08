@@ -44,9 +44,11 @@ const {
       />
     </div>
 
-    <h2 id="manifiesto-title" class="manifesto__title" data-reveal="lines">
-      {/* El espacio tras cada línea evita que los lectores de pantalla lean las palabras pegadas */}
-      {lines.map((line, i) => <><span class={`manifesto__line manifesto__line--${i + 1}`}>{line}</span>{' '}</>)}
+    <h2 id="manifiesto-title" class="manifesto__title" data-reveal-group>
+      {/* Cada línea se anima por separado para conservar su alineación (izquierda, centro,
+          derecha); entran juntas cuando llega el titular (data-reveal-group).
+          El espacio tras cada línea evita que los lectores de pantalla lean las palabras pegadas */}
+      {lines.map((line, i) => <><span class={`manifesto__line manifesto__line--${i + 1}`} data-reveal="lines" data-delay={String(i * 0.08)}>{line}</span>{' '}</>)}
     </h2>
   </div>
 
