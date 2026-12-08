@@ -15,13 +15,13 @@ import { lineas } from '../data/productos';
 
 <section id="productos" class="productos" aria-labelledby="productos-title">
   <header class="productos__head">
-    <h2 id="productos-title" class="productos__title">Productos</h2>
-    <p class="productos__intro">Cuatro líneas para brillar de la cabeza a los pies.</p>
+    <h2 id="productos-title" class="productos__title" data-reveal="lines">Productos</h2>
+    <p class="productos__intro" data-reveal="up" data-delay="0.1">Cuatro líneas para brillar de la cabeza a los pies.</p>
   </header>
 
   <ul class="productos__grid" role="list">
     {lineas.map((l, i) => (
-      <li class="linea" style={`--tilt: ${i % 2 ? 1.5 : -1.5}deg`}>
+      <li class="linea" style={`--tilt: ${i % 2 ? 1.5 : -1.5}deg`} data-reveal="up" data-delay={String((i % 2) * 0.1)}>
         <figure class="polaroid">
           <GlossyImage num={l.photo} alt={l.alt} sizes="(min-width: 48rem) 260px, 42vw" widths={[320, 520, 760]} class="polaroid__photo" />
           <figcaption class="polaroid__name">

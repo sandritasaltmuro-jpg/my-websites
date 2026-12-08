@@ -24,23 +24,23 @@ import GlossyImage from './GlossyImage.astro';
 <section class="stack" aria-labelledby="hero-title" data-hero>
   <!-- ============ PANEL 1 · Glossy Skin ============ -->
   <div class="panel panel--split">
-    <div class="split__photo">
+    <div class="split__photo" data-reveal="image">
       <GlossyImage num="01" alt="Primer plano de unos ojos con sombra rosa brillante y piel jugosa" sizes="(min-width: 48rem) 50vw, 50vw" position="60% center" priority />
-      <span class="pill pill--a" aria-hidden="true">Ojos</span>
+      <span class="pill pill--a" aria-hidden="true" data-reveal="up" data-delay="0.5">Ojos</span>
     </div>
-    <div class="split__photo">
+    <div class="split__photo" data-reveal="image" data-delay="0.12">
       <GlossyImage num="02" alt="Labios con brillo y una burbuja de jabón rozando la boca" sizes="(min-width: 48rem) 50vw, 50vw" position="45% center" priority />
-      <span class="pill pill--b" aria-hidden="true">Labios</span>
+      <span class="pill pill--b" aria-hidden="true" data-reveal="up" data-delay="0.6">Labios</span>
     </div>
     <div class="split__veil" aria-hidden="true"></div>
 
     <div class="split__text">
-      <h1 id="hero-title" class="split__title">
-        <span class="eyebrow">Cosmética glossy · maquillaje y cuidado de la piel</span>
-        <span class="split__display">Glossy Skin</span>
-        <span class="split__italic">Every Day</span>
+      <h1 id="hero-title" class="split__title" data-reveal-group>
+        <span class="eyebrow" data-reveal="up" data-delay="0.3">Cosmética glossy · maquillaje y cuidado de la piel</span>
+        <span class="split__display" data-reveal="lines" data-delay="0.35">Glossy Skin</span>
+        <span class="split__italic" data-reveal="lines" data-delay="0.5">Every Day</span>
       </h1>
-      <p class="split__intro">
+      <p class="split__intro" data-reveal="up" data-delay="0.6">
         Descubre la magia de nuestra línea de maquillaje y rutina de cuidado de la piel,
         pensada para realzar tu brillo natural.
       </p>
@@ -52,17 +52,17 @@ import GlossyImage from './GlossyImage.astro';
     <div class="explore__bubbles">
       <GlossyImage num="05" alt="" sizes="(min-width: 48rem) 60vw, 100vw" class="explore__bg" />
       <div class="explore__veil" aria-hidden="true"></div>
-      <h2 class="explore__title">
+      <h2 class="explore__title" data-reveal="up">
         Descubre toda la colección: tonos y texturas pensados para
         <span class="swash">todo tipo de piel.<svg viewBox="0 0 300 20" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M2 14 C 60 6, 140 4, 298 10" /></svg></span>
       </h2>
-      <div class="explore__inset">
+      <div class="explore__inset" data-reveal="image" data-delay="0.25">
         <GlossyImage num="04" alt="Labios brillantes sujetando un cubito de hielo" sizes="(min-width: 48rem) 14vw, 30vw" />
       </div>
     </div>
-    <div class="explore__portrait">
+    <div class="explore__portrait" data-reveal="image" data-delay="0.1">
       <GlossyImage num="03" alt="Retrato de perfil con los ojos cerrados, piel luminosa y colorete rosado" sizes="(min-width: 48rem) 40vw, 100vw" position="center 30%" />
-      <span class="pill pill--c" aria-hidden="true">Piel</span>
+      <span class="pill pill--c" aria-hidden="true" data-reveal="up" data-delay="0.5">Piel</span>
     </div>
   </div>
 
@@ -70,7 +70,7 @@ import GlossyImage from './GlossyImage.astro';
   <div class="panel panel--ice">
     <GlossyImage num="06" alt="" sizes="100vw" class="ice__bg" />
     <div class="ice__veil" aria-hidden="true"></div>
-    <div class="mag">
+    <div class="mag" data-reveal="up">
       <h2 class="sr-only">Cool as ice: la colección más fresca</h2>
       <div class="mag__page mag__page--left">
         <GlossyImage num="10" alt="Piel de un vientre con gotas de agua, luz suave" sizes="(min-width: 48rem) 22vw, 40vw" class="mag__photo" />

@@ -79,6 +79,7 @@ a partir del Figma GlossyBar de Sandra. Tema `glossy.css` (lilas, hielo, violeta
 sobre lila). Titulares en Bloverly (pendiente de licencia web; mientras, Italiana) y Work Sans. Hero de tres
 paneles que se superponen al hacer scroll → Productos (polaroids) → Texturas → pie con barra escarchada.
 Fotos en `sectores/belleza/src/assets/glossy/` por número (`GlossyImage`); solo piel y cara, sin productos.
+Animaciones: el mismo sistema `data-reveal` de Brava (`src/scripts/animations.ts`), sin pantalla de carga.
 Rama de trabajo: `kit-belleza`.
 
 ## Publicación

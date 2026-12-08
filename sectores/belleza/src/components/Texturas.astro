@@ -20,19 +20,19 @@ const texturas = [
 
 <section id="texturas" class="texturas" aria-labelledby="texturas-title">
   <div class="texturas__head">
-    <p class="texturas__label">Texturas</p>
-    <h2 id="texturas-title" class="texturas__title">Tres texturas, <em>una piel jugosa.</em></h2>
+    <p class="texturas__label" data-reveal="up">Texturas</p>
+    <h2 id="texturas-title" class="texturas__title" data-reveal="up" data-delay="0.08">Tres texturas, <em>una piel jugosa.</em></h2>
   </div>
 
   <ul class="texturas__list" role="list">
-    {texturas.map((t) => (
+    {texturas.map((t, i) => (
       <li class="textura">
-        <div class="textura__photo">
+        <div class="textura__photo" data-reveal="image" data-delay={String(i * 0.12)}>
           <GlossyImage num={t.num} alt={t.alt} sizes="(min-width: 48rem) 28vw, 80vw" position={t.position} />
           <span class="textura__pill" aria-hidden="true">{t.pill}</span>
         </div>
-        <h3 class="textura__title">{t.title}</h3>
-        <p class="textura__text">{t.text}</p>
+        <h3 class="textura__title" data-reveal="up">{t.title}</h3>
+        <p class="textura__text" data-reveal="up" data-delay="0.08">{t.text}</p>
       </li>
     ))}
   </ul>
