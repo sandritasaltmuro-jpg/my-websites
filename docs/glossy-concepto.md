@@ -28,8 +28,9 @@ Productos · Texturas · Contacto (+ Instagram y TikTok a la derecha, logo centr
 - **Paleta medida**: lila papel `#C9C5D0` · hielo `#B8B7C5` / `#A9ACBD` · escarcha `#DFD8DD` ·
   blanco roto `#F8F8F8` · blanco `#FFFFFF` · violeta profundo `#150036` (texto y velo sobre fotos) ·
   violeta suave `#4A3F5C` (texto secundario) · rosa gloss `#8E2F63` (acentos).
-- **Contraste**: el blanco sobre lila del original no llega (1,7–2:1). El texto blanco va siempre
-  sobre fotos con velo violeta (`--veil`, `--veil-text`) o sobre las burbujas con velo.
+- **Contraste**: el blanco sobre lila del original no llega (1,7–2:1). Las fotos van limpias, sin velo
+  de color (decisión 9 dic); el texto blanco lleva detrás solo una sombra neutra suave (`--shade-text`,
+  `--pill-bg` en las píldoras).
 - **Tipografías**: titulares **Bloverly** (de pago, licencia web en Creative Market · ToniStudio;
   hasta tenerla se ve Italiana, salvo en ordenadores que la tengan instalada) · cuerpo, menú y
   etiquetas **Work Sans** (fina y fina cursiva) · logo: el wordmark "Glossy" del Figma (pendiente de
@@ -49,7 +50,7 @@ encoge y oscurece un poco.
 1. **Glossy Skin**: fotos partidas de ojos y labios con píldoras. H1:
    "Cosmética glossy · maquillaje y cuidado de la piel" + **Glossy Skin** / *Every Day* +
    *Descubre la magia de nuestra línea de maquillaje y rutina de cuidado de la piel, pensada para realzar tu brillo natural.*
-2. **Explora**: burbujas con velo, titular *Descubre toda la colección: tonos y texturas pensados para
+2. **Explora** (mitad y mitad): burbujas, titular *Descubre toda la colección: tonos y texturas pensados para
    todo tipo de piel* (subrayado a mano), foto pequeña de labios con hielo y retrato con píldora "Piel".
 3. **Cool as ice**: doble página de revista (en código) sobre fondo de hielo, "COOL AS / ICE" y píldora "Cuerpo".
 

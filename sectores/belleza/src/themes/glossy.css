@@ -10,8 +10,8 @@
    - Violeta sobre hielo (#B8B7C5): 9,8
    - Violeta suave (#4A3F5C) sobre blanco roto: 9,2 · sobre lila papel: 5,7 · sobre hielo: 4,9
    - Rosa gloss (#8E2F63) sobre blanco roto: 7,2 · sobre lila papel: 4,5 (justo) · sobre hielo: 3,9 → NO texto pequeño
-   - Blanco sobre lila o hielo: 1,7–2 → NUNCA. Blanco solo sobre fotos con velo violeta
-     (--veil) o sobre violeta (19,4)
+   - Blanco sobre lila o hielo: 1,7–2 → NUNCA. Blanco solo sobre fotos con sombra neutra
+     detrás del texto (--shade-text) o sobre violeta (19,4)
    ========================================================= */
 
 /* Bloverly (titulares del diseño original) es de pago: gratis solo para uso personal.
@@ -61,10 +61,11 @@
   --weight-light: 300;
 
   /* ---- Velos y vidrio ---- */
-  /* Velo violeta sobre fotos (en el original, #150036 al 20 %). Se sube en las zonas
-     con texto blanco para que llegue al contraste */
-  --veil: rgba(21, 0, 54, 0.2);
-  --veil-text: linear-gradient(180deg, rgba(21, 0, 54, 0) 28%, rgba(21, 0, 54, 0.62) 100%);
+  /* Fotos SIN velo de color (decisión 9 dic: las fotos se ven limpias).
+     Solo una sombra neutra y suave detrás del texto blanco, para que se lea */
+  --shade-text: linear-gradient(180deg, rgba(12, 8, 14, 0) 38%, rgba(12, 8, 14, 0.62) 100%);
+  --shade-top: linear-gradient(180deg, rgba(12, 8, 14, 0.32), rgba(12, 8, 14, 0));
+  --pill-bg: rgba(12, 8, 14, 0.42); /* texto de 14 px: blanco ≥ 4,5:1 también sobre piel clara */
   /* Vidrio escarchado (barra inferior, paneles sobre foto) */
   --frost-bg: rgba(223, 216, 221, 0.72);
   --frost-blur: blur(14px) saturate(1.1);

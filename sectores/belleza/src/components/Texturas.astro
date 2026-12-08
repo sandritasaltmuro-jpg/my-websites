@@ -88,12 +88,6 @@ const texturas = [
     box-shadow: var(--shadow-polaroid);
   }
   .textura__photo :global(.gimg) { position: absolute; inset: 0; }
-  .textura__photo::after {
-    content: '';
-    position: absolute;
-    inset: 0;
-    background: var(--veil);
-  }
   .textura__pill {
     position: absolute;
     left: 50%;
@@ -103,7 +97,7 @@ const texturas = [
     padding: 0.35rem 1rem;
     border: 1px solid rgba(255, 255, 255, 0.85);
     border-radius: var(--radius-pill);
-    background: rgba(21, 0, 54, 0.25);
+    background: var(--pill-bg);
     -webkit-backdrop-filter: blur(6px);
     backdrop-filter: blur(6px);
     font-size: var(--text-sm);
