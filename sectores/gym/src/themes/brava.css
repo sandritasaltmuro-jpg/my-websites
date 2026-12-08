@@ -64,9 +64,12 @@
   /* Fondo de secciones: de rojo intenso a rojo Brava. Seguro para texto crema
      en cualquier punto (5,0 → 7,3). NO usar crema apagada encima (baja de 4,5 en la zona Brava) */
   --gradient-section: linear-gradient(160deg, var(--brava-red-intense) 0%, var(--brava-red) 100%);
-  /* Resplandor naranja (ámbar → ladrillo) para esquinas de las secciones.
-     DECORATIVO: debajo solo titulares grandes o fotos, nunca texto pequeño */
-  --gradient-glow: radial-gradient(ellipse 60% 70% at 100% 0%, rgba(211, 128, 46, 0.75) 0%, rgba(210, 76, 48, 0.45) 40%, rgba(210, 76, 48, 0) 75%);
+  /* Resplandor naranja (ámbar → ladrillo) para la esquina superior derecha de las secciones.
+     Tamaño FIJO (48 × 36 rem) y centro un poco fuera de la caja: así no se estira en
+     secciones muy altas (en móvil hacía una franja vertical) y las etiquetas pequeñas
+     de la esquina se quedan por encima de 4,5:1 (revisión final, 8 dic).
+     Aun así, debajo de la zona más naranja solo titulares grandes o fotos */
+  --gradient-glow: radial-gradient(48rem 36rem at calc(100% + 6rem) -6rem, rgba(211, 128, 46, 0.75) 0%, rgba(210, 76, 48, 0.45) 40%, rgba(210, 76, 48, 0) 75%);
   --gradient-shadow: linear-gradient(180deg, var(--brava-burgundy) 0%, var(--brava-black) 100%);
   /* Capas sobre fotos para que el texto se lea siempre */
   --gradient-photo: linear-gradient(90deg, rgba(28, 15, 12, 0.88) 0%, rgba(94, 37, 27, 0.5) 45%, rgba(211, 128, 46, 0) 100%);

@@ -3,10 +3,11 @@
  * Header.astro (kit gym · Brava) — Cabecera fija y TRANSPARENTE sobre el Hero.
  * ---------------------------------------------------------------------------
  * - Arriba del todo es transparente: se ve la foto del Hero detrás.
- * - Al bajar, se rellena de borgoña con una línea fina para que el menú se lea
+ * - Al bajar, se rellena con el fondo del tema (rojo intenso) y una línea fina para que el menú se lea
  *   sobre cualquier sección (clase .is-scrolled, la pone el script).
  * - Tipografía: Space Mono en mayúsculas (la misma de las etiquetas del Hero),
- *   tanto el logo como el menú. Sin botón: la reserva va por el botón flotante.
+ *   tanto el logo como el menú. Sin botón de reserva (decisión 20 nov: las llamadas
+ *   a la acción se definirán más adelante).
  * - Móvil: botón de menú accesible (aria-expanded) que abre un panel a pantalla
  *   completa; se cierra con Escape, al elegir un enlace o al volver a pulsar.
  *
@@ -49,7 +50,7 @@ import Icon from './Icon.astro';
   const toggle = document.querySelector<HTMLButtonElement>('[data-menu-toggle]');
   const menu = document.querySelector<HTMLElement>('[data-menu]');
 
-  // Fondo borgoña en cuanto se baja un poco (arriba del todo, transparente)
+  // Fondo de color en cuanto se baja un poco (arriba del todo, transparente)
   const onScroll = () => header?.classList.toggle('is-scrolled', window.scrollY > 24);
   onScroll();
   window.addEventListener('scroll', onScroll, { passive: true });

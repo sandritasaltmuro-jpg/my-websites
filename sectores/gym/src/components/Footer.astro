@@ -326,7 +326,7 @@ const pad = (n: number) => String(n).padStart(2, '0');
   .gym-footer__bottom a {
     display: inline-flex;
     align-items: center;
-    min-height: 2rem;
+    min-height: var(--tap); /* 44 px: objetivo táctil mínimo (CLAUDE.md) */
   }
   address { font-style: normal; }
   .gym-footer__hours { margin-top: var(--space-3) !important; }

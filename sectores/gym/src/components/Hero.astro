@@ -163,6 +163,11 @@ const slides = [...clases, clasesHot[0]].map((c) => ({
     z-index: -1;
   }
   .hero__bg :global(.film) { width: 100%; height: 100%; }
+  /* Móvil: la foto horizontal se recorta mucho. Se encuadra en la mano, la mancuerna
+     y el tacón (lo que cuenta el concepto) en vez de solo el muslo */
+  @media (max-width: 47.99rem) {
+    .hero .hero__bg :global(.film img) { object-position: 44% 70%; }
+  }
   /* Degradados del tema: oscuro a la izquierda (titular) y abajo (textos y carrusel).
      En móvil el titular ocupa todo el ancho: se añade sombra también arriba */
   .hero__shade {
@@ -359,7 +364,14 @@ const slides = [...clases, clasesHot[0]].map((c) => ({
 
   /* ---- Tableta: más aire; abajo sigue apilado (en dos columnas no cabe el carrusel) ---- */
   @media (min-width: 48rem) {
-    .hero__shade { background: var(--hero-center-shade), var(--gradient-photo-bottom), var(--gradient-photo); }
+    /* Sombra fina arriba: el menú en crema caía sobre la piel iluminada de la foto */
+    .hero__shade {
+      background:
+        linear-gradient(180deg, rgba(28, 15, 12, 0.55) 0%, rgba(28, 15, 12, 0) 18%),
+        var(--hero-center-shade),
+        var(--gradient-photo-bottom),
+        var(--gradient-photo);
+    }
     .hero__top { padding: calc(var(--header-h) + var(--space-4)) var(--space-7) 0; }
     .hero__classes { padding: var(--space-6) var(--space-7); }
     .hero__pitch {

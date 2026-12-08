@@ -78,7 +78,7 @@ export const site = {
   },
 
   /** Imagen para compartir en redes (1200x630), dentro de /public */
-  ogImage: '/og-default.jpg',
+  ogImage: '/og-brava.jpg', // foto del Hero con el titular (1200x630)
 
   /** Menú principal. En una one-page, los enlaces van a las secciones (#servicios…) */
   nav: [
