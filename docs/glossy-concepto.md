@@ -105,7 +105,7 @@ Cuadrícula 2 × 2 a sangre: Agua (16) · Hielo (17) · Cristal (18) · Rocío (
 espaciadas; al pulsar se abre la descripción.
 
 ### Carta (`#contacto`)
-Papel azul grisáceo; sobre que se abre y saca una carta escrita a mano (Homemade Apple) con email e
+Papel azul grisáceo; sobre que se abre SOLO al llegar a la sección (sin botón) y saca una carta escrita a mano (Homemade Apple) con email e
 Instagram; alrededor, fotos de "Glossy friends" (20–23) pegadas con celo y caritas dibujadas que se arrastran
 (también con las flechas del teclado). Fotos y usuarias ficticias, indicado en la web.
 

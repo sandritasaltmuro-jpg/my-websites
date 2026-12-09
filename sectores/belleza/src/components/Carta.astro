@@ -3,13 +3,14 @@
  * Carta.astro (kit belleza · Glossy) — Contacto + "Glossy friends" en un collage.
  * ---------------------------------------------------------------------------
  * Inspirado en las referencias de sobre, polaroid y fotos pegadas con celo sobre papel.
- * - En el centro, un sobre: al pulsar el botón se abre la solapa, sube la carta
- *   escrita a mano y pasa delante, con el email e Instagram (enlaces de verdad).
+ * - En el centro, un sobre que SE ABRE SOLO al llegar a la sección (sin botón): se abre
+ *   la solapa, sube la carta escrita a mano y pasa delante, con el email e Instagram
+ *   (enlaces de verdad). Sin JavaScript o con "reducir movimiento", la carta ya está fuera.
  * - Alrededor, fotos de la comunidad pegadas con celo y dos caritas dibujadas: se
  *   pueden ARRASTRAR (ratón o dedo) y, con el teclado, mover con las flechas.
  *
- * Accesible: el botón del sobre tiene aria-expanded; mientras está cerrado, la carta
- * es "inert" (no se puede llegar a sus enlaces con el tabulador). Las fotos tienen
+ * Accesible: la carta y sus enlaces están siempre en el HTML y se llega a ellos con el
+ * tabulador (la animación es solo visual). Las fotos tienen
  * alt y se avisa de que son ficticias. Solo se anima transform/opacity.
  * Datos: email y redes de site.ts. Fotos y usuarias de "friends": ficticias (concepto).
  */
@@ -33,7 +34,7 @@ const friends = [
   <div class="carta__head">
     <p class="carta__label" data-reveal="up">Glossy friends</p>
     <h2 id="carta-title" class="carta__title" data-reveal="lines">Escríbenos.</h2>
-    <p class="carta__intro" data-reveal="up">Abre el sobre. Y mueve las fotos, que son de nuestra comunidad.</p>
+    <p class="carta__intro" data-reveal="up">Te hemos escrito una carta. Y mueve las fotos, que son de nuestra comunidad.</p>
   </div>
 
   <div class="board" data-board>
@@ -55,8 +56,8 @@ const friends = [
     <span class="sticker" style="--x: 64%; --y: 12%; --mx: 40%; --my: 4%; --r: 10deg" data-drag aria-hidden="true" set:html={caraCalma} />
 
     <!-- El sobre -->
-    <div class="env" data-env>
-      <div class="env__letter" data-letter inert>
+    <div class="env is-open" data-env>
+      <div class="env__letter" data-letter>
         <p class="env__hand">Querida piel glossy:</p>
         <p class="env__hand">Cuéntanos qué te preocupa, qué te encanta o qué tono buscas. Te leemos todas.</p>
         <ul class="env__links" role="list">
@@ -70,27 +71,26 @@ const friends = [
       <div class="env__back" aria-hidden="true"></div>
       <div class="env__front" aria-hidden="true"></div>
       <div class="env__flap" aria-hidden="true"></div>
-      <button type="button" class="env__btn" aria-expanded="false" data-env-toggle>
-        <span data-env-label>Abre la carta</span>
-      </button>
     </div>
   </div>
   <p class="carta__note">Fotos y usuarias ficticias · proyecto conceptual</p>
 </section>
 
 <script>
-  // ---- Sobre: abrir / cerrar ----
+  // ---- Sobre: se abre solo cuando se ve (una vez) ----
+  // En el HTML viene abierto (sin JS se lee la carta); aquí se cierra y se abre al llegar.
+  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   document.querySelectorAll<HTMLElement>('[data-env]').forEach((env) => {
-    const btn = env.querySelector<HTMLButtonElement>('[data-env-toggle]')!;
-    const label = env.querySelector<HTMLElement>('[data-env-label]')!;
-    const letter = env.querySelector<HTMLElement>('[data-letter]')!;
-    btn.addEventListener('click', () => {
-      const open = btn.getAttribute('aria-expanded') !== 'true';
-      btn.setAttribute('aria-expanded', String(open));
-      env.classList.toggle('is-open', open);
-      letter.inert = !open;
-      label.textContent = open ? 'Cierra la carta' : 'Abre la carta';
-    });
+    if (reduceMotion || !('IntersectionObserver' in window)) return;
+    env.classList.remove('is-open');
+    const io = new IntersectionObserver((entries) => {
+      if (!entries[0].isIntersecting) return;
+      io.disconnect();
+      setTimeout(() => env.classList.add('is-open'), 300); // un respiro antes de abrir
+    }, { threshold: 0.6 });
+    io.observe(env);
+    // Si alguien llega con el tabulador a un enlace de la carta, se abre ya
+    env.addEventListener('focusin', () => env.classList.add('is-open'));
   });
 
   // ---- Piezas arrastrables (ratón, dedo y flechas del teclado) ----
@@ -286,27 +286,6 @@ const friends = [
     color: var(--glossy-pink);
     text-underline-offset: 0.25em;
   }
-
-  /* Botón bajo el sobre */
-  .env__btn {
-    position: absolute;
-    left: 50%;
-    bottom: -1.4rem;
-    z-index: 7;
-    transform: translateX(-50%);
-    min-height: var(--tap);
-    padding: 0 1.2rem;
-    border: 0;
-    background: var(--glossy-violet);
-    color: var(--glossy-white);
-    font-size: var(--text-sm);
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
-    white-space: nowrap;
-    cursor: pointer;
-    box-shadow: 0 6px 16px rgba(21, 0, 54, 0.25);
-  }
-  .env__btn:hover { background: var(--glossy-pink); }
 
   @media (prefers-reduced-motion: reduce) {
     .env__flap,
