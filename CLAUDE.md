@@ -83,7 +83,7 @@ Dato sobre el ojo → Beneficios "Happy skin" → Texturas (2 × 2) → Carta (c
 Fotos en `sectores/belleza/src/assets/glossy/` por número (`GlossyImage`); solo piel y cara, sin productos, y **ninguna repetida**.
 Las 13–31 las genera Sandra con IA (lista y descripciones en `docs/glossy-concepto.md`, Parte 3); estilo cálido y húmedo de la Section 3 del FigJam.
 Fotos SIN velo de color (9 dic): solo sombra neutra detrás del texto blanco (`--shade-text`, `--pill-bg`). Segundo panel del Hero mitad y mitad.
-Animaciones: el mismo sistema `data-reveal` de Brava (`src/scripts/animations.ts`), sin pantalla de carga.
+Animaciones: el mismo sistema `data-reveal` de Brava (`src/scripts/animations.ts`) + `data-reveal="fade"` (solo fundido, para velos); arrancan con el evento `glossy:ready`.
 Rama de trabajo: `kit-belleza`.
 
 ## Publicación
