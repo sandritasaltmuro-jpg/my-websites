@@ -1,28 +1,33 @@
 ---
 /**
- * Preloader.astro (kit belleza · Glossy) — Pantalla de carga propia de Glossy.
+ * Preloader.astro (kit belleza · Glossy) — Pantalla de carga "cortina de hielo" (9 dic).
  * ---------------------------------------------------------------------------
- * La palabra "Glossy" grande en el centro se va "llenando" de brillo de abajo
- * arriba según carga la página (como un gloss que sube), con el porcentaje
- * pequeño debajo. Al terminar, la palabra se agranda y se desenfoca mientras el
- * fondo se desvanece (sale "derritiéndose", no como la cortina de Brava).
+ * Fondo de hielo (foto 06) que se mueve muy despacio, "Glossy" pequeño en el centro y una
+ * barra fina de progreso debajo que avanza según carga la página. Al terminar, el logo y la
+ * barra se desvanecen y el hielo se abre en dos mitades, como una cortina, hacia los lados.
  *
- * Va dentro de <body>, al principio (lo pone BaseLayout). El script del <head>
- * decide ANTES de pintar si se muestra: solo primera visita de la sesión y sin
- * "reducir movimiento". Sin JavaScript no se muestra nunca.
+ * Va dentro de <body>, al principio (lo pone BaseLayout). El script del <head> decide
+ * ANTES de pintar si se muestra: solo primera visita de la sesión y sin "reducir
+ * movimiento". Sin JavaScript no se muestra nunca.
  * La lógica está en src/scripts/preloader.ts (al terminar lanza "glossy:ready").
  */
 import { site } from '../config/site';
+import GlossyImage from './GlossyImage.astro';
 ---
 
 <div class="preloader" data-preloader aria-hidden="true">
-  <div class="preloader__mark">
-    <!-- Capa de abajo: la palabra apenas marcada -->
-    <span class="preloader__word preloader__word--base">{site.name}</span>
-    <!-- Capa de arriba: la palabra rellena de brillo, recortada según --progress -->
-    <span class="preloader__word preloader__word--fill">{site.name}</span>
+  <!-- Las dos mitades de la cortina: la misma foto de hielo, cada una con su mitad -->
+  <div class="preloader__half preloader__half--l">
+    <div class="preloader__ice"><GlossyImage num="06" alt="" sizes="100vw" widths={[800, 1400, 2000]} priority /></div>
   </div>
-  <p class="preloader__percent"><span data-percent>0</span>%</p>
+  <div class="preloader__half preloader__half--r">
+    <div class="preloader__ice"><GlossyImage num="06" alt="" sizes="100vw" widths={[800, 1400, 2000]} /></div>
+  </div>
+
+  <div class="preloader__center">
+    <span class="preloader__logo">{site.name}</span>
+    <span class="preloader__bar" data-bar><span></span></span>
+  </div>
 </div>
 
 <script>
@@ -37,70 +42,82 @@ import { site } from '../config/site';
     position: fixed;
     inset: 0;
     z-index: 1000;
-    place-content: center;
-    justify-items: center;
-    gap: var(--space-3);
-    /* Fondo blanco hielo con un halo lila: claro y luminoso */
-    background:
-      radial-gradient(ellipse 90% 70% at 50% 50%, rgba(223, 216, 221, 0.9), rgba(223, 216, 221, 0) 75%),
-      var(--glossy-white);
-    color: var(--glossy-violet);
-    /* Salida: el fondo se desvanece */
-    transition: opacity 0.9s cubic-bezier(0.65, 0, 0.35, 1) 0.15s;
+    place-items: center;
   }
-  /* Solo se muestra si el <head> lo ha decidido */
+  /* Solo se muestra si el <head> lo ha decidido; sigue visible mientras se abre */
   :global(html.is-loading) .preloader,
-  .preloader.is-leaving { display: grid; } /* sigue visible mientras se desvanece */
+  .preloader.is-leaving { display: grid; }
   :global(html.is-loading) body { overflow: hidden; }
-  .preloader.is-leaving { opacity: 0; }
 
-  .preloader__mark {
-    position: relative;
-    transition: transform 1s cubic-bezier(0.65, 0, 0.35, 1), filter 1s cubic-bezier(0.65, 0, 0.35, 1);
+  /* ---- Cortina: dos mitades que se van hacia los lados ---- */
+  .preloader__half {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    width: calc(50% + 1px); /* 1 px de solape: sin raya en la unión */
+    overflow: hidden;
+    background: var(--glossy-frost);
+    transition: transform 1.1s cubic-bezier(0.76, 0, 0.24, 1) 0.25s;
   }
-  .preloader.is-leaving .preloader__mark {
-    transform: scale(1.25);
-    filter: blur(14px);
-  }
+  .preloader__half--l { left: 0; }
+  .preloader__half--r { right: 0; }
+  .preloader.is-leaving .preloader__half--l { transform: translateX(-100%); }
+  .preloader.is-leaving .preloader__half--r { transform: translateX(100%); }
 
-  .preloader__word {
-    display: block;
-    font-family: var(--font-display);
-    font-weight: 400;
-    font-size: clamp(4.5rem, 19vw, 15rem);
-    line-height: 1;
-    letter-spacing: -0.01em;
-    padding: 0.1em 0.05em;
+  /* Cada mitad enseña su mitad de la misma foto (la foto mide el doble que la mitad) */
+  .preloader__ice {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    width: 200%;
+    animation: preloader-drift 14s ease-in-out infinite alternate;
   }
-  /* Base: la palabra apenas marcada, en violeta muy suave */
-  .preloader__word--base { color: rgba(21, 0, 54, 0.12); }
-  /* Relleno: degradado violeta → rosa con un reflejo blanco que pasa, como un gloss.
-     Se destapa de abajo arriba con clip-path según el progreso */
-  .preloader__word--fill {
+  .preloader__half--l .preloader__ice { left: 0; transform-origin: 100% 50%; }
+  .preloader__half--r .preloader__ice { right: 0; transform-origin: 0% 50%; }
+  .preloader__ice :global(.gimg) { position: absolute; inset: 0; }
+  /* Velo claro encima del hielo para que el logo violeta se lea */
+  .preloader__ice::after {
+    content: '';
     position: absolute;
     inset: 0;
-    background:
-      linear-gradient(105deg, rgba(255, 255, 255, 0) 38%, rgba(255, 255, 255, 0.75) 48%, rgba(255, 255, 255, 0) 58%) 0 0 / 250% 100%,
-      linear-gradient(180deg, var(--glossy-violet-soft) 0%, var(--glossy-violet) 55%, var(--glossy-pink) 100%);
-    -webkit-background-clip: text;
-    background-clip: text;
-    color: transparent;
-    clip-path: inset(calc((1 - var(--progress)) * 100%) 0 0 0);
-    animation: preloader-shine 2.2s linear infinite;
+    background: rgba(248, 248, 248, 0.35);
   }
-  @keyframes preloader-shine {
-    from { background-position: 120% 0, 0 0; }
-    to { background-position: -120% 0, 0 0; }
+  @keyframes preloader-drift {
+    from { transform: scale(1.04); }
+    to { transform: scale(1.12) translateY(-1.5%); }
   }
 
-  .preloader__percent {
-    font-family: var(--font-body);
-    font-size: var(--text-sm);
-    font-weight: var(--weight-light);
-    font-style: italic;
-    letter-spacing: 0.04em;
-    font-variant-numeric: tabular-nums;
+  /* ---- Logo pequeño y barra fina ---- */
+  .preloader__center {
+    position: relative;
+    z-index: 1;
+    display: grid;
+    justify-items: center;
+    gap: var(--space-4);
+    color: var(--glossy-violet);
     transition: opacity 0.4s ease;
   }
-  .preloader.is-leaving .preloader__percent { opacity: 0; }
+  .preloader.is-leaving .preloader__center { opacity: 0; }
+  .preloader__logo {
+    font-family: var(--font-body);
+    font-weight: 800;
+    font-size: var(--text-2xl);
+    letter-spacing: 0.01em;
+  }
+  .preloader__bar {
+    display: block;
+    width: 9rem;
+    height: 2px;
+    overflow: hidden;
+    border-radius: 2px;
+    background: rgba(21, 0, 54, 0.15);
+  }
+  .preloader__bar span {
+    display: block;
+    height: 100%;
+    background: currentColor;
+    transform-origin: left;
+    transform: scaleX(var(--progress));
+    transition: transform 0.3s ease;
+  }
 </style>

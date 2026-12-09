@@ -5,7 +5,8 @@
  * Como en el Figma: menú a la izquierda en Work Sans fina y cursiva, logo centrado
  * y redes a la derecha. Texto blanco sobre las fotos (cada panel del Hero lleva un
  * velo violeta arriba para que se lea). Al pasar el Hero, la cabecera se vuelve
- * escarchada con texto violeta (clase .is-solid, la pone el script).
+ * escarchada con texto violeta (clase .is-solid; desde el 9 dic siempre puesta, porque
+ * las fotos del Hero ya no llevan velo oscuro arriba).
  * Móvil: botón de menú que abre un panel a pantalla completa (Escape lo cierra).
  *
  * Logo: de momento el nombre en texto. Cuando Sandra exporte el logo del Figma
@@ -55,13 +56,13 @@ import Icon from './Icon.astro';
   const header = document.querySelector<HTMLElement>('[data-header]');
   const toggle = document.querySelector<HTMLButtonElement>('[data-menu-toggle]');
   const menu = document.querySelector<HTMLElement>('[data-menu]');
-  const hero = document.querySelector<HTMLElement>('[data-hero]');
 
   // Escarchada en cuanto se deja atrás el Hero. En páginas sin Hero (legales, 404),
   // siempre escarchada: el texto blanco no se leería sobre fondo claro
+  // (9 dic) Siempre escarchada: las fotos del Hero ya no llevan velo oscuro arriba,
+  // así que el menú blanco no se leería encima de la piel
   const onScroll = () => {
-    const limit = hero ? hero.offsetTop + hero.offsetHeight - 80 : -1;
-    header?.classList.toggle('is-solid', window.scrollY > limit);
+    header?.classList.add('is-solid');
   };
   onScroll();
   window.addEventListener('scroll', onScroll, { passive: true });

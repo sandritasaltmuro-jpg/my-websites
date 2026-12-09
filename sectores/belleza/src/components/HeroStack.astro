@@ -14,7 +14,7 @@
  * pequeño al final; sin él, la superposición funciona igual).
  *
  * Contraste: las fotos van limpias, sin velo de color. El texto blanco lleva detrás
- * una sombra neutra suave (--shade-text) solo donde hace falta; nunca blanco sobre lila liso.
+ * solo una sombra pegada a las letras (sin velos sobre las fotos); nunca blanco sobre lila liso.
  *
  * Fotos: src/assets/glossy/ por número (ver docs/glossy-concepto.md).
  */
@@ -32,7 +32,6 @@ import GlossyImage from './GlossyImage.astro';
       <GlossyImage num="02" alt="Labios con brillo y una burbuja de jabón rozando la boca" sizes="(min-width: 48rem) 50vw, 50vw" position="45% center" priority />
       <span class="pill pill--b" aria-hidden="true" data-reveal="up" data-delay="0.6">Labios</span>
     </div>
-    <div class="split__veil" aria-hidden="true" data-reveal="fade"></div>
 
     <div class="split__text">
       <h1 id="hero-title" class="split__title" data-reveal-group>
@@ -51,7 +50,6 @@ import GlossyImage from './GlossyImage.astro';
   <div class="panel panel--explore">
     <div class="explore__bubbles">
       <GlossyImage num="05" alt="" sizes="(min-width: 48rem) 60vw, 100vw" class="explore__bg" />
-      <div class="explore__veil" aria-hidden="true"></div>
       <h2 class="explore__title" data-reveal="up">
         Descubre toda la colección: tonos y texturas pensados para
         <span class="swash">todo tipo de piel.<svg viewBox="0 0 300 20" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M2 14 C 60 6, 140 4, 298 10" /></svg></span>
@@ -125,32 +123,11 @@ import GlossyImage from './GlossyImage.astro';
     color: #fff;
     isolation: isolate;
   }
-  /* Velo superior en todos los paneles: el menú blanco se lee siempre */
-  .panel::before {
-    content: '';
-    position: absolute;
-    inset: 0 0 auto 0;
-    height: 9rem;
-    background: var(--shade-top);
-    z-index: 3;
-    pointer-events: none;
-  }
-
-  /* El panel que queda debajo se encoge y se oscurece un poco al taparse.
-     El script pone --sink (0 → 1) según cuánto lo ha tapado el siguiente.
-     Solo transform y opacity (la sombra es una capa encima) */
+  /* El panel que queda debajo se encoge un poco al taparse (sin oscurecerlo: las fotos
+     se ven tal cual, decisión 9 dic). El script pone --sink (0 → 1). Solo transform */
   .panel {
     transform: scale(calc(1 - var(--sink, 0) * 0.06));
     transform-origin: 50% 0;
-  }
-  .panel::after {
-    content: '';
-    position: absolute;
-    inset: 0;
-    z-index: 5;
-    background: var(--glossy-violet);
-    opacity: calc(var(--sink, 0) * 0.35);
-    pointer-events: none;
   }
   /* Sin superposición con "reducir movimiento" */
   @media (prefers-reduced-motion: reduce) {
@@ -187,17 +164,9 @@ import GlossyImage from './GlossyImage.astro';
   .pill--a { left: 22%; top: 44%; }
   .pill--b { right: 22%; top: 44%; }
 
-  /* Sin velo de color: solo sombra neutra abajo, detrás del texto blanco */
-  /* El velo aparece con las fotos (data-reveal="fade"): antes, el panel se ve claro y
-     limpio, sin manchas grises. Incluye aquí la sombra superior del menú */
-  .panel--split::before { display: none; }
-  .split__veil {
-    position: absolute;
-    inset: 0;
-    z-index: 3;
-    pointer-events: none;
-    background: var(--shade-top) top / 100% 9rem no-repeat, var(--shade-text);
-  }
+  /* Fotos sin ningún velo encima (9 dic): el texto blanco lleva solo una sombra
+     propia, pegada a las letras, para leerse sobre la piel */
+  .split__text { text-shadow: 0 1px 2px rgba(12, 8, 14, 0.35), 0 2px 24px rgba(12, 8, 14, 0.45); }
   .split__text {
     position: absolute;
     z-index: 4;
@@ -236,8 +205,25 @@ import GlossyImage from './GlossyImage.astro';
     font-size: clamp(1.5rem, 1.1rem + 1.6vw, 2.5rem);
     line-height: 1.1;
   }
+  /* Textos pequeños: en una cápsula de cristal oscuro propia (solo detrás de las letras,
+     no un velo sobre la foto) para que se lean sobre cualquier zona de piel */
+  .split__text .eyebrow {
+    display: inline-block;
+    padding: 0.3rem 0.9rem;
+    border-radius: var(--radius-pill);
+    background: var(--pill-bg);
+    -webkit-backdrop-filter: blur(8px);
+    backdrop-filter: blur(8px);
+    text-shadow: none;
+  }
   .split__intro {
-    margin: 0 auto;
+    margin: var(--space-3) auto 0;
+    padding: var(--space-3) var(--space-4);
+    border-radius: 14px;
+    background: rgba(12, 8, 14, 0.32);
+    -webkit-backdrop-filter: blur(10px);
+    backdrop-filter: blur(10px);
+    text-shadow: none;
     max-width: 38ch;
     font-weight: var(--weight-light);
     font-size: var(--text-base);
@@ -260,14 +246,8 @@ import GlossyImage from './GlossyImage.astro';
     padding: 6rem var(--space-5) var(--space-6);
   }
   .explore__bubbles :global(.explore__bg) { position: absolute; inset: 0; z-index: -1; }
-  /* Las burbujas son grises claras: sombra neutra suave SOLO detrás del titular
-     para que el blanco pase de 3:1 (titular grande). Sin tinte de color */
-  .explore__veil {
-    position: absolute;
-    inset: 0;
-    z-index: -1;
-    background: radial-gradient(ellipse 75% 55% at 45% 50%, rgba(12, 8, 14, 0.38), rgba(12, 8, 14, 0) 78%);
-  }
+  /* Las burbujas son claras: el titular va en violeta, sin velo sobre la foto */
+  .explore__bubbles { color: var(--glossy-violet); }
   .explore__title {
     position: relative;
     max-width: 16ch;

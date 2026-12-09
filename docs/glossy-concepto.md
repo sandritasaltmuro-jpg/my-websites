@@ -50,9 +50,8 @@ Ninguna foto se repite en dos sitios (decisión 9 dic).
 ## Secciones
 
 ### Pantalla de carga
-"Glossy" grande en el centro que se llena de brillo de abajo arriba (degradado violeta-rosa con un
-reflejo que pasa) y porcentaje pequeño debajo. Sale agrandándose y desenfocándose. Fondo blanco con halo
-escarcha. Solo primera visita de la sesión, nunca con "reducir movimiento", ni en legales ni 404.
+"Cortina de hielo" (9 dic): fondo de hielo (06) que se mueve despacio, "Glossy" pequeño en el centro y una
+barra fina de progreso; al terminar, el hielo se abre en dos mitades hacia los lados. Solo primera visita de la sesión, nunca con "reducir movimiento", ni en legales ni 404.
 
 ### Hero · tres paneles que se superponen al hacer scroll (frames 1, 3 y 4)
 Cada panel ocupa una pantalla y se queda fijo; el siguiente sube y lo tapa. El de debajo se

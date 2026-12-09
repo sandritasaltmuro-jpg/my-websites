@@ -1,12 +1,12 @@
 /**
- * preloader.ts (kit belleza · Glossy) — Pantalla de carga: la palabra se llena de brillo.
+ * preloader.ts (kit belleza · Glossy) — Pantalla de carga "cortina de hielo".
  * ------------------------------------------------------------
  * - Mide carga REAL: imágenes marcadas con data-preload (el hero) y las fuentes.
  * - Dura como mínimo MIN_MS (para que se vea el efecto) y como máximo MAX_MS
  *   (nunca bloquea la web aunque algo tarde).
  * - Solo en la primera visita de la sesión; se salta con "reducir movimiento".
  *   (La decisión se toma antes, en un script en el <head>: ver Preloader.astro.)
- * - Al terminar se desvanece (la palabra se agranda y se desenfoca) y avisa al resto
+ * - Al terminar, el hielo se abre en dos mitades hacia los lados y avisa al resto
  *   con el evento "glossy:ready". Misma forma de medir que la de Brava, otro diseño.
  * Sin librerías: transiciones CSS.
  */
@@ -75,9 +75,8 @@ export function initPreloader() {
     root!.classList.add('is-leaving');
     // Las entradas empiezan mientras la pantalla se desvanece
     setTimeout(announceReady, 250);
-    // Se quita al acabar SU fundido (no el de la palabra o el porcentaje, que también lanzan el evento)
-    root!.addEventListener('transitionend', (e) => { if (e.target === root) root!.remove(); });
-    setTimeout(() => root!.remove(), 1600); // por si no llega el evento
+    // Se quita cuando la cortina ha terminado de abrirse (0,25 s de espera + 1,1 s)
+    setTimeout(() => root!.remove(), 1500);
   }
 
   requestAnimationFrame(tick);
