@@ -17,6 +17,8 @@ import Preloader from '../components/Preloader.astro';
 import '@fontsource-variable/work-sans/wght.css';
 import '@fontsource-variable/work-sans/wght-italic.css';
 import '@fontsource/italiana';
+// Precarga de la fuente de titulares (es lo primero que se ve: pantalla de carga y H1)
+import italianaUrl from '@fontsource/italiana/files/italiana-latin-400-normal.woff2?url';
 import '@fontsource/homemade-apple'; // letra a mano de la carta (sección Contacto)
 import '../styles/tokens.css';
 import '../styles/base.css';
@@ -41,6 +43,7 @@ const { showPreloader = true, ...seo } = Astro.props;
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="preload" href={italianaUrl} as="font" type="font/woff2" crossorigin />
     <SEO {...seo} />
     <LocalBusinessSchema />
     <!-- Decide ANTES de pintar: clase "js" y si se muestra la pantalla de carga

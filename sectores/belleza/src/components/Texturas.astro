@@ -22,6 +22,11 @@ const texturas = [
 ---
 
 <section id="texturas" class="tex" aria-labelledby="tex-title">
+  <!-- Titular encima de las cuatro fotos, en el centro -->
+  <div class="tex__head">
+    <h2 id="tex-title" class="tex__title" data-reveal="lines"><span class="t-sans">Texturas</span> que se sienten.</h2>
+  </div>
+
   <ul class="tex__grid" role="list">
     {texturas.map((t, i) => (
       <li class="tile" tabindex="0" data-reveal="image" data-delay={String(i * 0.08)}>
@@ -40,10 +45,6 @@ const texturas = [
     ))}
   </ul>
 
-  <!-- Titular encima de las cuatro fotos, en el centro -->
-  <div class="tex__head">
-    <h2 id="tex-title" class="tex__title" data-reveal="lines"><span class="t-sans">Texturas</span> que se sienten.</h2>
-  </div>
 </section>
 
 <style>
