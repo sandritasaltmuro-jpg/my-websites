@@ -113,9 +113,9 @@ centro (sin franja blanca aparte). Nombre en mayúsculas espaciadas; con ratón,
 encima (sin clics); en móvil se ve siempre.
 
 ### Manifiesto (ref. True Kind · 9 dic)
-Frase gigante en cuatro líneas que suben con el scroll: **BRILLO** *sin filtros.* **PIEL** *de verdad.*
-Gotas de gloss hechas con CSS que flotan a distinta velocidad, una línea a mano que se dibuja y cuatro
-compromisos con los iconos dibujados: Fórmulas ligeras · Sin promesas imposibles · Para todas las pieles · Hecha en Madrid.
+Rehecho el 9 dic: frase gigante **BRILLO** *sin filtros.* **PIEL** *de verdad.* cuyas letras se rellenan de violeta
+de izquierda a derecha al hacer scroll (como leyendo). Debajo, cuatro compromisos numerados 01–04 en una fila con
+línea fina, sin iconos: Fórmulas ligeras · Sin promesas imposibles · Para todas las pieles · Hecha en Madrid.
 
 ### Carta (`#contacto`)
 Papel azul grisáceo; sobre que se abre SOLO al llegar a la sección (sin botón) y saca una carta escrita a mano (Homemade Apple) con email e
@@ -124,7 +124,7 @@ Instagram; alrededor, fotos de "Glossy friends" (20–23) pegadas con celo y car
 
 ### Pie + barra escarchada
 Barra fija en escritorio (en el Figma era la newsletter; aquí, sin formularios, invita a Instagram).
-Pie: wordmark gigante, *Glossy skin, every day.*, email, redes, legales y etiqueta de concepto.
+Pie minimal en blanco (9 dic): línea fina con *Glossy skin, every day.* y los enlaces en fila (email, redes, legales); debajo "Glossy" enorme en violeta (serif de titulares) y la etiqueta de concepto.
 
 ---
 
@@ -137,7 +137,7 @@ Las texturas del Hero se reutilizan solo como fondo (no como foto de contenido).
 ## Recursos de la web (ref. True Kind, vista en Land-book · 9 dic)
 - **Titulares mixtos**: una parte en MAYÚSCULAS Work Sans (clase `.t-sans`, en `base.css`) y el resto en la serif.
 - **Líneas a mano** que se dibujan con el scroll (`LineaMano.astro`: arco en Productos, onda en Ingredientes,
-  lazo en el Manifiesto). Efectos de scroll en `src/scripts/scroll-fx.ts`.
+  ya no en el Manifiesto). Efectos de scroll en `src/scripts/scroll-fx.ts`.
 - Galería de inspiración que usa Sandra: **Land-book** (land-book.com).
 
 ## Imágenes (Parte 3) · `sectores/belleza/src/assets/glossy/`

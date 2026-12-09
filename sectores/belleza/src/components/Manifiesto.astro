@@ -1,64 +1,50 @@
 ---
 /**
- * Manifiesto.astro (kit belleza · Glossy) — Frase gigante de la marca (ref. True Kind, 9 dic).
+ * Manifiesto.astro (kit belleza · Glossy) — Frase gigante de la marca (ref. True Kind; rehecho 9 dic).
  * ---------------------------------------------------------------------------
  * Cuatro líneas enormes que alternan MAYÚSCULAS de palo seco y serif ("BRILLO sin filtros.
- * PIEL de verdad."): cada línea sube desde su máscara a medida que se hace scroll
- * (data-scrub-line, ver src/scripts/scroll-fx.ts). Alrededor, gotas de gloss hechas
- * con CSS que flotan a distinta velocidad (data-parallax) y una línea a mano que se dibuja.
- * Debajo, cuatro compromisos cortos con los iconos dibujados de la marca.
+ * PIEL de verdad."). Las letras empiezan casi transparentes y se van "rellenando" de violeta
+ * de izquierda a derecha a medida que se hace scroll, como quien lee (data-scrub-fill,
+ * ver src/scripts/scroll-fx.ts). Debajo, cuatro compromisos numerados en una fila con
+ * línea fina, estilo editorial (sin iconos).
  *
- * Accesible: el H2 es la frase completa; las gotas y la línea son decorativas.
- * Sin JavaScript o con "reducir movimiento": todo quieto y visible.
+ * Accesible: el H2 es la frase completa. Sin JavaScript o con "reducir movimiento",
+ * las letras se ven rellenas desde el principio.
  */
-import LineaMano from './LineaMano.astro';
-import gota from '../icons/gota.svg?raw';
-import brillo from '../icons/brillo.svg?raw';
-import calma from '../icons/calma.svg?raw';
-import amor from '../icons/amor.svg?raw';
-
 const valores = [
-  { icon: gota, title: 'Fórmulas ligeras', text: 'Texturas que no pesan ni pegan, para llevar todos los días.' },
-  { icon: brillo, title: 'Sin promesas imposibles', text: 'Hablamos de brillo y de cuidado, no de milagros.' },
-  { icon: calma, title: 'Para todas las pieles', text: 'Tonos y texturas pensados para cada tipo de piel.' },
-  { icon: amor, title: 'Hecha en Madrid', text: 'Diseñada y formulada cerca de ti.' },
+  { title: 'Fórmulas ligeras', text: 'Texturas que no pesan ni pegan, para llevar todos los días.' },
+  { title: 'Sin promesas imposibles', text: 'Hablamos de brillo y de cuidado, no de milagros.' },
+  { title: 'Para todas las pieles', text: 'Tonos y texturas pensados para cada tipo de piel.' },
+  { title: 'Hecha en Madrid', text: 'Diseñada y formulada cerca de ti.' },
 ];
 ---
 
 <section class="man" aria-labelledby="man-title">
-  <!-- Gotas de gloss (decorativas) -->
-  <span class="drop drop--pink" data-parallax="0.5" aria-hidden="true"></span>
-  <span class="drop drop--lilac" data-parallax="0.25" aria-hidden="true"></span>
-  <span class="drop drop--clear" data-parallax="0.7" aria-hidden="true"></span>
-  <LineaMano forma="lazo" class="man__line" />
-
   <p class="man__pill" data-reveal="up">Manifiesto</p>
 
   <h2 id="man-title" class="man__title">
-    <span class="man__mask"><span class="man__line-text t-sans" data-scrub-line>Brillo</span></span>
-    <span class="man__mask man__mask--r"><span class="man__line-text man__serif" data-scrub-line>sin filtros.</span></span>
-    <span class="man__mask"><span class="man__line-text t-sans" data-scrub-line>Piel</span></span>
-    <span class="man__mask man__mask--r"><span class="man__line-text man__serif" data-scrub-line>de verdad.</span></span>
+    <span class="man__line"><span class="man__fill t-sans" data-scrub-fill>Brillo</span></span>
+    <span class="man__line man__line--r"><span class="man__fill man__serif" data-scrub-fill>sin filtros.</span></span>
+    <span class="man__line"><span class="man__fill t-sans" data-scrub-fill>Piel</span></span>
+    <span class="man__line man__line--r"><span class="man__fill man__serif" data-scrub-fill>de verdad.</span></span>
   </h2>
 
-  <ul class="man__values" role="list">
+  <ol class="man__values" role="list">
     {valores.map((v, i) => (
       <li class="man__value" data-reveal="up" data-delay={String(i * 0.08)}>
-        <span class="man__icon" set:html={v.icon} aria-hidden="true" />
+        <span class="man__num" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
         <h3>{v.title}</h3>
         <p>{v.text}</p>
       </li>
     ))}
-  </ul>
+  </ol>
 </section>
 
 <style>
   .man {
-    position: relative;
-    overflow: hidden;
-    padding: var(--section-space) var(--space-5) calc(var(--section-space) + var(--space-6));
+    padding: var(--section-space) var(--space-5);
     background: var(--glossy-white);
-    isolation: isolate;
+    color: var(--glossy-violet);
   }
 
   .man__pill {
@@ -72,102 +58,67 @@ const valores = [
     text-transform: uppercase;
   }
 
-  /* Titular gigante: cada línea en su máscara (con aire para las tildes) */
   .man__title {
     margin: 0 auto;
-    max-width: 72rem;
+    max-width: 80rem;
     font-family: var(--font-display);
     font-weight: 400;
     font-size: clamp(3.5rem, 1rem + 11vw, 11rem);
     line-height: 0.95;
     letter-spacing: -0.01em;
   }
-  .man__mask {
-    display: block;
-    overflow: hidden;
-    padding-block: 0.08em;
-    margin-block: -0.08em;
-  }
-  .man__mask--r { text-align: right; }
-  .man__line-text { display: inline-block; }
-  .man__line-text.t-sans { font-size: 0.82em; letter-spacing: -0.04em; }
+  .man__line { display: block; }
+  .man__line--r { text-align: right; }
+  .man__fill.t-sans { font-size: 0.82em; letter-spacing: -0.04em; }
   .man__serif { font-style: italic; }
 
-  /* ---- Gotas de gloss: formas blandas con reflejos (solo CSS) ---- */
-  .drop {
-    position: absolute;
-    z-index: -1;
-    border-radius: 52% 48% 58% 42% / 46% 56% 44% 54%;
-    box-shadow:
-      inset -12px -16px 28px rgba(21, 0, 54, 0.12),
-      inset 12px 12px 22px rgba(255, 255, 255, 0.75),
-      0 24px 40px rgba(21, 0, 54, 0.1);
-  }
-  .drop::after {
-    content: '';
-    position: absolute;
-    left: 22%;
-    top: 18%;
-    width: 18%;
-    height: 12%;
-    border-radius: 50%;
-    background: rgba(255, 255, 255, 0.9);
-    filter: blur(1px);
-    transform: rotate(-30deg);
-  }
-  .drop--pink {
-    right: 8%;
-    top: 14%;
-    width: clamp(5rem, 12vw, 10rem);
-    aspect-ratio: 1 / 1.25;
-    background: radial-gradient(circle at 40% 35%, #f6c3d8, #d77fa6 70%, #b25182);
-  }
-  .drop--lilac {
-    left: 4%;
-    top: 46%;
-    width: clamp(4rem, 9vw, 7rem);
-    aspect-ratio: 1;
-    background: radial-gradient(circle at 40% 35%, #f1eef6, #c9c5d0 70%, #a9acbd);
-  }
-  .drop--clear {
-    right: 30%;
-    bottom: 8%;
-    width: clamp(3rem, 6vw, 5rem);
-    aspect-ratio: 1 / 1.15;
-    background: radial-gradient(circle at 40% 35%, rgba(255, 255, 255, 0.9), rgba(223, 216, 221, 0.6) 70%, rgba(169, 172, 189, 0.6));
+  /* Relleno de lectura: mitad violeta, mitad casi transparente; JS desplaza el corte.
+     Por defecto (sin JS) se ve todo violeta. */
+  .man__fill {
+    display: inline-block;
+    padding-block: 0.06em;
+    background: linear-gradient(90deg, var(--glossy-violet) 50%, rgba(21, 0, 54, 0.12) 50%) 0 0 / 200% 100%;
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
   }
 
-  :global(.man__line) {
-    left: 28%;
-    top: 4%;
-    width: min(46rem, 60vw);
-    height: auto;
-    z-index: -1;
-  }
-
-  /* Compromisos: cuatro columnas en escritorio, dos en móvil */
+  /* Compromisos: fila con línea fina arriba, número pequeño y texto */
   .man__values {
     display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: var(--space-6) var(--space-5);
-    max-width: 72rem;
-    margin: var(--space-8) auto 0;
+    grid-template-columns: 1fr;
+    max-width: 80rem;
+    margin: var(--space-9) auto 0;
     padding: 0;
     list-style: none;
+    border-top: 1px solid rgba(21, 0, 54, 0.2);
   }
-  .man__icon { display: grid; align-items: end; height: 2.5rem; width: 2.25rem; color: var(--glossy-pink); }
-  .man__icon :global(svg) { width: 100%; height: auto; }
+  .man__value {
+    display: grid;
+    grid-template-columns: 3rem 1fr;
+    gap: 0 var(--space-3);
+    padding: var(--space-4) 0;
+    border-bottom: 1px solid rgba(21, 0, 54, 0.12);
+  }
+  .man__num { grid-row: span 2; font-size: var(--text-xs); letter-spacing: 0.1em; color: var(--color-muted); padding-top: 0.2rem; }
   .man__value h3 {
-    margin: var(--space-3) 0 var(--space-1);
+    margin: 0 0 var(--space-1);
     font-family: var(--font-body);
-    line-height: var(--leading-snug);
     font-size: var(--text-base);
     font-weight: 500;
+    line-height: var(--leading-snug);
   }
   .man__value p { margin: 0; font-size: var(--text-sm); line-height: var(--leading-snug); color: var(--color-muted); }
 
   @media (min-width: 48rem) {
     .man { padding-inline: var(--space-7); }
-    .man__values { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--space-7); }
+    .man__values { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+    .man__value {
+      grid-template-columns: 1fr;
+      padding: var(--space-5) var(--space-5) 0 0;
+      border-bottom: 0;
+    }
+    .man__value + .man__value { padding-left: var(--space-5); border-left: 1px solid rgba(21, 0, 54, 0.12); }
+    .man__num { grid-row: auto; margin-bottom: var(--space-4); }
   }
 </style>

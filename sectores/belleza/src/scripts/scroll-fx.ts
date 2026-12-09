@@ -4,7 +4,8 @@
  * Complementa a animations.ts (que hace las entradas una sola vez). Aquí, lo que
  * avanza y retrocede con el scroll:
  *   data-draw          → en un <path pathLength="1">: la línea se dibuja al bajar (LineaMano)
- *   data-scrub-line    → línea de un titular gigante que sube desde su máscara (Manifiesto)
+ *   data-scrub-line    → línea de un titular gigante que sube desde su máscara
+ *   data-scrub-fill    → texto que se rellena de color de izquierda a derecha al leer (Manifiesto)
  *   data-parallax="0.3"→ elemento que se mueve más despacio/rápido que el scroll
  *   data-fondo-vivo    → fondo de textura (FondoVivo) que se desplaza un poco hacia el ratón
  *
@@ -69,6 +70,19 @@ export function initScrollFx() {
           scrub: 0.5,
         },
         delay: i * 0.02,
+      }
+    );
+  });
+
+  // ---- Texto que se rellena al hacer scroll (fondo 200 % con el corte a la mitad) ----
+  document.querySelectorAll<HTMLElement>('[data-scrub-fill]').forEach((el) => {
+    gsap.fromTo(
+      el,
+      { backgroundPosition: '100% 0' },
+      {
+        backgroundPosition: '0% 0',
+        ease: 'none',
+        scrollTrigger: { trigger: el, start: 'top 85%', end: 'top 45%', scrub: 0.4 },
       }
     );
   });
