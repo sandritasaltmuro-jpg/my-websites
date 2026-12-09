@@ -1,13 +1,13 @@
 /**
- * preloader.ts — Pantalla de carga con contador tipo odómetro.
+ * preloader.ts (kit belleza · Glossy) — Pantalla de carga: la palabra se llena de brillo.
  * ------------------------------------------------------------
  * - Mide carga REAL: imágenes marcadas con data-preload (el hero) y las fuentes.
  * - Dura como mínimo MIN_MS (para que se vea el efecto) y como máximo MAX_MS
  *   (nunca bloquea la web aunque algo tarde).
  * - Solo en la primera visita de la sesión; se salta con "reducir movimiento".
  *   (La decisión se toma antes, en un script en el <head>: ver Preloader.astro.)
- * - Al terminar se desliza hacia arriba y avisa al resto con el evento "glossy:ready".
- * Copia del kit gym (Brava) adaptada a Glossy.
+ * - Al terminar se desvanece (la palabra se agranda y se desenfoca) y avisa al resto
+ *   con el evento "glossy:ready". Misma forma de medir que la de Brava, otro diseño.
  * Sin librerías: transiciones CSS.
  */
 
@@ -21,14 +21,11 @@ export function announceReady() {
   (window as any).__glossyReady = true;
 }
 
-/** Pone un número (0–100) en las columnas de dígitos del odómetro */
+/** Pone el progreso (0–100): sube el relleno de la palabra y escribe el porcentaje */
 function setCounter(root: HTMLElement, value: number) {
-  const text = String(Math.round(value)).padStart(3, '0');
-  root.querySelectorAll<HTMLElement>('[data-digit]').forEach((col, i) => {
-    const d = Number(text[i]);
-    col.style.transform = `translateY(${-d * 10}%)`;
-  });
-  root.querySelector<HTMLElement>('[data-bar]')?.style.setProperty('--progress', String(value / 100));
+  root.style.setProperty('--progress', String(value / 100));
+  const pct = root.querySelector<HTMLElement>('[data-percent]');
+  if (pct) pct.textContent = String(Math.round(value));
 }
 
 export function initPreloader() {
@@ -76,9 +73,10 @@ export function initPreloader() {
   function finish() {
     try { sessionStorage.setItem('glossy-loaded', '1'); } catch {}
     root!.classList.add('is-leaving');
-    // Las entradas empiezan mientras la cortina sube (como en Lusion)
+    // Las entradas empiezan mientras la pantalla se desvanece
     setTimeout(announceReady, 250);
-    root!.addEventListener('transitionend', () => root!.remove(), { once: true });
+    // Se quita al acabar SU fundido (no el de la palabra o el porcentaje, que también lanzan el evento)
+    root!.addEventListener('transitionend', (e) => { if (e.target === root) root!.remove(); });
     setTimeout(() => root!.remove(), 1600); // por si no llega el evento
   }
 

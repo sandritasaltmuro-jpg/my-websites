@@ -1,8 +1,11 @@
 ---
 /**
- * Preloader.astro (kit belleza · Glossy) — Pantalla de carga con contador gigante
- * abajo a la izquierda (dígitos que ruedan, tipo odómetro). Misma mecánica que la
- * de Brava (kit gym), con el aire de Glossy: fondo claro lila-hielo y texto violeta.
+ * Preloader.astro (kit belleza · Glossy) — Pantalla de carga propia de Glossy.
+ * ---------------------------------------------------------------------------
+ * La palabra "Glossy" grande en el centro se va "llenando" de brillo de abajo
+ * arriba según carga la página (como un gloss que sube), con el porcentaje
+ * pequeño debajo. Al terminar, la palabra se agranda y se desenfoca mientras el
+ * fondo se desvanece (sale "derritiéndose", no como la cortina de Brava).
  *
  * Va dentro de <body>, al principio (lo pone BaseLayout). El script del <head>
  * decide ANTES de pintar si se muestra: solo primera visita de la sesión y sin
@@ -10,30 +13,16 @@
  * La lógica está en src/scripts/preloader.ts (al terminar lanza "glossy:ready").
  */
 import { site } from '../config/site';
-
-const digits = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9];
 ---
 
 <div class="preloader" data-preloader aria-hidden="true">
-  <div class="preloader__top">
-    <span class="preloader__brand">{site.name}</span>
-    <span>Glossy Skin · Every Day</span>
+  <div class="preloader__mark">
+    <!-- Capa de abajo: la palabra apenas marcada -->
+    <span class="preloader__word preloader__word--base">{site.name}</span>
+    <!-- Capa de arriba: la palabra rellena de brillo, recortada según --progress -->
+    <span class="preloader__word preloader__word--fill">{site.name}</span>
   </div>
-
-  <div class="preloader__bar" data-bar><span></span></div>
-
-  <div class="preloader__bottom">
-    <div class="preloader__counter">
-      {[0, 1, 2].map(() => (
-        <span class="preloader__digit">
-          <span class="preloader__strip" data-digit>
-            {digits.map((d) => <span>{d}</span>)}
-          </span>
-        </span>
-      ))}
-    </div>
-    <span class="preloader__label">Cargando</span>
-  </div>
+  <p class="preloader__percent"><span data-percent>0</span>%</p>
 </div>
 
 <script>
@@ -43,81 +32,75 @@ const digits = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9];
 
 <style>
   .preloader {
+    --progress: 0;
     display: none;
     position: fixed;
     inset: 0;
     z-index: 1000;
-    /* Fondo claro: hielo arriba que se funde en lila, con un brillo suave (nada oscuro) */
+    place-content: center;
+    justify-items: center;
+    gap: var(--space-3);
+    /* Fondo blanco hielo con un halo lila: claro y luminoso */
     background:
-      radial-gradient(ellipse 70% 55% at 78% 22%, rgba(255, 255, 255, 0.7), rgba(255, 255, 255, 0) 70%),
-      linear-gradient(165deg, var(--glossy-frost) 0%, var(--glossy-lilac) 60%, var(--glossy-ice) 100%);
+      radial-gradient(ellipse 90% 70% at 50% 50%, rgba(223, 216, 221, 0.9), rgba(223, 216, 221, 0) 75%),
+      var(--glossy-white);
     color: var(--glossy-violet);
-    padding: var(--space-5);
-    flex-direction: column;
-    justify-content: space-between;
-    /* Salida: la cortina sube */
-    transition: transform 0.9s cubic-bezier(0.76, 0, 0.24, 1);
+    /* Salida: el fondo se desvanece */
+    transition: opacity 0.9s cubic-bezier(0.65, 0, 0.35, 1) 0.15s;
   }
   /* Solo se muestra si el <head> lo ha decidido */
-  :global(html.is-loading) .preloader { display: flex; }
+  :global(html.is-loading) .preloader,
+  .preloader.is-leaving { display: grid; } /* sigue visible mientras se desvanece */
   :global(html.is-loading) body { overflow: hidden; }
-  .preloader.is-leaving { transform: translateY(-100%); }
+  .preloader.is-leaving { opacity: 0; }
 
-  .preloader__top,
-  .preloader__label {
+  .preloader__mark {
+    position: relative;
+    transition: transform 1s cubic-bezier(0.65, 0, 0.35, 1), filter 1s cubic-bezier(0.65, 0, 0.35, 1);
+  }
+  .preloader.is-leaving .preloader__mark {
+    transform: scale(1.25);
+    filter: blur(14px);
+  }
+
+  .preloader__word {
+    display: block;
+    font-family: var(--font-display);
+    font-weight: 400;
+    font-size: clamp(4.5rem, 19vw, 15rem);
+    line-height: 1;
+    letter-spacing: -0.01em;
+    padding: 0.1em 0.05em;
+  }
+  /* Base: la palabra apenas marcada, en violeta muy suave */
+  .preloader__word--base { color: rgba(21, 0, 54, 0.12); }
+  /* Relleno: degradado violeta → rosa con un reflejo blanco que pasa, como un gloss.
+     Se destapa de abajo arriba con clip-path según el progreso */
+  .preloader__word--fill {
+    position: absolute;
+    inset: 0;
+    background:
+      linear-gradient(105deg, rgba(255, 255, 255, 0) 38%, rgba(255, 255, 255, 0.75) 48%, rgba(255, 255, 255, 0) 58%) 0 0 / 250% 100%,
+      linear-gradient(180deg, var(--glossy-violet-soft) 0%, var(--glossy-violet) 55%, var(--glossy-pink) 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    clip-path: inset(calc((1 - var(--progress)) * 100%) 0 0 0);
+    animation: preloader-shine 2.2s linear infinite;
+  }
+  @keyframes preloader-shine {
+    from { background-position: 120% 0, 0 0; }
+    to { background-position: -120% 0, 0 0; }
+  }
+
+  .preloader__percent {
     font-family: var(--font-body);
     font-size: var(--text-sm);
     font-weight: var(--weight-light);
     font-style: italic;
+    letter-spacing: 0.04em;
+    font-variant-numeric: tabular-nums;
+    transition: opacity 0.4s ease;
   }
-  .preloader__top { display: flex; justify-content: space-between; gap: var(--space-4); }
-  .preloader__brand { font-style: normal; font-weight: 800; letter-spacing: 0.02em; }
-
-  /* Barrita central (como en Brava), fina y redondeada */
-  .preloader__bar {
-    position: absolute;
-    left: 50%;
-    top: 50%;
-    width: 96px;
-    height: 4px;
-    border-radius: 4px;
-    overflow: hidden;
-    transform: translate(-50%, -50%);
-    background: rgba(21, 0, 54, 0.14);
-    --progress: 0;
-  }
-  .preloader__bar span {
-    display: block;
-    height: 100%;
-    background: currentColor;
-    transform-origin: left;
-    transform: scaleX(var(--progress));
-  }
-
-  .preloader__bottom { display: flex; justify-content: space-between; align-items: flex-end; }
-
-  /* Contador gigante en la tipografía de titulares: cada dígito es una tira 0–9 que se desplaza */
-  .preloader__counter {
-    display: flex;
-    font-family: var(--font-display);
-    font-weight: 400;
-    font-size: clamp(6rem, 26vw, 22rem);
-    line-height: 1;
-    margin-bottom: -0.1em;
-  }
-  /* Ancho fijo por dígito: la Italiana no tiene números de ancho igual y el "1" bailaría */
-  .preloader__digit {
-    display: block;
-    width: 0.6em;
-    text-align: center;
-    height: 1em;
-    overflow: hidden;
-  }
-  .preloader__strip {
-    display: flex;
-    flex-direction: column;
-    transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
-  }
-  .preloader__strip span { display: block; height: 1em; line-height: 1; }
-  .preloader__label { padding-bottom: 0.6em; }
+  .preloader.is-leaving .preloader__percent { opacity: 0; }
 </style>
