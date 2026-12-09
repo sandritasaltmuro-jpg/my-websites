@@ -6,6 +6,7 @@
  *   data-draw          → en un <path pathLength="1">: la línea se dibuja al bajar (LineaMano)
  *   data-scrub-line    → línea de un titular gigante que sube desde su máscara (Manifiesto)
  *   data-parallax="0.3"→ elemento que se mueve más despacio/rápido que el scroll
+ *   data-fondo-vivo    → fondo de textura (FondoVivo) que se desplaza un poco hacia el ratón
  *
  * - Con "reducir movimiento" no se hace nada: todo queda en su sitio y visible.
  * - Sin JavaScript tampoco: el CSS deja todo visible por defecto (aquí se esconde
@@ -18,6 +19,26 @@ gsap.registerPlugin(ScrollTrigger);
 
 export function initScrollFx() {
   if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+  // ---- Fondos vivos: siguen al ratón (solo con ratón; en móvil se quedan con su deriva lenta) ----
+  if (window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
+    document.querySelectorAll<HTMLElement>('[data-fondo-vivo]').forEach((fondo) => {
+      const zona = fondo.parentElement!;
+      let frame = 0;
+      zona.addEventListener('pointermove', (e) => {
+        cancelAnimationFrame(frame);
+        frame = requestAnimationFrame(() => {
+          const r = zona.getBoundingClientRect();
+          fondo.style.setProperty('--mx', (((e.clientX - r.left) / r.width) * 2 - 1).toFixed(3));
+          fondo.style.setProperty('--my', (((e.clientY - r.top) / r.height) * 2 - 1).toFixed(3));
+        });
+      });
+      zona.addEventListener('pointerleave', () => {
+        fondo.style.setProperty('--mx', '0');
+        fondo.style.setProperty('--my', '0');
+      });
+    });
+  }
 
   // ---- Líneas a mano que se dibujan ----
   document.querySelectorAll<SVGPathElement>('[data-draw]').forEach((path) => {

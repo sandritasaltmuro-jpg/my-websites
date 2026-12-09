@@ -16,6 +16,7 @@
  * Foto: 15 (generada con IA); mientras no esté, usa la 03.
  */
 import GlossyImage from './GlossyImage.astro';
+import FondoVivo from './FondoVivo.astro';
 import gota from '../icons/gota.svg?raw';
 import brillo from '../icons/brillo.svg?raw';
 import calma from '../icons/calma.svg?raw';
@@ -30,6 +31,7 @@ const opciones = [
 ---
 
 <section id="beneficios" class="ben" aria-labelledby="ben-title" data-ben>
+  <FondoVivo textura="espuma" velo={0.5} />
   <div class="ben__photo" data-reveal="image">
     <GlossyImage num="15" alt="Chica sonriente con una toalla blanca en el pelo y la piel luminosa" sizes="(min-width: 48rem) 70vw, 100vw" position="center 25%" />
     <!-- Capas de luz que se encienden según la opción elegida -->
@@ -129,9 +131,10 @@ const opciones = [
     display: grid;
     gap: var(--space-6);
     padding: var(--section-space) var(--space-5);
-    /* Mismo beige que el fondo de la foto 15: la foto se funde con la sección y parece
-       que la imagen la ocupa entera (si se cambia la foto, ajustar estos dos tonos) */
-    background: radial-gradient(ellipse 90% 80% at 62% 45%, #e6ded3 0%, #d6cabb 100%);
+    /* Fondo de espuma viva (FondoVivo); la foto se funde con él por la izquierda */
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
   }
   .ben__side { display: contents; }
   .ben__head { order: -1; }
@@ -315,8 +318,8 @@ const opciones = [
     }
     .ben__photo :global(.gimg),
     .ben__photo .fx {
-      -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 28%);
-      mask-image: linear-gradient(90deg, transparent 0%, #000 28%);
+      -webkit-mask-image: linear-gradient(90deg, transparent 0%, transparent 8%, #000 52%);
+      mask-image: linear-gradient(90deg, transparent 0%, transparent 8%, #000 52%);
     }
     .ben__side { grid-column: 1; grid-row: 1; position: relative; z-index: 1; }
     .menu { left: 20%; }

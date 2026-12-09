@@ -1,0 +1,167 @@
+---
+/**
+ * Coleccion.astro (kit belleza · Glossy) — Productos en tubo metálico (ref. Section 3 del FigJam:
+ * tubos de aluminio con la crema saliendo; tarjetas en fila de True Kind).
+ * ---------------------------------------------------------------------------
+ * Fondo de hielo vivo (FondoVivo). Titular a la izquierda y una fila de tarjetas que se
+ * desliza en horizontal (con el dedo, la rueda/trackpad o las flechas). Cada tarjeta:
+ * foto del producto, etiqueta en píldora, nombre, qué es y una frase.
+ * Es la ÚNICA sección con productos a la vista; el resto de la web es solo piel.
+ * Sin tienda ni precios (web de escaparate).
+ *
+ * Accesible: la fila es una lista con scroll propio y nombre; las flechas son botones
+ * con nombre que desplazan una tarjeta. Sin JavaScript se desliza igual con el dedo o el ratón.
+ * Datos: src/data/coleccion.ts
+ */
+import GlossyImage from './GlossyImage.astro';
+import FondoVivo from './FondoVivo.astro';
+import { coleccion } from '../data/coleccion';
+---
+
+<section id="coleccion" class="col" aria-labelledby="col-title" data-col>
+  <FondoVivo textura="hielo" velo={0.35} />
+
+  <header class="col__head">
+    <p class="col__pill" data-reveal="up">Colección</p>
+    <h2 id="col-title" class="col__title" data-reveal="lines"><span class="t-sans">Brillo</span> en tubo de metal</h2>
+    <p class="col__intro" data-reveal="up" data-delay="0.1">Aluminio reciclable, dosis justa y nada de aire dentro: la fórmula se conserva fresca hasta el final.</p>
+    <div class="col__nav">
+      <button type="button" class="col__arrow" data-prev aria-label="Producto anterior">←</button>
+      <button type="button" class="col__arrow" data-next aria-label="Producto siguiente">→</button>
+    </div>
+  </header>
+
+  <ul class="col__track" role="list" aria-label="Productos de la colección" tabindex="0" data-track>
+    {coleccion.map((p, i) => (
+      <li class="card" data-reveal="up" data-delay={String(i * 0.08)}>
+        <div class="card__photo">
+          <GlossyImage num={p.photo} alt={p.alt} sizes="(min-width: 48rem) 22rem, 78vw" widths={[400, 700, 1000]} />
+          <span class="card__tag">{p.tag}</span>
+        </div>
+        <div class="card__body">
+          <h3 class="card__name">{p.name}</h3>
+          <p class="card__type">{p.type}</p>
+          <p class="card__text">{p.text}</p>
+        </div>
+      </li>
+    ))}
+  </ul>
+</section>
+
+<script>
+  document.querySelectorAll<HTMLElement>('[data-col]').forEach((root) => {
+    const track = root.querySelector<HTMLElement>('[data-track]')!;
+    const step = () => (track.querySelector<HTMLElement>('.card')?.offsetWidth ?? 300) + 24;
+    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    root.querySelector('[data-prev]')?.addEventListener('click', () => track.scrollBy({ left: -step(), behavior: reduce ? 'auto' : 'smooth' }));
+    root.querySelector('[data-next]')?.addEventListener('click', () => track.scrollBy({ left: step(), behavior: reduce ? 'auto' : 'smooth' }));
+  });
+</script>
+
+<style>
+  .col {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    padding: var(--section-space) 0 calc(var(--section-space) + var(--space-5));
+  }
+
+  .col__head {
+    display: grid;
+    gap: var(--space-3);
+    max-width: 72rem;
+    margin: 0 auto var(--space-7);
+    padding-inline: var(--space-5);
+  }
+  .col__pill {
+    justify-self: start;
+    margin: 0;
+    padding: 0.3rem 1rem;
+    border: 1px solid rgba(21, 0, 54, 0.35);
+    border-radius: var(--radius-pill);
+    background: rgba(248, 248, 248, 0.6);
+    font-size: var(--text-xs);
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+  }
+  .col__title {
+    margin: 0;
+    font-family: var(--font-display);
+    font-weight: 400;
+    font-size: clamp(2.5rem, 1.5rem + 4vw, 4.75rem);
+    line-height: 1;
+    max-width: 14ch;
+  }
+  .col__intro { margin: 0; max-width: 40ch; color: var(--glossy-violet); }
+  .col__nav { display: flex; gap: var(--space-2); }
+  .col__arrow {
+    width: var(--tap);
+    height: var(--tap);
+    border: 1px solid rgba(21, 0, 54, 0.35);
+    border-radius: 50%;
+    background: rgba(248, 248, 248, 0.7);
+    color: var(--glossy-violet);
+    font-size: var(--text-lg);
+    cursor: pointer;
+  }
+  .col__arrow:hover { background: #fff; border-color: var(--glossy-violet); }
+
+  /* Fila de tarjetas con scroll horizontal y "imán" en cada tarjeta */
+  .col__track {
+    display: flex;
+    gap: var(--space-5);
+    margin: 0;
+    padding: 0 var(--space-5) var(--space-3);
+    list-style: none;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scroll-padding-inline: var(--space-5);
+    scrollbar-width: none;
+  }
+  .col__track::-webkit-scrollbar { display: none; }
+  .col__track:focus-visible { outline: 3px solid var(--glossy-violet); outline-offset: 4px; }
+
+  /* Tarjeta de cristal escarchado */
+  .card {
+    flex: 0 0 min(78vw, 22rem);
+    scroll-snap-align: start;
+    overflow: hidden;
+    border: 1px solid rgba(255, 255, 255, 0.7);
+    border-radius: 18px;
+    background: rgba(248, 246, 250, 0.55);
+    -webkit-backdrop-filter: blur(16px) saturate(1.2);
+    backdrop-filter: blur(16px) saturate(1.2);
+    box-shadow: 0 18px 40px rgba(21, 0, 54, 0.12);
+  }
+  .card__photo { position: relative; aspect-ratio: 4 / 5; }
+  .card__photo :global(.gimg) { position: absolute; inset: 0; }
+  .card__photo :global(img) { transition: transform 900ms cubic-bezier(0.2, 0.8, 0.2, 1); }
+  .card:hover .card__photo :global(img) { transform: scale(1.04); }
+  .card__tag {
+    position: absolute;
+    left: var(--space-3);
+    top: var(--space-3);
+    padding: 0.25rem 0.8rem;
+    border-radius: var(--radius-pill);
+    background: rgba(248, 248, 248, 0.9);
+    font-size: var(--text-xs);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+  .card__body { padding: var(--space-4) var(--space-5) var(--space-5); }
+  .card__name {
+    margin: 0;
+    font-family: var(--font-display);
+    font-weight: 400;
+    font-size: var(--text-2xl);
+  }
+  .card__type { margin: var(--space-1) 0 var(--space-2); font-size: var(--text-xs); letter-spacing: 0.06em; text-transform: uppercase; color: var(--color-muted); }
+  .card__text { margin: 0; font-size: var(--text-sm); line-height: var(--leading-snug); }
+
+  @media (min-width: 64rem) {
+    /* Titular a la izquierda y la fila al lado, que sale por la derecha de la pantalla */
+    .col { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); align-items: center; }
+    .col__head { margin: 0; padding-inline: var(--space-7) var(--space-5); }
+    .col__track { padding-inline: 0 var(--space-7); scroll-padding-inline: 0; }
+  }
+</style>

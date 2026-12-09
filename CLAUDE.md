@@ -78,10 +78,11 @@ Contenido, fotos y reglas: **`docs/glossy-concepto.md`**. Marca de cosmética (w
 a partir del Figma GlossyBar de Sandra. Tema `glossy.css` (lilas, hielo, violeta `#150036`; nunca texto blanco
 sobre lila). Titulares en Bloverly (pendiente de licencia web; mientras, Italiana) y Work Sans.
 Orden (9 dic): pantalla de carga propia ("Glossy" que se llena de brillo) → Hero de tres paneles que se superponen →
-Banda editorial partida → Productos (polaroids) → Ingredientes sobre la cara → Glosario → Antes y después →
+Banda editorial partida → Productos (polaroids) → Ingredientes sobre la cara → Glosario → Colección (tubos de metal) → Antes y después →
 Dato sobre el ojo → Beneficios "Happy skin" → Texturas (2 × 2) → Manifiesto → Carta (contacto) → pie con barra escarchada.
 Titulares mixtos (`.t-sans` MAYÚSCULAS + serif) y líneas a mano que se dibujan con el scroll (`LineaMano`, `scroll-fx.ts`), ref. True Kind.
-Fotos en `sectores/belleza/src/assets/glossy/` por número (`GlossyImage`); solo piel y cara, sin productos, y **ninguna repetida**.
+Fotos en `sectores/belleza/src/assets/glossy/` por número (`GlossyImage`); solo piel y cara (productos solo en Colección: tubos de aluminio sin texto, fotos 32–35), y **ninguna repetida**.
+Fondos: blanco o `FondoVivo` (hielo, espuma, cristal; se mueve con el ratón). Nunca lila oscuro ni beige.
 Las 13–31 las generó Sandra con IA (9 dic; lista y descripciones en `docs/glossy-concepto.md`, Parte 3); estilo cálido y húmedo de la Section 3 del FigJam. La 14 sale de la 13 en código.
 Fotos SIN velo de color (9 dic): solo sombra neutra detrás del texto blanco (`--shade-text`, `--pill-bg`). Segundo panel del Hero mitad y mitad.
 Animaciones: el mismo sistema `data-reveal` de Brava (`src/scripts/animations.ts`) + `data-reveal="fade"` (solo fundido, para velos); arrancan con el evento `glossy:ready`.

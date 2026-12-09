@@ -1,0 +1,79 @@
+---
+/**
+ * FondoVivo.astro (kit belleza · Glossy) — Fondo de textura que "respira" y sigue al ratón.
+ * ---------------------------------------------------------------------------
+ * Hielo, cristal o espuma: una foto de textura a sangre, un poco más grande que la sección,
+ * que se mueve muy despacio (como un vídeo) y se desplaza un poco hacia donde va el ratón.
+ * Encima, un velo claro para que el texto se lea (`velo`, de 0 a 1).
+ *
+ * Uso (la sección debe tener position: relative y overflow: hidden, o isolation):
+ *   <section class="mi-seccion">
+ *     <FondoVivo textura="hielo" velo={0.55} />
+ *     …contenido…
+ *   </section>
+ *
+ * Texturas: "hielo" (foto 06), "espuma" (foto 05) y "cristal" (hielo más nítido y frío).
+ * Son las mismas texturas del Hero usadas como FONDO (no como foto de contenido).
+ * Con "reducir movimiento" o en pantallas táctiles, el fondo se queda quieto.
+ * El movimiento lo hace src/scripts/scroll-fx.ts (atributo data-fondo-vivo).
+ */
+import GlossyImage from './GlossyImage.astro';
+
+interface Props {
+  textura?: 'hielo' | 'espuma' | 'cristal';
+  /** Opacidad del velo blanco encima (0 = textura tal cual, 1 = blanco) */
+  velo?: number;
+  class?: string;
+}
+const { textura = 'hielo', velo = 0.5, class: className = '' } = Astro.props;
+const num = textura === 'espuma' ? '05' : '06';
+---
+
+<div class:list={['fondo', `fondo--${textura}`, className]} style={`--velo: ${velo}`} data-fondo-vivo aria-hidden="true">
+  <div class="fondo__move">
+    <GlossyImage num={num} alt="" sizes="100vw" widths={[800, 1400, 2000]} class="fondo__img" />
+  </div>
+  <span class="fondo__velo"></span>
+</div>
+
+<style>
+  .fondo {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    overflow: hidden;
+    pointer-events: none;
+    background: var(--glossy-frost);
+    --mx: 0;
+    --my: 0;
+  }
+  /* Capa que sigue al ratón (--mx, --my van de -1 a 1) */
+  .fondo__move {
+    position: absolute;
+    inset: -6%;
+    transform: translate3d(calc(var(--mx) * -1.5%), calc(var(--my) * -1.5%), 0);
+    transition: transform 1.2s cubic-bezier(0.2, 0.8, 0.2, 1);
+  }
+  /* La foto "respira": deriva y zoom muy lentos, como un vídeo en bucle */
+  .fondo :global(.fondo__img) {
+    position: absolute;
+    inset: 0;
+    animation: fondo-respira 28s ease-in-out infinite alternate;
+  }
+  @keyframes fondo-respira {
+    from { transform: scale(1.02) translate3d(0, 0, 0); }
+    to { transform: scale(1.12) translate3d(-2%, 1.5%, 0); }
+  }
+  /* Cristal: el hielo más frío y nítido */
+  .fondo--cristal :global(.fondo__img img) { filter: saturate(0.6) contrast(1.08) brightness(1.06); }
+  .fondo__velo {
+    position: absolute;
+    inset: 0;
+    background: rgba(248, 248, 248, var(--velo));
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .fondo :global(.fondo__img) { animation: none; }
+    .fondo__move { transition: none; transform: none; }
+  }
+</style>

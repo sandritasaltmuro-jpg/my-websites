@@ -3,12 +3,13 @@
  * DatoOjo.astro (kit belleza · Glossy) — Dato grande sobre un macro de ojo
  * (ref. "Clarity starts from within", Section 4 del FigJam).
  * ---------------------------------------------------------------------------
- * Mitad lila papel con círculos concéntricos (Agua · Luz · Calma · Piel) y titular;
+ * Mitad con fondo de hielo vivo (FondoVivo) y círculos concéntricos (Agua · Luz · Calma · Piel) y titular;
  * mitad con la foto 31, puntitos que parpadean y una cifra enorme que cuenta hasta
  * el dato al llegar a la sección. Es un DATO ILUSTRATIVO (concepto): se indica debajo.
  * En el HTML ya está la cifra final (sin JavaScript o con "reducir movimiento" no cuenta).
  */
 import GlossyImage from './GlossyImage.astro';
+import FondoVivo from './FondoVivo.astro';
 
 const DATO = 92;
 const rings = ['Agua', 'Luz', 'Calma', 'Piel'];
@@ -21,6 +22,7 @@ const dots = [
 
 <section class="dato" aria-labelledby="dato-title" data-dato>
   <div class="dato__panel">
+    <FondoVivo textura="hielo" velo={0.6} />
     <h2 id="dato-title" class="dato__title" data-reveal="lines"><span class="t-sans">La luz</span> empieza por dentro.</h2>
     <div class="dato__rings" aria-hidden="true" data-reveal="up" data-delay="0.1">
       {rings.map((r, i) => <span class="dato__ring" style={`--i: ${i}`}><em>{r}</em></span>)}
@@ -72,10 +74,13 @@ const dots = [
   .dato {
     display: grid;
     grid-template-columns: 1fr;
-    background: var(--glossy-lilac);
+    background: var(--glossy-white);
   }
 
   .dato__panel {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
     display: grid;
     justify-items: center;
     align-content: center;
@@ -104,9 +109,11 @@ const dots = [
     bottom: 0;
     width: calc(100% - var(--i) * 18%);
     aspect-ratio: 1;
-    border: 1px solid rgba(255, 255, 255, 0.9);
+    border: 1px solid rgba(21, 0, 54, 0.22);
     border-radius: 50%;
-    background: radial-gradient(circle at 50% 70%, rgba(255, 255, 255, 0.35), rgba(255, 255, 255, 0.05) 70%);
+    background: radial-gradient(circle at 50% 70%, rgba(255, 255, 255, 0.55), rgba(255, 255, 255, 0.1) 70%);
+    -webkit-backdrop-filter: blur(2px);
+    backdrop-filter: blur(2px);
     transform: translateX(-50%);
   }
   .dato__ring em {

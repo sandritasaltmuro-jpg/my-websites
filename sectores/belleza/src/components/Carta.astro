@@ -15,6 +15,7 @@
  * Datos: email y redes de site.ts. Fotos y usuarias de "friends": ficticias (concepto).
  */
 import GlossyImage from './GlossyImage.astro';
+import FondoVivo from './FondoVivo.astro';
 import { site } from '../config/site';
 import { emailUrl } from '../utils/contact';
 import caraRisa from '../icons/cara-risa.svg?raw';
@@ -31,6 +32,7 @@ const friends = [
 ---
 
 <section id="contacto" class="carta" aria-labelledby="carta-title">
+  <FondoVivo textura="cristal" velo={0.3} />
   <div class="carta__head">
     <p class="carta__label" data-reveal="up">Glossy friends</p>
     <h2 id="carta-title" class="carta__title" data-reveal="lines"><span class="t-sans">Escríbenos,</span> te leemos.</h2>
@@ -138,9 +140,8 @@ const friends = [
   /* Papel azul grisáceo con grano, como las referencias */
   .carta {
     padding: var(--section-space) var(--space-5) var(--space-7);
-    background:
-      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.3 0 0 0 0 0.32 0 0 0 0 0.4 0 0 0 0.12 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"),
-      #c3c9d6;
+    position: relative;
+    isolation: isolate;
     overflow: hidden;
   }
   .carta__head { max-width: 72rem; margin: 0 auto var(--space-6); text-align: center; }

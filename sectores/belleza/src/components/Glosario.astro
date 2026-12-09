@@ -2,7 +2,7 @@
 /**
  * Glosario.astro (kit belleza · Glossy) — Glosario de ingredientes (ref. "Ina", Section 4 del FigJam).
  * ---------------------------------------------------------------------------
- * Panel crema a la izquierda con una gota líquida brillante (solo CSS, se mueve despacio),
+ * Panel con fondo de espuma viva (FondoVivo) a la izquierda con una gota líquida brillante (solo CSS, se mueve despacio),
  * el ingrediente activo y flechas para pasar; a la derecha, la foto de ese ingrediente
  * (27–30) que cambia con un fundido. En móvil, la foto arriba y el panel debajo.
  *
@@ -12,11 +12,13 @@
  * Datos: src/data/ingredientes.ts
  */
 import GlossyImage from './GlossyImage.astro';
+import FondoVivo from './FondoVivo.astro';
 import { ingredientes } from '../data/ingredientes';
 ---
 
 <section class="glo" aria-labelledby="glo-title" data-glo>
   <div class="glo__panel">
+    <FondoVivo textura="espuma" velo={0.55} />
     <h2 id="glo-title" class="glo__title" data-reveal="lines"><span class="t-sans">Glosario</span> de ingredientes</h2>
 
     <!-- Gota líquida: decorativa -->
@@ -81,7 +83,7 @@ import { ingredientes } from '../data/ingredientes';
   .glo {
     display: grid;
     grid-template-columns: 1fr;
-    background: #f1ede9; /* crema de la referencia, cálido junto al lila */
+    background: var(--glossy-white);
   }
 
   .glo__photos {
@@ -99,6 +101,9 @@ import { ingredientes } from '../data/ingredientes';
   .glo__photo :global(.gimg) { position: absolute; inset: 0; }
 
   .glo__panel {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
     display: grid;
     justify-items: center;
     align-content: center;

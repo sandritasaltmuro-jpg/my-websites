@@ -44,7 +44,7 @@ Productos · Ingredientes · Resultados · Beneficios · Texturas · Contacto (+
 
 ## Orden de la página (9 dic)
 Pantalla de carga → Hero (3 paneles) → **Banda editorial** → Productos → **Ingredientes sobre la cara**
-→ **Glosario** → Antes y después → **Dato sobre el ojo** → Beneficios "Happy skin" → Texturas → **Manifiesto** → Carta → Pie.
+→ **Glosario** → **Colección** → Antes y después → **Dato sobre el ojo** → Beneficios "Happy skin" → Texturas → **Manifiesto** → Carta → Pie.
 Ninguna foto se repite en dos sitios (decisión 9 dic).
 
 ## Secciones
@@ -84,6 +84,12 @@ Panel crema a la izquierda: "Glosario", titular *Ingredientes*, una gota líquid
 mueve despacio y el ingrediente activo con su texto; flechas para pasar. A la derecha, una foto por
 ingrediente (27–30) que cambia con un fundido. Mismos datos que la sección anterior + agua de rosas.
 
+### Colección (tubos de metal · 9 dic)
+Fondo de hielo vivo; titular **BRILLO** *en tubo de metal* a la izquierda y fila de tarjetas de cristal escarchado
+que se desliza en horizontal (flechas, dedo o trackpad): Glass Drops · Jelly Cream · Lip Glaze · Ice Balm
+(`src/data/coleccion.ts`). **Única sección con productos a la vista**: tubos de aluminio plateado sin texto
+(el nombre va en la tarjeta), como las referencias de la Section 3. Sin precios ni tienda.
+
 ### Antes y después (`#resultados`)
 Lámina "colgada" con chincheta y etiquetas de cinta; comparador que se arrastra (input range).
 Fotos 13/14 (misma cara y luz): **imagen ilustrativa**, así se indica.
@@ -121,6 +127,12 @@ Barra fija en escritorio (en el Figma era la newsletter; aquí, sin formularios,
 Pie: wordmark gigante, *Glossy skin, every day.*, email, redes, legales y etiqueta de concepto.
 
 ---
+
+## Fondos (9 dic)
+Nada de fondos lila oscuro ni beige: blanco claro o **fondos vivos** de textura (`FondoVivo.astro`): hielo (06),
+espuma (05) o cristal (06 más frío), con velo blanco encima, deriva lenta tipo vídeo y un leve desplazamiento
+hacia el ratón. Glosario: espuma · Colección: hielo · Dato sobre el ojo: hielo · Beneficios: espuma · Carta: cristal.
+Las texturas del Hero se reutilizan solo como fondo (no como foto de contenido).
 
 ## Recursos de la web (ref. True Kind, vista en Land-book · 9 dic)
 - **Titulares mixtos**: una parte en MAYÚSCULAS Work Sans (clase `.t-sans`, en `base.css`) y el resto en la serif.
@@ -179,6 +191,15 @@ La 14 (antes) se sacó en código de la 13: sin reflejos, menos color y piel má
 | 29 | 29-glosario-ceramidas | 4:5 | Glosario · Ceramidas | Fingertips with a swirl of soft pink cream texture (texture only, no jar), resting on the back of a hand. |
 | 30 | 30-glosario-rosas | 4:5 | Glosario · Agua de rosas | Pink rose petals with water drops on wet skin of a wrist. |
 | 31 | 31-dato-ojo | 4:5 | Dato sobre el ojo | Extreme macro of one open eye with a warm hazel iris, glossy lid and dewy undereye skin, darker warm tones so light text reads on top. |
+
+### 32–35 · Colección (por hacer, Sandra con IA)
+Texto base: `Luxury minimal cosmetics product photography, brushed silver aluminium squeeze tube with no text and no logo, chrome reflections, soft diffused studio light, pale icy lilac background with frosted ice texture, clean composition, high-end beauty campaign. No text, no labels, no border.`
+| # | Archivo | Formato | Descripción para la IA (+ texto base) |
+|---|---|---|---|
+| 32 | 32-coleccion-glass-drops | 4:5 | Tube lying diagonally, a single large clear glossy serum drop coming out of the open nozzle. |
+| 33 | 33-coleccion-jelly-cream | 4:5 | Tube squeezed from the bottom, a soft swirl of translucent pink jelly cream coming out like a ribbon. |
+| 34 | 34-coleccion-lip-glaze | 4:5 | Slim tube standing upright, thick cherry-pink lip gloss dripping glossily from the nozzle onto the surface. |
+| 35 | 35-coleccion-ice-balm | 4:5 | Small tube resting on crushed ice cubes with melting droplets, cap off. |
 
 ## Avisos
 - "Glossy" se parece a Glossier (marca de cosmética conocida): Sandra decide mantenerlo (8 dic).
