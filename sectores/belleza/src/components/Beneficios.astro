@@ -31,7 +31,7 @@ const opciones = [
 
 <section id="beneficios" class="ben" aria-labelledby="ben-title" data-ben>
   <div class="ben__photo" data-reveal="image">
-    <GlossyImage num="15" alt="Chica sonriente con una toalla blanca en el pelo y la piel luminosa" sizes="(min-width: 48rem) 50vw, 100vw" position="center 40%" />
+    <GlossyImage num="15" alt="Chica sonriente con una toalla blanca en el pelo y la piel luminosa" sizes="(min-width: 48rem) 70vw, 100vw" position="center 25%" />
     <!-- Capas de luz que se encienden según la opción elegida -->
     <span class="fx fx--hidrata" aria-hidden="true"></span>
     <span class="fx fx--ilumina" aria-hidden="true"></span>
@@ -129,7 +129,9 @@ const opciones = [
     display: grid;
     gap: var(--space-6);
     padding: var(--section-space) var(--space-5);
-    background: var(--glossy-frost);
+    /* Mismo beige que el fondo de la foto 15: la foto se funde con la sección y parece
+       que la imagen la ocupa entera (si se cambia la foto, ajustar estos dos tonos) */
+    background: radial-gradient(ellipse 90% 80% at 62% 45%, #e6ded3 0%, #d6cabb 100%);
   }
   .ben__side { display: contents; }
   .ben__head { order: -1; }
@@ -284,6 +286,12 @@ const opciones = [
   @media (max-width: 47.99rem) {
     /* La foto también a sangre en móvil, de borde a borde */
     .ben__photo { margin-inline: calc(var(--space-5) * -1); border-radius: 0; box-shadow: none; }
+    /* Se funde con el fondo por abajo, hacia el texto */
+    .ben__photo :global(.gimg),
+    .ben__photo .fx {
+      -webkit-mask-image: linear-gradient(180deg, #000 78%, transparent 100%);
+      mask-image: linear-gradient(180deg, #000 78%, transparent 100%);
+    }
     .menu { left: 4%; top: auto; bottom: 4%; width: 58%; }
     .menu__fake { display: none; }
     .menu__sep { display: none; }
@@ -291,16 +299,27 @@ const opciones = [
   }
   @media (min-width: 48rem) {
     .ben {
-      grid-template-columns: 1fr 1fr;
+      grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
       gap: 0;
       padding: 0;
     }
+    /* La foto se mete por debajo de la columna de texto y se funde con el fondo por la izquierda */
     .ben__photo {
+      grid-column: 2;
+      grid-row: 1;
+      margin-left: -18%;
       aspect-ratio: auto;
       min-height: 100svh;
       border-radius: 0;
       box-shadow: none;
     }
+    .ben__photo :global(.gimg),
+    .ben__photo .fx {
+      -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 28%);
+      mask-image: linear-gradient(90deg, transparent 0%, #000 28%);
+    }
+    .ben__side { grid-column: 1; grid-row: 1; position: relative; z-index: 1; }
+    .menu { left: 20%; }
     .ben__side {
       display: flex;
       flex-direction: column;

@@ -2,13 +2,13 @@
 /**
  * Texturas.astro (kit belleza · Glossy) — Cuadrícula de cuatro texturas a sangre.
  * ---------------------------------------------------------------------------
- * Inspirado en las referencias de texturas en macro con la etiqueta encima
- * ("active enzymes", "algae oil"…): 2 × 2 fotos sin separación, nombre en mayúsculas
- * espaciadas en el centro. Interactivo: al pulsar una textura se abre su descripción
- * (y se cierra la que estaba abierta); al pasar el ratón la foto se acerca un poco.
+ * 2 × 2 fotos a sangre, sin separación, y el titular de la sección ENCIMA, en el centro
+ * de la cuadrícula (no en una franja blanca aparte). Cada textura lleva su nombre abajo
+ * a la izquierda; al pasar el ratón (o llegar con el tabulador) sube su descripción y la
+ * foto se acerca un poco. Sin clics.
+ * En pantallas táctiles (sin ratón) las descripciones se ven siempre.
  *
- * Accesible: cada textura es un botón con aria-expanded que controla su texto.
- * Sin JavaScript se ven todas las descripciones. Solo se anima transform/opacity.
+ * Accesible: el texto está siempre en el HTML (el efecto es solo visual). Sin JavaScript.
  * Solo texturas y piel: ningún producto a la vista.
  */
 import GlossyImage from './GlossyImage.astro';
@@ -21,68 +21,33 @@ const texturas = [
 ];
 ---
 
-<section id="texturas" class="tex" aria-labelledby="tex-title" data-tex>
-  <div class="tex__head">
-    <h2 id="tex-title" class="tex__title" data-reveal="lines">Texturas que se sienten.</h2>
-    <p class="tex__intro" data-reveal="up">Pulsa cada una para conocerla.</p>
-  </div>
-
+<section id="texturas" class="tex" aria-labelledby="tex-title">
   <ul class="tex__grid" role="list">
     {texturas.map((t, i) => (
-      <li class="tile" data-reveal="image" data-delay={String(i * 0.08)}>
-        <GlossyImage num={t.num} alt="" sizes="(min-width: 48rem) 50vw, 50vw" position={t.position} class="tile__img" />
+      <li class="tile" tabindex="0" data-reveal="image" data-delay={String(i * 0.08)}>
+        <GlossyImage num={t.num} alt="" sizes="50vw" position={t.position} class="tile__img" />
         <span class="tile__shade" aria-hidden="true"></span>
-        <button type="button" class="tile__btn" aria-expanded="false" aria-controls={`tex-${t.id}`} data-tex-btn>
-          <span class="tile__name">{t.name}</span>
-          <span class="tile__plus" aria-hidden="true">+</span>
-        </button>
-        <div id={`tex-${t.id}`} class="tile__info" data-tex-info>
-          <h3>{t.title}</h3>
-          <p>{t.text}</p>
+        <div class="tile__text">
+          <p class="tile__name">{t.name}</p>
+          <div class="tile__info">
+            <div>
+              <h3>{t.title}</h3>
+              <p>{t.text}</p>
+            </div>
+          </div>
         </div>
       </li>
     ))}
   </ul>
+
+  <!-- Titular encima de las cuatro fotos, en el centro -->
+  <div class="tex__head">
+    <h2 id="tex-title" class="tex__title" data-reveal="lines">Texturas que se sienten.</h2>
+  </div>
 </section>
 
-<script>
-  document.querySelectorAll<HTMLElement>('[data-tex]').forEach((root) => {
-    root.classList.add('tex--js'); // con JS, las descripciones empiezan cerradas
-    const buttons = [...root.querySelectorAll<HTMLButtonElement>('[data-tex-btn]')];
-    buttons.forEach((b) =>
-      b.addEventListener('click', () => {
-        const open = b.getAttribute('aria-expanded') !== 'true';
-        buttons.forEach((o) => {
-          o.setAttribute('aria-expanded', String(o === b && open));
-          o.closest('.tile')?.classList.toggle('is-open', o === b && open);
-        });
-        root.classList.toggle('has-open', open);
-      })
-    );
-  });
-</script>
-
 <style>
-  .tex { padding-top: var(--section-space); background: var(--glossy-white); }
-  .tex__head {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: end;
-    justify-content: space-between;
-    gap: var(--space-3) var(--space-6);
-    max-width: 72rem;
-    margin: 0 auto var(--space-7);
-    padding-inline: var(--space-5);
-  }
-  .tex__title {
-    max-width: 12ch;
-    margin: 0;
-    font-family: var(--font-display);
-    font-weight: 400;
-    font-size: clamp(2.5rem, 1.5rem + 4.4vw, 5rem);
-    line-height: 1.02;
-  }
-  .tex__intro { margin: 0; font-style: italic; font-weight: var(--weight-light); color: var(--color-muted); }
+  .tex { position: relative; background: var(--glossy-frost); }
 
   /* 2 × 2 a sangre, sin separación */
   .tex__grid {
@@ -94,94 +59,101 @@ const texturas = [
   }
   .tile {
     position: relative;
-    aspect-ratio: 1;
+    aspect-ratio: 3 / 4;
     overflow: hidden;
     color: #fff;
+    outline: none;
   }
-  .tile :global(.tile__img) { position: absolute; inset: 0; transition: opacity 500ms ease; }
+  .tile :global(.tile__img) { position: absolute; inset: 0; }
   .tile :global(.tile__img img) { transition: transform 900ms cubic-bezier(0.2, 0.8, 0.2, 1); }
-  .tile:hover :global(.tile__img img),
-  .tile.is-open :global(.tile__img img) { transform: scale(1.06); }
 
-  /* Sombra neutra suave: el nombre blanco se lee sobre las texturas claras */
+  /* Sombra neutra abajo, donde va el texto blanco */
   .tile__shade {
     position: absolute;
     inset: 0;
-    background: radial-gradient(ellipse 60% 40% at 50% 50%, rgba(12, 8, 14, 0.3), rgba(12, 8, 14, 0) 70%);
+    background: linear-gradient(180deg, rgba(12, 8, 14, 0) 40%, rgba(12, 8, 14, 0.6) 100%);
+    transition: opacity 500ms ease;
   }
-  .tile.is-open .tile__shade {
-    background: linear-gradient(180deg, rgba(12, 8, 14, 0.1), rgba(12, 8, 14, 0.58));
-  }
-  /* Cuando hay una abierta, las demás se apagan un poco */
-  :global(.has-open) .tile:not(.is-open) :global(.tile__img) { opacity: 0.7; }
 
-  .tile__btn {
-    position: absolute;
-    inset: 0;
-    z-index: 2;
-    display: grid;
-    place-items: center;
-    align-content: center;
-    gap: var(--space-2);
-    width: 100%;
-    border: 0;
-    background: none;
-    color: inherit;
-    cursor: pointer;
-  }
-  .tile__name {
-    font-size: clamp(0.8rem, 0.6rem + 0.8vw, 1.1rem);
-    font-weight: 500;
-    letter-spacing: 0.32em;
-    text-transform: uppercase;
-    text-shadow: 0 1px 10px rgba(12, 8, 14, 0.3);
-  }
-  .tile__plus {
-    display: grid;
-    place-items: center;
-    width: 2rem;
-    height: 2rem;
-    border: 1px solid rgba(255, 255, 255, 0.85);
-    border-radius: 50%;
-    font-weight: var(--weight-light);
-    transition: transform 400ms ease;
-  }
-  .tile.is-open .tile__plus { transform: rotate(45deg); }
-  .tile__btn:focus-visible { outline: 3px solid #fff; outline-offset: -8px; }
-
-  .tile__info {
+  .tile__text {
     position: absolute;
     left: 0;
     right: 0;
     bottom: 0;
-    z-index: 1;
-    padding: var(--space-5);
-    text-shadow: 0 1px 10px rgba(12, 8, 14, 0.35);
+    padding: var(--space-4);
+    text-shadow: 0 1px 10px rgba(12, 8, 14, 0.4);
+  }
+  .tile__name {
+    margin: 0;
+    font-size: var(--text-xs);
+    font-weight: 500;
+    letter-spacing: 0.28em;
+    text-transform: uppercase;
   }
   .tile__info h3 {
-    margin: 0 0 var(--space-1);
+    margin: var(--space-1) 0 var(--space-1);
     font-family: var(--font-display);
     font-weight: 400;
-    font-size: var(--text-2xl);
+    font-size: var(--text-xl);
   }
-  .tile__info p { margin: 0; max-width: 30ch; font-size: var(--text-sm); font-weight: 400; }
-  /* Con JS, cerradas hasta que se pulsan */
-  :global(.tex--js) .tile__info { opacity: 0; visibility: hidden; transform: translateY(10px); transition: opacity 400ms ease, transform 400ms ease, visibility 0s 400ms; }
-  :global(.tex--js) .tile.is-open .tile__info { opacity: 1; visibility: visible; transform: none; transition: opacity 400ms ease, transform 400ms ease; }
-  /* Sin JS, sombra para que se lea el texto siempre visible */
-  .tex:not(:global(.tex--js)) .tile__shade { background: linear-gradient(180deg, rgba(12, 8, 14, 0.1), rgba(12, 8, 14, 0.58)); }
+  .tile__info p { margin: 0; max-width: 30ch; font-size: var(--text-xs); line-height: var(--leading-snug); }
 
-  @media (max-width: 47.99rem) {
-    /* En móvil no cabe todo: al abrir, el nombre deja sitio a la descripción */
-    .tile__name, .tile__plus { transition: opacity 300ms ease, transform 400ms ease; }
-    .tile.is-open .tile__name { opacity: 0; }
-    .tile.is-open .tile__btn { align-content: start; justify-items: end; padding: var(--space-3); }
-    .tile__info { padding: var(--space-3); }
-    .tile__info h3 { font-size: var(--text-xl); }
-    .tile__info p { font-size: var(--text-xs); }
+  /* Los textos de las dos fotos de arriba van arriba, para no chocar con el titular del centro */
+  .tile:nth-child(-n + 2) .tile__text { top: 0; bottom: auto; }
+  .tile:nth-child(-n + 2) .tile__shade { background: linear-gradient(0deg, rgba(12, 8, 14, 0) 40%, rgba(12, 8, 14, 0.6) 100%); }
+
+  /* Titular en el centro de la cuadrícula, con una sombra suave detrás */
+  .tex__head {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    z-index: 2;
+    width: min(90%, 40rem);
+    padding: var(--space-6) var(--space-5);
+    text-align: center;
+    transform: translate(-50%, -50%);
+    pointer-events: none; /* el ratón sigue llegando a las fotos de debajo */
+    background: radial-gradient(ellipse 50% 50% at 50% 50%, rgba(12, 8, 14, 0.42), rgba(12, 8, 14, 0) 100%);
   }
+  .tex__title {
+    margin: 0;
+    font-family: var(--font-display);
+    font-weight: 400;
+    font-size: clamp(2.25rem, 1.2rem + 4.6vw, 5.5rem);
+    line-height: 1;
+    color: #fff;
+    text-shadow: 0 2px 20px rgba(12, 8, 14, 0.4);
+  }
+
+  /* Con ratón: la descripción sube al pasar por encima (o al llegar con el tabulador) */
+  @media (hover: hover) and (pointer: fine) {
+    .tile__shade { opacity: 0.55; }
+    .tile__info {
+      display: grid;
+      grid-template-rows: 0fr;
+      opacity: 0;
+      transform: translateY(8px);
+      transition: grid-template-rows 500ms cubic-bezier(0.2, 0.8, 0.2, 1), opacity 400ms ease, transform 500ms ease;
+    }
+    .tile__info > * { min-height: 0; overflow: hidden; }
+    .tile:hover .tile__info,
+    .tile:focus-visible .tile__info { grid-template-rows: 1fr; opacity: 1; transform: none; }
+    .tile:hover .tile__shade,
+    .tile:focus-visible .tile__shade { opacity: 1; }
+    .tile:hover :global(.tile__img img),
+    .tile:focus-visible :global(.tile__img img) { transform: scale(1.05); }
+    .tile:focus-visible { box-shadow: inset 0 0 0 3px #fff; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .tile :global(.tile__img img), .tile__info, .tile__shade { transition: none; }
+  }
+
   @media (min-width: 48rem) {
     .tile { aspect-ratio: 16 / 11; }
-    .tex__head { padding-inline: var(--space-7); }
+    .tile__text { padding: var(--space-6); }
+    .tile__name { font-size: var(--text-sm); }
+    .tile__info h3 { font-size: var(--text-2xl); }
+    .tile__info p { font-size: var(--text-sm); }
   }
 </style>

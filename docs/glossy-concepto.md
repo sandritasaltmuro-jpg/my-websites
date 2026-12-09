@@ -95,14 +95,16 @@ mitad con macro de ojo (31), puntitos que parpadean y una cifra enorme que cuent
 *notó la piel más jugosa en dos semanas*. Debajo: "Dato ilustrativo · proyecto conceptual".
 
 ### Beneficios "Happy skin" (`#beneficios`)
-Primer plano con toalla en el pelo (15) con un menú escarchado tipo menú contextual:
+La foto de la toalla (15) ocupa toda la sección: se funde con el fondo beige de la propia foto y el texto
+va encima, a la izquierda. Menú escarchado tipo menú contextual:
 Hidrata · Ilumina · Calma · Happy Skin. Cada opción cambia el texto y enciende una capa de luz en la foto;
 Happy Skin lanza corazones dibujados y un aviso tipo recordatorio ("Bebe agua, ponte tu crema y sonríe").
 Iconos: pack "Hand Drawn Emojis" (comunidad de Figma) en `src/icons/` (revisar licencia).
 
 ### Texturas
-Cuadrícula 2 × 2 a sangre: Agua (16) · Hielo (17) · Cristal (18) · Rocío (19). Nombre en mayúsculas
-espaciadas; al pulsar se abre la descripción.
+Cuadrícula 2 × 2 a sangre: Agua (16) · Hielo (17) · Cristal (18) · Rocío (19), con el titular encima en el
+centro (sin franja blanca aparte). Nombre en mayúsculas espaciadas; con ratón, la descripción sube al pasar por
+encima (sin clics); en móvil se ve siempre.
 
 ### Carta (`#contacto`)
 Papel azul grisáceo; sobre que se abre SOLO al llegar a la sección (sin botón) y saca una carta escrita a mano (Homemade Apple) con email e
