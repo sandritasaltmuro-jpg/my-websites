@@ -20,7 +20,7 @@ Proyecto conceptual: `noindex: true` y etiqueta visible "Proyecto conceptual · 
 - schema.org: `Organization` (marca sin local: nombre, web, email y redes).
 
 ## Menú
-Productos · Texturas · Contacto (+ Instagram y TikTok a la derecha, logo centrado)
+Productos · Resultados · Beneficios · Texturas · Contacto (+ Instagram y TikTok a la derecha, logo centrado)
 
 ---
 
@@ -61,6 +61,26 @@ Polaroids 2 × 2 (piel, labios, ojos, cuerpo) con frase y dos productos ficticio
 ### Texturas (sección nueva)
 Fondo lila papel, *Tres texturas, una piel jugosa.* y tres fotos altas con arco arriba y píldora:
 **Agua** (jugosa) · **Hielo** (fresca) · **Cristal** (brillante).
+
+### Antes y después (`#resultados`)
+Lámina "colgada" con chincheta y etiquetas de cinta; comparador que se arrastra (input range).
+Fotos 13/14 a partir del retrato 03 (el "antes" apagado a propósito): **imagen ilustrativa**, así se indica.
+Con un cliente real: fotos reales, misma persona y luz, sin retoque.
+
+### Beneficios "Happy skin" (`#beneficios`)
+Primer plano (foto 15, generada con IA; mientras falte, la 03) con un menú escarchado tipo menú contextual:
+Hidrata · Ilumina · Calma · Happy Skin. Cada opción cambia el texto y enciende una capa de luz en la foto;
+Happy Skin lanza corazones dibujados y un aviso tipo recordatorio ("Bebe agua, ponte tu crema y sonríe").
+Iconos: pack "Hand Drawn Emojis" (comunidad de Figma) en `src/icons/` (revisar licencia).
+
+### Texturas (rehecha 9 dic)
+Cuadrícula 2 × 2 a sangre: Agua · Hielo · Cristal · Rocío. Nombre en mayúsculas espaciadas; al pulsar
+se abre la descripción.
+
+### Carta (`#contacto`)
+Papel azul grisáceo; sobre que se abre y saca una carta escrita a mano (Homemade Apple) con email e
+Instagram; alrededor, fotos de "Glossy friends" pegadas con celo y caritas dibujadas que se arrastran
+(también con las flechas del teclado). Fotos y usuarias ficticias, indicado en la web.
 
 ### Pie + barra escarchada
 Barra fija en escritorio (en el Figma era la newsletter; aquí, sin formularios, invita a Instagram).

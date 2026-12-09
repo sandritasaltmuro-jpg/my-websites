@@ -1,0 +1,296 @@
+---
+/**
+ * Beneficios.astro (kit belleza · Glossy) — "Happy skin": menú interactivo sobre la piel.
+ * ---------------------------------------------------------------------------
+ * Inspirado en la referencia del menú contextual de ordenador encima de una mejilla.
+ * Un primer plano con un menú escarchado encima: al pulsar una opción (Hidrata,
+ * Ilumina, Calma o Happy Skin) cambia el texto de al lado y la foto reacciona con
+ * una capa de luz. "Happy Skin" además lanza un aviso tipo recordatorio del móvil
+ * y unos corazones dibujados a mano.
+ *
+ * Accesible: las opciones son botones con aria-pressed; el texto que cambia está en
+ * una zona aria-live; el aviso es role="status" y se cierra con su botón o con Escape.
+ * Sin JavaScript se ve la primera opción. Solo se anima opacity/transform.
+ *
+ * Iconos: dibujos a mano del pack "Hand Drawn Emojis" (comunidad de Figma), en src/icons/.
+ * Foto: 15 (generada con IA); mientras no esté, usa la 03.
+ */
+import GlossyImage from './GlossyImage.astro';
+import gota from '../icons/gota.svg?raw';
+import brillo from '../icons/brillo.svg?raw';
+import calma from '../icons/calma.svg?raw';
+import amor from '../icons/amor.svg?raw';
+
+const opciones = [
+  { id: 'hidrata', label: 'Hidrata', icon: gota, title: 'Hidratación que se ve', text: 'Texturas en gel que la piel se bebe al momento. Sin brillo graso: brillo de piel sana.' },
+  { id: 'ilumina', label: 'Ilumina', icon: brillo, title: 'Luz desde dentro', text: 'Un acabado que refleja la luz justo donde toca: pómulos, nariz y arco de cupido.' },
+  { id: 'calma', label: 'Calma', icon: calma, title: 'Piel tranquila', text: 'Fórmulas frescas para los días de rojeces, prisas y poco sueño.' },
+  { id: 'happy', label: 'Happy Skin', icon: amor, title: 'Happy skin', text: 'La suma de todo: una piel cómoda, jugosa y contenta contigo. Sin filtros.' },
+];
+---
+
+<section id="beneficios" class="ben" aria-labelledby="ben-title" data-ben>
+  <div class="ben__head">
+    <p class="ben__label" data-reveal="up">Beneficios</p>
+    <h2 id="ben-title" class="ben__title" data-reveal="lines">Haz clic en tu piel.</h2>
+  </div>
+
+  <div class="ben__stage">
+    <div class="ben__photo" data-reveal="image">
+      <GlossyImage num="15" fallback="03" alt="Primer plano de una mejilla con piel luminosa y una toalla blanca en el pelo" sizes="(min-width: 64rem) 55vw, 100vw" position="center 40%" />
+      <!-- Capas de luz que se encienden según la opción elegida -->
+      <span class="fx fx--hidrata" aria-hidden="true"></span>
+      <span class="fx fx--ilumina" aria-hidden="true"></span>
+      <span class="fx fx--calma" aria-hidden="true"></span>
+      <span class="fx fx--happy" aria-hidden="true"></span>
+      <div class="ben__hearts" aria-hidden="true" data-hearts></div>
+
+      <!-- Menú escarchado (como un menú contextual) -->
+      <div class="menu" role="group" aria-label="Elige un beneficio">
+        <p class="menu__fake" aria-hidden="true"><span>Ver</span><span>›</span></p>
+        <p class="menu__fake" aria-hidden="true"><span>Ordenar por</span><span>›</span></p>
+        <hr class="menu__sep" aria-hidden="true" />
+        {opciones.map((o, i) => (
+          <button type="button" class:list={['menu__item', { 'menu__item--star': o.id === 'happy' }]} aria-pressed={i === 0 ? 'true' : 'false'} data-ben-option={o.id}>
+            <span class="menu__icon" set:html={o.icon} />
+            <span>{o.label}</span>
+          </button>
+        ))}
+      </div>
+
+      <!-- Aviso tipo recordatorio (solo con "Happy Skin") -->
+      <div class="toast" role="status" data-toast hidden>
+        <p class="toast__title">Recordatorio</p>
+        <p class="toast__text">Bebe agua, ponte tu crema y sonríe.</p>
+        <div class="toast__actions">
+          <button type="button" data-toast-close>Más tarde</button>
+          <button type="button" data-toast-close class="toast__primary">Hecho</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="ben__panel" aria-live="polite">
+      {opciones.map((o, i) => (
+        <div class="ben__text" data-ben-text={o.id} hidden={i !== 0}>
+          <span class="ben__bigicon" set:html={o.icon} aria-hidden="true" />
+          <h3>{o.title}</h3>
+          <p>{o.text}</p>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>
+
+<script>
+  document.querySelectorAll<HTMLElement>('[data-ben]').forEach((root) => {
+    const buttons = [...root.querySelectorAll<HTMLButtonElement>('[data-ben-option]')];
+    const texts = [...root.querySelectorAll<HTMLElement>('[data-ben-text]')];
+    const toast = root.querySelector<HTMLElement>('[data-toast]');
+    const hearts = root.querySelector<HTMLElement>('[data-hearts]');
+    const heartSvg = root.querySelector('.menu__item--star .menu__icon')?.innerHTML ?? '';
+    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    const select = (id: string) => {
+      root.dataset.active = id;
+      buttons.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.benOption === id)));
+      texts.forEach((t) => (t.hidden = t.dataset.benText !== id));
+      if (id === 'happy') {
+        if (toast) toast.hidden = false;
+        if (!reduce && hearts) burst();
+      } else if (toast) toast.hidden = true;
+    };
+
+    // Corazones dibujados a mano que suben y desaparecen (solo transform/opacity)
+    const burst = () => {
+      for (let i = 0; i < 7; i++) {
+        const h = document.createElement('span');
+        h.className = 'heart';
+        h.innerHTML = heartSvg;
+        h.style.left = `${20 + Math.random() * 60}%`;
+        h.style.animationDelay = `${i * 0.08}s`;
+        h.style.setProperty('--drift', `${(Math.random() - 0.5) * 80}px`);
+        hearts!.appendChild(h);
+        h.addEventListener('animationend', () => h.remove());
+      }
+    };
+
+    buttons.forEach((b) => b.addEventListener('click', () => select(b.dataset.benOption!)));
+    root.querySelectorAll('[data-toast-close]').forEach((b) => b.addEventListener('click', () => { if (toast) toast.hidden = true; }));
+    document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && toast) toast.hidden = true; });
+    root.dataset.active = 'hidrata';
+  });
+</script>
+
+<style>
+  .ben {
+    padding: var(--section-space) var(--space-5);
+    background: var(--glossy-frost);
+  }
+  .ben__head { max-width: 72rem; margin: 0 auto var(--space-7); }
+  .ben__label {
+    margin: 0 0 var(--space-3);
+    font-style: italic;
+    font-weight: var(--weight-light);
+    color: var(--color-muted);
+  }
+  .ben__title {
+    margin: 0;
+    font-family: var(--font-display);
+    font-weight: 400;
+    font-size: clamp(2.5rem, 1.5rem + 4.4vw, 5rem);
+    line-height: 1.02;
+  }
+
+  .ben__stage {
+    display: grid;
+    gap: var(--space-6);
+    max-width: 72rem;
+    margin: 0 auto;
+    align-items: center;
+  }
+
+  /* ---- Foto con capas de luz ---- */
+  .ben__photo {
+    position: relative;
+    aspect-ratio: 4 / 5;
+    overflow: hidden;
+    border-radius: var(--radius-card);
+    box-shadow: var(--shadow-polaroid);
+  }
+  .ben__photo :global(.gimg) { position: absolute; inset: 0; }
+  .fx {
+    position: absolute;
+    inset: 0;
+    opacity: 0;
+    transition: opacity 700ms ease;
+    pointer-events: none;
+  }
+  .fx--hidrata { background: linear-gradient(125deg, rgba(255, 255, 255, 0) 35%, rgba(255, 255, 255, 0.28) 50%, rgba(255, 255, 255, 0) 65%); }
+  .fx--ilumina { background: radial-gradient(circle at 62% 46%, rgba(255, 248, 240, 0.55), rgba(255, 248, 240, 0) 40%); mix-blend-mode: screen; }
+  .fx--calma { background: rgba(201, 197, 208, 0.3); mix-blend-mode: soft-light; }
+  .fx--happy { background: radial-gradient(circle at 60% 50%, rgba(255, 210, 225, 0.4), rgba(255, 210, 225, 0) 55%); mix-blend-mode: screen; }
+  [data-active='hidrata'] .fx--hidrata,
+  [data-active='ilumina'] .fx--ilumina,
+  [data-active='calma'] .fx--calma,
+  [data-active='happy'] .fx--happy { opacity: 1; }
+
+  /* ---- Menú escarchado ---- */
+  .menu {
+    position: absolute;
+    left: 8%;
+    top: 46%;
+    z-index: 3;
+    width: min(15rem, 70%);
+    padding: 0.4rem;
+    border-radius: 14px;
+    background: rgba(248, 246, 250, 0.82);
+    -webkit-backdrop-filter: blur(14px) saturate(1.2);
+    backdrop-filter: blur(14px) saturate(1.2);
+    box-shadow: 0 12px 30px rgba(21, 0, 54, 0.18), 0 1px 0 rgba(255, 255, 255, 0.7) inset;
+    color: var(--color-text);
+  }
+  .menu__fake {
+    display: flex;
+    justify-content: space-between;
+    margin: 0;
+    max-width: none;
+    padding: 0.45rem 0.7rem;
+    font-size: var(--text-sm);
+    color: var(--color-muted);
+  }
+  .menu__sep { margin: 0.3rem 0.4rem; border: 0; border-top: 1px solid var(--color-border); }
+  .menu__item {
+    display: flex;
+    align-items: center;
+    gap: 0.7rem;
+    width: 100%;
+    min-height: var(--tap);
+    padding: 0 0.7rem;
+    border: 0;
+    border-radius: 8px;
+    background: transparent;
+    font-size: var(--text-sm);
+    text-align: left;
+    cursor: pointer;
+  }
+  .menu__item:hover { background: rgba(21, 0, 54, 0.06); }
+  .menu__item[aria-pressed='true'] { background: rgba(142, 47, 99, 0.12); font-weight: 600; }
+  .menu__item--star { color: var(--glossy-pink); }
+  .menu__icon { display: inline-grid; place-items: center; width: 1.4rem; height: 1.4rem; }
+  .menu__icon :global(svg) { width: 100%; height: 100%; }
+
+  /* ---- Corazones que suben ---- */
+  .ben__hearts { position: absolute; inset: 0; z-index: 2; pointer-events: none; }
+  .ben__hearts :global(.heart) {
+    position: absolute;
+    bottom: 20%;
+    width: 2.5rem;
+    color: #fff;
+    filter: drop-shadow(0 2px 6px rgba(21, 0, 54, 0.25));
+    animation: float-up 1.6s cubic-bezier(0.2, 0.7, 0.2, 1) forwards;
+  }
+  .ben__hearts :global(.heart svg) { width: 100%; height: auto; }
+  @keyframes float-up {
+    from { transform: translate(0, 0) scale(0.6); opacity: 0; }
+    20% { opacity: 1; }
+    to { transform: translate(var(--drift), -16rem) scale(1.1); opacity: 0; }
+  }
+
+  /* ---- Aviso tipo recordatorio ---- */
+  .toast {
+    position: absolute;
+    left: 50%;
+    top: 12%;
+    z-index: 4;
+    width: min(18rem, 86%);
+    transform: translateX(-50%);
+    border-radius: 14px;
+    background: rgba(248, 246, 250, 0.9);
+    -webkit-backdrop-filter: blur(14px);
+    backdrop-filter: blur(14px);
+    box-shadow: 0 14px 34px rgba(21, 0, 54, 0.22);
+    text-align: center;
+    animation: pop 400ms cubic-bezier(0.2, 0.8, 0.2, 1);
+  }
+  .toast[hidden] { display: none; }
+  @keyframes pop { from { transform: translate(-50%, -8px) scale(0.96); opacity: 0; } }
+  .toast__title { margin: 0; padding: 0.9rem 1rem 0.2rem; font-weight: 600; max-width: none; }
+  .toast__text { margin: 0; padding: 0 1rem 0.9rem; font-size: var(--text-sm); max-width: none; }
+  .toast__actions { display: grid; grid-template-columns: 1fr 1fr; border-top: 1px solid var(--color-border); }
+  .toast__actions button {
+    min-height: var(--tap);
+    border: 0;
+    background: none;
+    color: var(--glossy-pink);
+    font-size: var(--text-base);
+    cursor: pointer;
+  }
+  .toast__actions button + button { border-left: 1px solid var(--color-border); }
+  .toast__primary { font-weight: 600; }
+
+  /* ---- Texto de la opción elegida ---- */
+  .ben__text h3 {
+    margin: var(--space-3) 0 var(--space-3);
+    font-family: var(--font-display);
+    font-weight: 400;
+    font-size: var(--text-3xl);
+  }
+  .ben__text p { margin: 0; font-weight: var(--weight-light); font-size: var(--text-lg); color: var(--color-muted); }
+  .ben__bigicon { display: block; width: 3.5rem; color: var(--glossy-pink); }
+  .ben__bigicon :global(svg) { width: 100%; height: auto; }
+
+  @media (prefers-reduced-motion: reduce) {
+    .toast { animation: none; }
+  }
+  /* Móvil: menú más compacto para que se vea la cara */
+  @media (max-width: 47.99rem) {
+    .menu { left: 4%; top: auto; bottom: 4%; width: 58%; }
+    .menu__fake { display: none; }
+    .menu__sep { display: none; }
+    .toast { top: 6%; }
+  }
+  @media (min-width: 64rem) {
+    .ben { padding-inline: var(--space-7); }
+    .ben__stage { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: var(--space-8); }
+  }
+</style>

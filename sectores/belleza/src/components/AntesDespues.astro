@@ -1,0 +1,203 @@
+---
+/**
+ * AntesDespues.astro (kit belleza · Glossy) — Comparador antes / después.
+ * ---------------------------------------------------------------------------
+ * Inspirado en las fotos "colgadas" de la pared con etiquetas de cinta: una lámina
+ * con chincheta, la etiqueta del producto arriba y ANTES / DESPUÉS abajo.
+ * Interactivo: una barra que se arrastra (o con las flechas del teclado) para
+ * destapar el después sobre el antes.
+ *
+ * Accesible: el control es un <input type="range"> de verdad (teclado, lectores de
+ * pantalla); la línea y el tirador son solo dibujo. Sin JavaScript se ve la mitad
+ * de cada foto. Solo se anima clip-path.
+ *
+ * IMPORTANTE con clientes reales: el antes y el después tienen que ser fotos reales,
+ * de la misma persona y luz, sin retoque. En este concepto son ilustrativas
+ * (la del "antes" está apagada a propósito) y así se indica en la web.
+ */
+import GlossyImage from './GlossyImage.astro';
+---
+
+<section id="resultados" class="ad" aria-labelledby="ad-title">
+  <div class="ad__head">
+    <h2 id="ad-title" class="ad__title" data-reveal="lines">Antes y después</h2>
+    <p class="ad__intro" data-reveal="up">Glass Drops + Jelly Cream, cada mañana. Desliza para ver el brillo.</p>
+  </div>
+
+  <div class="ad__board" data-reveal="up">
+    <p class="tape tape--top" aria-hidden="true">Glass Drops + Jelly Cream</p>
+
+    <div class="ad__frame" data-compare style="--pos: 50%">
+      <span class="ad__pin" aria-hidden="true"></span>
+      <!-- Después (debajo) y antes (encima, recortado hasta la barra) -->
+      <GlossyImage num="13" alt="Después: la misma piel, jugosa y luminosa" sizes="(min-width: 48rem) 34rem, 90vw" class="ad__img" />
+      <div class="ad__before">
+        <GlossyImage num="14" alt="Antes: piel apagada, sin brillo" sizes="(min-width: 48rem) 34rem, 90vw" class="ad__img" />
+      </div>
+      <div class="ad__handle" aria-hidden="true">
+        <span class="ad__knob">
+          <svg viewBox="0 0 24 24" width="18" height="18" focusable="false"><path d="M9 6 3 12l6 6M15 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" /></svg>
+        </span>
+      </div>
+      <label class="sr-only" for="ad-range">Comparar antes y después</label>
+      <input id="ad-range" class="ad__range" type="range" min="0" max="100" value="50" step="1" data-compare-range />
+      <p class="tape tape--left" aria-hidden="true">Antes</p>
+      <p class="tape tape--right" aria-hidden="true">Después</p>
+    </div>
+
+    <p class="ad__note">Imagen ilustrativa · proyecto conceptual</p>
+  </div>
+</section>
+
+<script>
+  // Mueve la barra: el valor del deslizador (0–100) pasa a la variable --pos
+  document.querySelectorAll<HTMLElement>('[data-compare]').forEach((frame) => {
+    const range = frame.querySelector<HTMLInputElement>('[data-compare-range]');
+    if (!range) return;
+    const update = () => frame.style.setProperty('--pos', `${range.value}%`);
+    range.addEventListener('input', update);
+    update();
+  });
+</script>
+
+<style>
+  .ad {
+    padding: var(--section-space) var(--space-5);
+    background: var(--glossy-white);
+  }
+  .ad__head {
+    max-width: 72rem;
+    margin: 0 auto var(--space-7);
+    text-align: center;
+  }
+  .ad__title {
+    margin: 0 0 var(--space-3);
+    font-family: var(--font-display);
+    font-weight: 400;
+    font-size: clamp(2.5rem, 1.6rem + 4vw, 4.5rem);
+    line-height: 1;
+  }
+  .ad__intro {
+    margin: 0 auto;
+    font-style: italic;
+    font-weight: var(--weight-light);
+    color: var(--color-muted);
+  }
+
+  /* Pared lisa con la lámina colgada */
+  .ad__board {
+    position: relative;
+    display: grid;
+    justify-items: center;
+    gap: var(--space-5);
+    max-width: 44rem;
+    margin: 0 auto;
+    padding: var(--space-6) var(--space-4) var(--space-5);
+    background: linear-gradient(180deg, #efedf1, #e6e3ea);
+    border-radius: var(--radius-card);
+  }
+
+  /* Etiquetas de cinta (como las de la referencia) */
+  .tape {
+    margin: 0;
+    max-width: none;
+    padding: 0.4rem 0.9rem;
+    background: rgba(255, 255, 255, 0.92);
+    box-shadow: 0 1px 2px rgba(21, 0, 54, 0.12);
+    font-size: var(--text-xs);
+    font-weight: 500;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--color-text);
+  }
+  .tape--top { transform: rotate(-1deg); }
+
+  .ad__frame {
+    --pos: 50%;
+    position: relative;
+    width: min(100%, 34rem);
+    aspect-ratio: 1814 / 2357;
+    padding: 0;
+    box-shadow: 0 10px 30px rgba(21, 0, 54, 0.18), 0 2px 6px rgba(21, 0, 54, 0.08);
+    touch-action: pan-y; /* en móvil, arrastrar en horizontal mueve la barra y no la página */
+  }
+  .ad__frame :global(.ad__img) { position: absolute; inset: 0; }
+  .ad__before {
+    position: absolute;
+    inset: 0;
+    clip-path: inset(0 calc(100% - var(--pos)) 0 0);
+  }
+  .ad__pin {
+    position: absolute;
+    top: 0.9rem;
+    left: 50%;
+    z-index: 3;
+    width: 12px;
+    height: 12px;
+    margin-left: -6px;
+    border-radius: 50%;
+    background: radial-gradient(circle at 35% 35%, #fff, #d9d6de 60%, #a9acbd);
+    box-shadow: 0 2px 3px rgba(21, 0, 54, 0.35);
+  }
+
+  /* Línea y tirador (dibujo; el control real es el range invisible de encima) */
+  .ad__handle {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: var(--pos);
+    z-index: 2;
+    width: 2px;
+    margin-left: -1px;
+    background: #fff;
+    box-shadow: 0 0 0 1px rgba(21, 0, 54, 0.08);
+    pointer-events: none;
+  }
+  .ad__knob {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    display: grid;
+    place-items: center;
+    width: 2.75rem;
+    height: 2.75rem;
+    border-radius: 50%;
+    transform: translate(-50%, -50%);
+    background: rgba(255, 255, 255, 0.9);
+    -webkit-backdrop-filter: blur(6px);
+    backdrop-filter: blur(6px);
+    color: var(--glossy-violet);
+    box-shadow: 0 4px 12px rgba(21, 0, 54, 0.2);
+  }
+  .ad__range {
+    position: absolute;
+    inset: 0;
+    z-index: 4;
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    opacity: 0;
+    cursor: ew-resize;
+  }
+  /* Foco visible del teclado sobre el tirador */
+  .ad__frame:has(.ad__range:focus-visible) .ad__knob {
+    outline: 3px solid var(--color-focus);
+    outline-offset: 3px;
+  }
+
+  .tape--left,
+  .tape--right {
+    position: absolute;
+    bottom: 1.25rem;
+    z-index: 3;
+    pointer-events: none;
+  }
+  .tape--left { left: 1rem; transform: rotate(-1.5deg); }
+  .tape--right { right: 1rem; transform: rotate(1deg); }
+
+  .ad__note {
+    margin: 0;
+    font-size: var(--text-xs);
+    color: var(--color-muted);
+  }
+</style>

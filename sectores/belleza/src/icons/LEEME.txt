@@ -1,0 +1,5 @@
+Iconos dibujados a mano (gota, brillo, calma = zzz, amor = corazones, cara-risa, cara-calma).
+Origen: archivo de la comunidad de Figma "Hand Drawn Emojis Illustration Pack".
+Antes de publicar con un cliente: comprobar la licencia en la página del archivo y, si pide
+atribución (CC BY), añadir el crédito en el pie de la web.
+Se usan con import ?raw y fill/stroke en currentColor (toman el color del texto).

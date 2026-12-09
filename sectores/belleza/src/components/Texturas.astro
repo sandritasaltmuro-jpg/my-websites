@@ -1,126 +1,187 @@
 ---
 /**
- * Texturas.astro (kit belleza · Glossy) — Sección nueva, inventada con la estética del Figma.
+ * Texturas.astro (kit belleza · Glossy) — Cuadrícula de cuatro texturas a sangre.
  * ---------------------------------------------------------------------------
- * Fondo lila papel. Titular grande en serif fina y tres fotos altas con la parte de
- * arriba en arco (un guiño a una gota) y la etiqueta en píldora encima, como en el Hero.
- * Cada textura es una sensación de la marca: agua, hielo y cristal. Solo piel y
- * texturas: ningún producto a la vista.
+ * Inspirado en las referencias de texturas en macro con la etiqueta encima
+ * ("active enzymes", "algae oil"…): 2 × 2 fotos sin separación, nombre en mayúsculas
+ * espaciadas en el centro. Interactivo: al pulsar una textura se abre su descripción
+ * (y se cierra la que estaba abierta); al pasar el ratón la foto se acerca un poco.
  *
- * Contraste: violeta sobre lila papel 11,4:1; texto secundario 5,7:1.
+ * Accesible: cada textura es un botón con aria-expanded que controla su texto.
+ * Sin JavaScript se ven todas las descripciones. Solo se anima transform/opacity.
+ * Solo texturas y piel: ningún producto a la vista.
  */
 import GlossyImage from './GlossyImage.astro';
 
 const texturas = [
-  { num: '05', pill: 'Agua', title: 'Jugosa', text: 'Fórmulas en gel que se funden con la piel y la dejan como recién hidratada.', alt: '', position: 'center' },
-  { num: '06', pill: 'Hielo', title: 'Fresca', text: 'Un frescor que calma y despierta la cara por la mañana.', alt: '', position: 'center' },
-  { num: '02', pill: 'Cristal', title: 'Brillante', text: 'Un acabado que refleja la luz, sin pegar y sin cargar.', alt: 'Labios con brillo intenso, en primer plano', position: '50% 70%' },
+  { id: 'agua', num: '05', name: 'Agua', title: 'Jugosa', text: 'Geles que se funden con la piel y la dejan como recién hidratada.', position: 'center' },
+  { id: 'hielo', num: '06', name: 'Hielo', title: 'Fresca', text: 'Un frescor que calma y despierta la cara por la mañana.', position: 'center' },
+  { id: 'cristal', num: '02', name: 'Cristal', title: 'Brillante', text: 'Un acabado que refleja la luz, sin pegar y sin cargar.', position: '50% 72%' },
+  { id: 'rocio', num: '11', name: 'Rocío', title: 'Luminosa', text: 'Gotas de luz sobre la piel, como al salir del agua.', position: '45% 45%' },
 ];
 ---
 
-<section id="texturas" class="texturas" aria-labelledby="texturas-title">
-  <div class="texturas__head">
-    <p class="texturas__label" data-reveal="up">Texturas</p>
-    <h2 id="texturas-title" class="texturas__title" data-reveal="up" data-delay="0.08">Tres texturas, <em>una piel jugosa.</em></h2>
+<section id="texturas" class="tex" aria-labelledby="tex-title" data-tex>
+  <div class="tex__head">
+    <h2 id="tex-title" class="tex__title" data-reveal="lines">Texturas que se sienten.</h2>
+    <p class="tex__intro" data-reveal="up">Pulsa cada una para conocerla.</p>
   </div>
 
-  <ul class="texturas__list" role="list">
+  <ul class="tex__grid" role="list">
     {texturas.map((t, i) => (
-      <li class="textura">
-        <div class="textura__photo" data-reveal="image" data-delay={String(i * 0.12)}>
-          <GlossyImage num={t.num} alt={t.alt} sizes="(min-width: 48rem) 28vw, 80vw" position={t.position} />
-          <span class="textura__pill" aria-hidden="true">{t.pill}</span>
+      <li class="tile" data-reveal="image" data-delay={String(i * 0.08)}>
+        <GlossyImage num={t.num} alt="" sizes="(min-width: 48rem) 50vw, 50vw" position={t.position} class="tile__img" />
+        <span class="tile__shade" aria-hidden="true"></span>
+        <button type="button" class="tile__btn" aria-expanded="false" aria-controls={`tex-${t.id}`} data-tex-btn>
+          <span class="tile__name">{t.name}</span>
+          <span class="tile__plus" aria-hidden="true">+</span>
+        </button>
+        <div id={`tex-${t.id}`} class="tile__info" data-tex-info>
+          <h3>{t.title}</h3>
+          <p>{t.text}</p>
         </div>
-        <h3 class="textura__title" data-reveal="up">{t.title}</h3>
-        <p class="textura__text" data-reveal="up" data-delay="0.08">{t.text}</p>
       </li>
     ))}
   </ul>
 </section>
 
+<script>
+  document.querySelectorAll<HTMLElement>('[data-tex]').forEach((root) => {
+    root.classList.add('tex--js'); // con JS, las descripciones empiezan cerradas
+    const buttons = [...root.querySelectorAll<HTMLButtonElement>('[data-tex-btn]')];
+    buttons.forEach((b) =>
+      b.addEventListener('click', () => {
+        const open = b.getAttribute('aria-expanded') !== 'true';
+        buttons.forEach((o) => {
+          o.setAttribute('aria-expanded', String(o === b && open));
+          o.closest('.tile')?.classList.toggle('is-open', o === b && open);
+        });
+        root.classList.toggle('has-open', open);
+      })
+    );
+  });
+</script>
+
 <style>
-  .texturas {
-    padding: var(--section-space) var(--space-5);
-    background: var(--glossy-lilac);
-  }
-  .texturas__head {
+  .tex { padding-top: var(--section-space); background: var(--glossy-white); }
+  .tex__head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: end;
+    justify-content: space-between;
+    gap: var(--space-3) var(--space-6);
     max-width: 72rem;
-    margin: 0 auto var(--space-8);
+    margin: 0 auto var(--space-7);
+    padding-inline: var(--space-5);
   }
-  .texturas__label {
-    margin: 0 0 var(--space-3);
-    font-style: italic;
-    font-weight: var(--weight-light);
-    color: var(--color-muted);
-  }
-  .texturas__title {
-    max-width: 14ch;
+  .tex__title {
+    max-width: 12ch;
     margin: 0;
     font-family: var(--font-display);
     font-weight: 400;
     font-size: clamp(2.5rem, 1.5rem + 4.4vw, 5rem);
     line-height: 1.02;
   }
-  /* La segunda mitad del titular en cursiva fina de Work Sans, como "Every Day" */
-  .texturas__title em {
-    display: block;
-    font-family: var(--font-body);
-    font-weight: var(--weight-light);
-    font-size: 0.6em;
-    line-height: 1.3;
-  }
+  .tex__intro { margin: 0; font-style: italic; font-weight: var(--weight-light); color: var(--color-muted); }
 
-  .texturas__list {
+  /* 2 × 2 a sangre, sin separación */
+  .tex__grid {
     display: grid;
-    gap: var(--space-8);
-    max-width: 72rem;
-    margin: 0 auto;
+    grid-template-columns: 1fr 1fr;
+    margin: 0;
     padding: 0;
     list-style: none;
   }
-  .textura__photo {
+  .tile {
     position: relative;
-    aspect-ratio: 3 / 4;
-    margin-bottom: var(--space-5);
-    /* Arco arriba, recto abajo */
-    border-radius: 999px 999px var(--radius-card) var(--radius-card);
+    aspect-ratio: 1;
     overflow: hidden;
-    box-shadow: var(--shadow-polaroid);
-  }
-  .textura__photo :global(.gimg) { position: absolute; inset: 0; }
-  .textura__pill {
-    position: absolute;
-    left: 50%;
-    bottom: var(--space-6);
-    z-index: 2;
-    transform: translateX(-50%);
-    padding: 0.35rem 1rem;
-    border: 1px solid rgba(255, 255, 255, 0.85);
-    border-radius: var(--radius-pill);
-    background: var(--pill-bg);
-    -webkit-backdrop-filter: blur(6px);
-    backdrop-filter: blur(6px);
-    font-size: var(--text-sm);
-    font-weight: var(--weight-light);
     color: #fff;
   }
-  .textura__title {
-    margin: 0 0 var(--space-2);
+  .tile :global(.tile__img) { position: absolute; inset: 0; transition: opacity 500ms ease; }
+  .tile :global(.tile__img img) { transition: transform 900ms cubic-bezier(0.2, 0.8, 0.2, 1); }
+  .tile:hover :global(.tile__img img),
+  .tile.is-open :global(.tile__img img) { transform: scale(1.06); }
+
+  /* Sombra neutra suave: el nombre blanco se lee sobre las texturas claras */
+  .tile__shade {
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(ellipse 60% 40% at 50% 50%, rgba(12, 8, 14, 0.3), rgba(12, 8, 14, 0) 70%);
+  }
+  .tile.is-open .tile__shade {
+    background: linear-gradient(180deg, rgba(12, 8, 14, 0.1), rgba(12, 8, 14, 0.58));
+  }
+  /* Cuando hay una abierta, las demás se apagan un poco */
+  :global(.has-open) .tile:not(.is-open) :global(.tile__img) { opacity: 0.7; }
+
+  .tile__btn {
+    position: absolute;
+    inset: 0;
+    z-index: 2;
+    display: grid;
+    place-items: center;
+    align-content: center;
+    gap: var(--space-2);
+    width: 100%;
+    border: 0;
+    background: none;
+    color: inherit;
+    cursor: pointer;
+  }
+  .tile__name {
+    font-size: clamp(0.8rem, 0.6rem + 0.8vw, 1.1rem);
+    font-weight: 500;
+    letter-spacing: 0.32em;
+    text-transform: uppercase;
+    text-shadow: 0 1px 10px rgba(12, 8, 14, 0.3);
+  }
+  .tile__plus {
+    display: grid;
+    place-items: center;
+    width: 2rem;
+    height: 2rem;
+    border: 1px solid rgba(255, 255, 255, 0.85);
+    border-radius: 50%;
+    font-weight: var(--weight-light);
+    transition: transform 400ms ease;
+  }
+  .tile.is-open .tile__plus { transform: rotate(45deg); }
+  .tile__btn:focus-visible { outline: 3px solid #fff; outline-offset: -8px; }
+
+  .tile__info {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 1;
+    padding: var(--space-5);
+    text-shadow: 0 1px 10px rgba(12, 8, 14, 0.35);
+  }
+  .tile__info h3 {
+    margin: 0 0 var(--space-1);
     font-family: var(--font-display);
     font-weight: 400;
     font-size: var(--text-2xl);
   }
-  .textura__text {
-    margin: 0;
-    max-width: 30ch;
-    font-weight: var(--weight-light);
-    color: var(--color-muted);
-  }
+  .tile__info p { margin: 0; max-width: 30ch; font-size: var(--text-sm); font-weight: 400; }
+  /* Con JS, cerradas hasta que se pulsan */
+  :global(.tex--js) .tile__info { opacity: 0; visibility: hidden; transform: translateY(10px); transition: opacity 400ms ease, transform 400ms ease, visibility 0s 400ms; }
+  :global(.tex--js) .tile.is-open .tile__info { opacity: 1; visibility: visible; transform: none; transition: opacity 400ms ease, transform 400ms ease; }
+  /* Sin JS, sombra para que se lea el texto siempre visible */
+  .tex:not(:global(.tex--js)) .tile__shade { background: linear-gradient(180deg, rgba(12, 8, 14, 0.1), rgba(12, 8, 14, 0.58)); }
 
+  @media (max-width: 47.99rem) {
+    /* En móvil no cabe todo: al abrir, el nombre deja sitio a la descripción */
+    .tile__name, .tile__plus { transition: opacity 300ms ease, transform 400ms ease; }
+    .tile.is-open .tile__name { opacity: 0; }
+    .tile.is-open .tile__btn { align-content: start; justify-items: end; padding: var(--space-3); }
+    .tile__info { padding: var(--space-3); }
+    .tile__info h3 { font-size: var(--text-xl); }
+    .tile__info p { font-size: var(--text-xs); }
+  }
   @media (min-width: 48rem) {
-    .texturas { padding-inline: var(--space-7); }
-    .texturas__list { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-7); }
-    /* La del medio, un poco más abajo: ritmo de revista */
-    .textura:nth-child(2) { margin-top: var(--space-9); }
+    .tile { aspect-ratio: 16 / 11; }
+    .tex__head { padding-inline: var(--space-7); }
   }
 </style>

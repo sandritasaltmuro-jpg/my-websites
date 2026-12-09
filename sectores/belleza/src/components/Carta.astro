@@ -1,0 +1,323 @@
+---
+/**
+ * Carta.astro (kit belleza · Glossy) — Contacto + "Glossy friends" en un collage.
+ * ---------------------------------------------------------------------------
+ * Inspirado en las referencias de sobre, polaroid y fotos pegadas con celo sobre papel.
+ * - En el centro, un sobre: al pulsar el botón se abre la solapa, sube la carta
+ *   escrita a mano y pasa delante, con el email e Instagram (enlaces de verdad).
+ * - Alrededor, fotos de la comunidad pegadas con celo y dos caritas dibujadas: se
+ *   pueden ARRASTRAR (ratón o dedo) y, con el teclado, mover con las flechas.
+ *
+ * Accesible: el botón del sobre tiene aria-expanded; mientras está cerrado, la carta
+ * es "inert" (no se puede llegar a sus enlaces con el tabulador). Las fotos tienen
+ * alt y se avisa de que son ficticias. Solo se anima transform/opacity.
+ * Datos: email y redes de site.ts. Fotos y usuarias de "friends": ficticias (concepto).
+ */
+import GlossyImage from './GlossyImage.astro';
+import { site } from '../config/site';
+import { emailUrl } from '../utils/contact';
+import caraRisa from '../icons/cara-risa.svg?raw';
+import caraCalma from '../icons/cara-calma.svg?raw';
+
+// Fotos pegadas alrededor del sobre.
+// x/y: posición en escritorio · mx/my: en móvil (arriba y abajo del sobre, sin taparlo)
+const friends = [
+  { num: '09', user: '@lucia.glow', alt: 'Ojo con sombra lila brillante', x: 4, y: 8, mx: 2, my: 0, r: -6, frame: 'polaroid' },
+  { num: '08', user: '@irene.gloss', alt: 'Labios con brillo rosa', x: 74, y: 4, mx: 62, my: 2, r: 5, frame: 'photo' },
+  { num: '07', user: '@noa.skin', alt: 'Mejilla con pecas y brillo húmedo', x: 2, y: 60, mx: 4, my: 76, r: 4, frame: 'photo' },
+  { num: '04', user: '@marta.ice', alt: 'Labios brillantes con un cubito de hielo', x: 76, y: 56, mx: 60, my: 72, r: -4, frame: 'polaroid' },
+];
+---
+
+<section id="contacto" class="carta" aria-labelledby="carta-title">
+  <div class="carta__head">
+    <p class="carta__label" data-reveal="up">Glossy friends</p>
+    <h2 id="carta-title" class="carta__title" data-reveal="lines">Escríbenos.</h2>
+    <p class="carta__intro" data-reveal="up">Abre el sobre. Y mueve las fotos, que son de nuestra comunidad.</p>
+  </div>
+
+  <div class="board" data-board>
+    <!-- Fotos y caritas arrastrables -->
+    {friends.map((f) => (
+      <figure
+        class:list={['piece', `piece--${f.frame}`]}
+        style={`--x: ${f.x}%; --y: ${f.y}%; --mx: ${f.mx}%; --my: ${f.my}%; --r: ${f.r}deg`}
+        tabindex="0"
+        aria-label={`Foto de ${f.user}. Se puede mover con las flechas`}
+        data-drag
+      >
+        <span class="tape-strip" aria-hidden="true"></span>
+        <GlossyImage num={f.num} alt={f.alt} sizes="200px" widths={[240, 400]} class="piece__img" />
+        {f.frame === 'polaroid' && <figcaption class="piece__user">{f.user}</figcaption>}
+      </figure>
+    ))}
+    <span class="sticker" style="--x: 30%; --y: 74%; --mx: 38%; --my: 86%; --r: -8deg" data-drag aria-hidden="true" set:html={caraRisa} />
+    <span class="sticker" style="--x: 64%; --y: 12%; --mx: 40%; --my: 4%; --r: 10deg" data-drag aria-hidden="true" set:html={caraCalma} />
+
+    <!-- El sobre -->
+    <div class="env" data-env>
+      <div class="env__letter" data-letter inert>
+        <p class="env__hand">Querida piel glossy:</p>
+        <p class="env__hand">Cuéntanos qué te preocupa, qué te encanta o qué tono buscas. Te leemos todas.</p>
+        <ul class="env__links" role="list">
+          <li><a href={emailUrl()}>{site.contact.email}</a></li>
+          {site.social.instagram && (
+            <li><a href={site.social.instagram} target="_blank" rel="noopener">Instagram<span class="sr-only"> (se abre en una pestaña nueva)</span></a></li>
+          )}
+        </ul>
+        <p class="env__hand env__sign">Con brillo, Glossy</p>
+      </div>
+      <div class="env__back" aria-hidden="true"></div>
+      <div class="env__front" aria-hidden="true"></div>
+      <div class="env__flap" aria-hidden="true"></div>
+      <button type="button" class="env__btn" aria-expanded="false" data-env-toggle>
+        <span data-env-label>Abre la carta</span>
+      </button>
+    </div>
+  </div>
+  <p class="carta__note">Fotos y usuarias ficticias · proyecto conceptual</p>
+</section>
+
+<script>
+  // ---- Sobre: abrir / cerrar ----
+  document.querySelectorAll<HTMLElement>('[data-env]').forEach((env) => {
+    const btn = env.querySelector<HTMLButtonElement>('[data-env-toggle]')!;
+    const label = env.querySelector<HTMLElement>('[data-env-label]')!;
+    const letter = env.querySelector<HTMLElement>('[data-letter]')!;
+    btn.addEventListener('click', () => {
+      const open = btn.getAttribute('aria-expanded') !== 'true';
+      btn.setAttribute('aria-expanded', String(open));
+      env.classList.toggle('is-open', open);
+      letter.inert = !open;
+      label.textContent = open ? 'Cierra la carta' : 'Abre la carta';
+    });
+  });
+
+  // ---- Piezas arrastrables (ratón, dedo y flechas del teclado) ----
+  document.querySelectorAll<HTMLElement>('[data-board]').forEach((board) => {
+    let z = 10;
+    board.querySelectorAll<HTMLElement>('[data-drag]').forEach((el) => {
+      let dx = 0, dy = 0, startX = 0, startY = 0, dragging = false;
+      const set = () => {
+        el.style.setProperty('--dx', `${dx}px`);
+        el.style.setProperty('--dy', `${dy}px`);
+      };
+      el.addEventListener('pointerdown', (e) => {
+        dragging = true;
+        startX = e.clientX - dx;
+        startY = e.clientY - dy;
+        el.setPointerCapture(e.pointerId);
+        el.classList.add('is-dragging');
+        el.style.zIndex = String(++z);
+      });
+      el.addEventListener('pointermove', (e) => {
+        if (!dragging) return;
+        dx = e.clientX - startX;
+        dy = e.clientY - startY;
+        set();
+      });
+      const stop = () => { dragging = false; el.classList.remove('is-dragging'); };
+      el.addEventListener('pointerup', stop);
+      el.addEventListener('pointercancel', stop);
+      el.addEventListener('keydown', (e) => {
+        const step = e.shiftKey ? 40 : 12;
+        const moves: Record<string, [number, number]> = { ArrowLeft: [-step, 0], ArrowRight: [step, 0], ArrowUp: [0, -step], ArrowDown: [0, step] };
+        const m = moves[e.key];
+        if (!m) return;
+        e.preventDefault();
+        dx += m[0];
+        dy += m[1];
+        el.style.zIndex = String(++z);
+        set();
+      });
+    });
+  });
+</script>
+
+<style>
+  /* Papel azul grisáceo con grano, como las referencias */
+  .carta {
+    padding: var(--section-space) var(--space-5) var(--space-7);
+    background:
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.3 0 0 0 0 0.32 0 0 0 0 0.4 0 0 0 0.12 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"),
+      #c3c9d6;
+    overflow: hidden;
+  }
+  .carta__head { max-width: 72rem; margin: 0 auto var(--space-6); text-align: center; }
+  .carta__label { margin: 0 0 var(--space-3); font-style: italic; font-weight: var(--weight-light); color: var(--color-muted); }
+  .carta__title {
+    margin: 0 0 var(--space-3);
+    font-family: var(--font-display);
+    font-weight: 400;
+    font-size: clamp(2.5rem, 1.6rem + 4vw, 4.5rem);
+    line-height: 1;
+  }
+  .carta__intro { margin: 0 auto; font-weight: var(--weight-light); color: var(--color-muted); }
+  .carta__note { margin: var(--space-5) auto 0; text-align: center; font-size: var(--text-xs); color: var(--color-muted); }
+
+  /* ---- Tablero ---- */
+  .board {
+    position: relative;
+    max-width: 64rem;
+    height: 46rem;
+    margin: 0 auto;
+  }
+
+  /* ---- Piezas (fotos y caritas). En móvil, posiciones mx/my ---- */
+  .piece,
+  .sticker {
+    position: absolute;
+    left: var(--mx);
+    top: var(--my);
+    z-index: 2;
+    margin: 0;
+    transform: translate(var(--dx, 0px), var(--dy, 0px)) rotate(var(--r));
+    cursor: grab;
+    touch-action: none;
+    user-select: none;
+    transition: box-shadow 200ms ease;
+  }
+  .piece.is-dragging,
+  .sticker.is-dragging { cursor: grabbing; }
+  .piece {
+    width: clamp(6.5rem, 30vw, 12rem);
+    box-shadow: 0 8px 20px rgba(21, 0, 54, 0.18);
+  }
+  .piece.is-dragging { box-shadow: 0 18px 36px rgba(21, 0, 54, 0.28); }
+  .piece--photo :global(.piece__img) { aspect-ratio: 1; }
+  .piece--polaroid { padding: 0.45rem 0.45rem 0; background: #fff; }
+  .piece--polaroid :global(.piece__img) { aspect-ratio: 4 / 5; }
+  .piece :global(.piece__img img) { pointer-events: none; -webkit-user-drag: none; }
+  .piece__user {
+    padding: 0.5rem 0 0.6rem;
+    font-family: var(--font-hand);
+    font-size: 0.75rem;
+    color: var(--color-text);
+    text-align: center;
+  }
+  /* Celo: tira translúcida con brillo */
+  .tape-strip {
+    position: absolute;
+    top: -0.7rem;
+    left: 50%;
+    z-index: 2;
+    width: 4.5rem;
+    height: 1.5rem;
+    transform: translateX(-50%) rotate(-4deg);
+    background: linear-gradient(100deg, rgba(255, 255, 255, 0.55), rgba(255, 255, 255, 0.25) 40%, rgba(255, 255, 255, 0.6));
+    box-shadow: 0 1px 2px rgba(21, 0, 54, 0.08);
+    pointer-events: none;
+  }
+  .sticker {
+    width: clamp(3.5rem, 8vw, 5.5rem);
+    color: var(--glossy-violet);
+  }
+  .sticker :global(svg) { width: 100%; height: auto; pointer-events: none; }
+  .piece:focus-visible { outline: 3px solid var(--color-focus); outline-offset: 4px; }
+
+  /* ---- Sobre ---- */
+  .env {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    z-index: 1;
+    width: min(26rem, 78vw);
+    aspect-ratio: 3 / 2;
+    transform: translate(-50%, -50%) rotate(-2deg);
+  }
+  .env__back,
+  .env__front,
+  .env__flap {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+  }
+  .env__back { background: #f4f4f6; box-shadow: 0 16px 40px rgba(21, 0, 54, 0.22); }
+  /* Delantera sólida con los pliegues dibujados: con el sobre cerrado la carta no asoma */
+  .env__front {
+    z-index: 3;
+    background:
+      linear-gradient(to top right, transparent 49.6%, rgba(21, 0, 54, 0.1) 50%, transparent 50.4%) left bottom / 50% 100% no-repeat,
+      linear-gradient(to top left, transparent 49.6%, rgba(21, 0, 54, 0.1) 50%, transparent 50.4%) right bottom / 50% 100% no-repeat,
+      linear-gradient(180deg, #f0f0f3, #e8e8ed);
+  }
+  .env__flap {
+    z-index: 4;
+    height: 62%;
+    background: linear-gradient(to bottom, #f7f7f9, #ebebef);
+    clip-path: polygon(0 0, 100% 0, 50% 100%);
+    transform-origin: 50% 0;
+    transition: transform 700ms cubic-bezier(0.6, 0, 0.2, 1), z-index 0s 350ms;
+    filter: drop-shadow(0 2px 2px rgba(21, 0, 54, 0.08));
+  }
+  .env.is-open .env__flap { transform: rotateX(180deg); z-index: 0; }
+
+  /* Carta: dentro del sobre; al abrir sube y, al terminar, pasa delante */
+  .env__letter {
+    position: absolute;
+    left: 6%;
+    right: 6%;
+    top: 6%;
+    z-index: 2;
+    padding: 1.25rem 1.25rem 1rem;
+    background: #fff;
+    box-shadow: 0 2px 8px rgba(21, 0, 54, 0.1);
+    transform: translateY(0);
+    transition: transform 800ms cubic-bezier(0.2, 0.8, 0.2, 1) 250ms, z-index 0s;
+  }
+  .env.is-open .env__letter {
+    transform: translateY(-58%);
+    z-index: 6;
+    transition: transform 800ms cubic-bezier(0.2, 0.8, 0.2, 1) 250ms, z-index 0s 1050ms;
+  }
+  .env__hand {
+    margin: 0 0 0.6rem;
+    font-family: var(--font-hand);
+    font-size: clamp(0.75rem, 0.65rem + 0.4vw, 0.95rem);
+    line-height: 1.9;
+    color: var(--color-text);
+  }
+  .env__sign { margin: 0.6rem 0 0; text-align: right; }
+  .env__links { margin: 0; padding: 0; list-style: none; font-size: var(--text-sm); }
+  .env__links a {
+    display: inline-flex;
+    align-items: center;
+    min-height: var(--tap);
+    color: var(--glossy-pink);
+    text-underline-offset: 0.25em;
+  }
+
+  /* Botón bajo el sobre */
+  .env__btn {
+    position: absolute;
+    left: 50%;
+    bottom: -1.4rem;
+    z-index: 7;
+    transform: translateX(-50%);
+    min-height: var(--tap);
+    padding: 0 1.2rem;
+    border: 0;
+    background: var(--glossy-violet);
+    color: var(--glossy-white);
+    font-size: var(--text-sm);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    white-space: nowrap;
+    cursor: pointer;
+    box-shadow: 0 6px 16px rgba(21, 0, 54, 0.25);
+  }
+  .env__btn:hover { background: var(--glossy-pink); }
+
+  @media (prefers-reduced-motion: reduce) {
+    .env__flap,
+    .env__letter { transition: none; }
+  }
+
+  /* Escritorio: tablero más ancho y posiciones x/y */
+  @media (min-width: 48rem) {
+    .board { height: clamp(36rem, 60vw, 44rem); }
+    .piece,
+    .sticker { left: var(--x); top: var(--y); }
+    .env { top: 54%; }
+  }
+</style>

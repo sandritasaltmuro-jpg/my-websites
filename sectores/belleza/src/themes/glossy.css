@@ -58,6 +58,7 @@
   /* Cuerpo, menú, etiquetas: Work Sans (en el original, Light y Light Italic) */
   --font-body: 'Work Sans Variable', 'Work Sans', system-ui, sans-serif;
   --font-mono: var(--font-body);
+  --font-hand: 'Homemade Apple', 'Segoe Script', cursive; /* carta escrita a mano */
   --weight-light: 300;
 
   /* ---- Velos y vidrio ---- */
