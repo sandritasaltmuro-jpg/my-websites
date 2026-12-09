@@ -32,7 +32,7 @@ import GlossyImage from './GlossyImage.astro';
       <GlossyImage num="02" alt="Labios con brillo y una burbuja de jabón rozando la boca" sizes="(min-width: 48rem) 50vw, 50vw" position="45% center" priority />
       <span class="pill pill--b" aria-hidden="true" data-reveal="up" data-delay="0.6">Labios</span>
     </div>
-    <div class="split__veil" aria-hidden="true"></div>
+    <div class="split__veil" aria-hidden="true" data-reveal="fade"></div>
 
     <div class="split__text">
       <h1 id="hero-title" class="split__title" data-reveal-group>
@@ -179,7 +179,8 @@ import GlossyImage from './GlossyImage.astro';
   .panel--split {
     display: grid;
     grid-template-columns: 1fr 1fr;
-    background: var(--glossy-violet);
+    /* Claro: es lo que se ve antes de que las fotos se destapen */
+    background: var(--glossy-frost);
   }
   .split__photo { position: relative; }
   .split__photo :global(.gimg) { position: absolute; inset: 0; }
@@ -187,11 +188,15 @@ import GlossyImage from './GlossyImage.astro';
   .pill--b { right: 22%; top: 44%; }
 
   /* Sin velo de color: solo sombra neutra abajo, detrás del texto blanco */
+  /* El velo aparece con las fotos (data-reveal="fade"): antes, el panel se ve claro y
+     limpio, sin manchas grises. Incluye aquí la sombra superior del menú */
+  .panel--split::before { display: none; }
   .split__veil {
     position: absolute;
     inset: 0;
-    z-index: 1;
-    background: var(--shade-text);
+    z-index: 3;
+    pointer-events: none;
+    background: var(--shade-top) top / 100% 9rem no-repeat, var(--shade-text);
   }
   .split__text {
     position: absolute;

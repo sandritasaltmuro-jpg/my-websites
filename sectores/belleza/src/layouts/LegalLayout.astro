@@ -13,7 +13,7 @@ interface Props {
 const { title, description, heading } = Astro.props;
 ---
 
-<BaseLayout title={title} description={description}>
+<BaseLayout title={title} description={description} showPreloader={false}>
   <Fragment slot="header"><slot name="header" /></Fragment>
   <article class="container container--narrow legal">
     <p><a href="/">← Volver al inicio</a></p>

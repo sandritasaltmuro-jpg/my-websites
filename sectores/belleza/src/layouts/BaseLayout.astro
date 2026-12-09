@@ -12,6 +12,7 @@
  */
 import SEO from '../components/SEO.astro';
 import LocalBusinessSchema from '../components/LocalBusinessSchema.astro';
+import Preloader from '../components/Preloader.astro';
 // Fuentes del tema, alojadas en la propia web (sin peticiones a Google)
 import '@fontsource-variable/work-sans/wght.css';
 import '@fontsource-variable/work-sans/wght-italic.css';
@@ -27,9 +28,11 @@ interface Props {
   description?: string;
   image?: string;
   noindex?: boolean;
+  /** Pantalla de carga (solo primera visita). Desactivar en legales y 404 */
+  showPreloader?: boolean;
 }
 
-const seo = Astro.props;
+const { showPreloader = true, ...seo } = Astro.props;
 ---
 
 <!doctype html>
@@ -40,14 +43,23 @@ const seo = Astro.props;
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <SEO {...seo} />
     <LocalBusinessSchema />
-    <!-- Clase "js" antes de pintar (oculta lo que entra animado) y red de seguridad:
-         si el script de animaciones no arranca en 4 s, se muestra todo -->
-    <script is:inline>
+    <!-- Decide ANTES de pintar: clase "js" y si se muestra la pantalla de carga
+         (solo primera visita de la sesión y sin "reducir movimiento").
+         Red de seguridad: si el script de animaciones no arranca en 4 s, se muestra todo -->
+    <script is:inline define:vars={{ showPreloader }}>
       (function () {
         var h = document.documentElement;
         h.classList.add('js');
+        try {
+          var seen = sessionStorage.getItem('glossy-loaded');
+          var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+          if (showPreloader && !seen && !reduce) h.classList.add('is-loading');
+        } catch (e) {}
         setTimeout(function () {
-          if (!window.__glossyAnim) h.classList.add('reveal-done');
+          if (!window.__glossyAnim) {
+            h.classList.add('reveal-done');
+            h.classList.remove('is-loading');
+          }
         }, 4000);
       })();
     </script>
@@ -55,6 +67,7 @@ const seo = Astro.props;
     <slot name="head" />
   </head>
   <body>
+    {showPreloader && <Preloader />}
     <a class="skip-link" href="#contenido">Saltar al contenido</a>
     <slot name="header" />
     <main id="contenido">
@@ -62,8 +75,11 @@ const seo = Astro.props;
     </main>
     <slot name="footer" />
     <script>
-      // Entradas animadas con GSAP (ver src/scripts/animations.ts)
+      // Entradas animadas con GSAP (ver src/scripts/animations.ts).
+      // Si no hay pantalla de carga, la página está lista ya.
       import { initAnimations } from '../scripts/animations';
+      import { announceReady } from '../scripts/preloader';
+      if (!document.querySelector('[data-preloader]')) announceReady();
       initAnimations();
     </script>
   </body>

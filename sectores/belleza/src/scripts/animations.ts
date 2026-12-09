@@ -150,11 +150,22 @@ function setupUp(el: HTMLElement): Reveal {
   };
 }
 
+/* ---------- Fundido: solo aparece (velos y sombras que acompañan a una foto) ---------- */
+function setupFade(el: HTMLElement): Reveal {
+  return {
+    el,
+    play: (d) => {
+      gsap.fromTo(el, { autoAlpha: 0 }, { autoAlpha: 1, duration: DURATION * 1.2, ease: EASE_OUT, delay: d + 0.35 });
+    },
+  };
+}
+
 function setup(el: HTMLElement): Reveal {
   const extra = Number(el.dataset.delay ?? 0);
   const r =
     el.dataset.reveal === 'lines' ? setupLines(el) :
     el.dataset.reveal === 'image' ? setupImage(el) :
+    el.dataset.reveal === 'fade' ? setupFade(el) :
     setupUp(el);
   // Suma el retraso propio del elemento (data-delay) al de la cascada
   return { el, play: (d) => r.play(d + extra) };
@@ -188,7 +199,15 @@ export function initAnimations() {
     window.addEventListener('load', () => ScrollTrigger.refresh(), { once: true });
   };
 
-  // Glossy no tiene pantalla de carga: arranca en cuanto están listas las fuentes
-  // (hacen falta para partir bien los titulares en líneas)
-  document.fonts.ready.then(start);
+  // Arranca cuando termina la pantalla de carga ("glossy:ready") y están las fuentes
+  // (hacen falta para partir bien los titulares en líneas). Si algo falla, a los 4 s arranca igual.
+  let started = false;
+  const go = () => {
+    if (started) return;
+    started = true;
+    document.fonts.ready.then(start);
+  };
+  if ((window as any).__glossyReady) go();
+  else window.addEventListener('glossy:ready', go, { once: true });
+  setTimeout(go, 4000);
 }

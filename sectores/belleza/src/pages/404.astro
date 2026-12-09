@@ -9,7 +9,7 @@ import Footer from '../components/Footer.astro';
 import { site } from '../config/site';
 ---
 
-<BaseLayout title={`Página no encontrada | ${site.name}`} description="Esta página no existe." noindex>
+<BaseLayout title={`Página no encontrada | ${site.name}`} description="Esta página no existe." noindex showPreloader={false}>
   <Header slot="header" />
   <section class="container container--narrow not-found">
     <p class="not-found__code">404</p>

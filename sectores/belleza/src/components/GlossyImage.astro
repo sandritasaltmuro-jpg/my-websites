@@ -12,7 +12,8 @@
  *   <GlossyImage num="01" alt="Primer plano de unos ojos con sombra rosa brillante" priority />
  *   <GlossyImage num="05" alt="" />   ← alt="" si es decorativa (texturas de fondo)
  *
- * priority = foto principal de la página: carga inmediata y prioridad alta.
+ * priority = foto principal de la página: carga inmediata, prioridad alta y
+ * atributo data-preload (la pantalla de carga espera a que esté descargada).
  */
 import { Image } from 'astro:assets';
 import type { ImageMetadata } from 'astro';
@@ -66,6 +67,7 @@ const usableWidths = src ? widths.filter((w) => w <= src.width) : [];
       loading={priority ? 'eager' : 'lazy'}
       fetchpriority={priority ? 'high' : 'auto'}
       decoding={priority ? 'sync' : 'async'}
+      data-preload={priority ? '' : undefined}
     />
   ) : (
     <span class="gimg__missing" aria-hidden="true">Foto {num}</span>
