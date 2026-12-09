@@ -30,45 +30,45 @@ const opciones = [
 ---
 
 <section id="beneficios" class="ben" aria-labelledby="ben-title" data-ben>
-  <div class="ben__head">
-    <p class="ben__label" data-reveal="up">Beneficios</p>
-    <h2 id="ben-title" class="ben__title" data-reveal="lines">Haz clic en tu piel.</h2>
-  </div>
+  <div class="ben__photo" data-reveal="image">
+    <GlossyImage num="15" alt="Chica sonriente con una toalla blanca en el pelo y la piel luminosa" sizes="(min-width: 48rem) 50vw, 100vw" position="center 40%" />
+    <!-- Capas de luz que se encienden según la opción elegida -->
+    <span class="fx fx--hidrata" aria-hidden="true"></span>
+    <span class="fx fx--ilumina" aria-hidden="true"></span>
+    <span class="fx fx--calma" aria-hidden="true"></span>
+    <span class="fx fx--happy" aria-hidden="true"></span>
+    <div class="ben__hearts" aria-hidden="true" data-hearts></div>
 
-  <div class="ben__stage">
-    <div class="ben__photo" data-reveal="image">
-      <GlossyImage num="15" alt="Chica sonriente con una toalla blanca en el pelo y la piel luminosa" sizes="(min-width: 64rem) 55vw, 100vw" position="center 40%" />
-      <!-- Capas de luz que se encienden según la opción elegida -->
-      <span class="fx fx--hidrata" aria-hidden="true"></span>
-      <span class="fx fx--ilumina" aria-hidden="true"></span>
-      <span class="fx fx--calma" aria-hidden="true"></span>
-      <span class="fx fx--happy" aria-hidden="true"></span>
-      <div class="ben__hearts" aria-hidden="true" data-hearts></div>
-
-      <!-- Menú escarchado (como un menú contextual) -->
-      <div class="menu" role="group" aria-label="Elige un beneficio">
-        <p class="menu__fake" aria-hidden="true"><span>Ver</span><span>›</span></p>
-        <p class="menu__fake" aria-hidden="true"><span>Ordenar por</span><span>›</span></p>
-        <hr class="menu__sep" aria-hidden="true" />
-        {opciones.map((o, i) => (
-          <button type="button" class:list={['menu__item', { 'menu__item--star': o.id === 'happy' }]} aria-pressed={i === 0 ? 'true' : 'false'} data-ben-option={o.id}>
-            <span class="menu__icon" set:html={o.icon} />
-            <span>{o.label}</span>
-          </button>
-        ))}
-      </div>
-
-      <!-- Aviso tipo recordatorio (solo con "Happy Skin") -->
-      <div class="toast" role="status" data-toast hidden>
-        <p class="toast__title">Recordatorio</p>
-        <p class="toast__text">Bebe agua, ponte tu crema y sonríe.</p>
-        <div class="toast__actions">
-          <button type="button" data-toast-close>Más tarde</button>
-          <button type="button" data-toast-close class="toast__primary">Hecho</button>
-        </div>
-      </div>
+    <!-- Menú escarchado (como un menú contextual) -->
+    <div class="menu" role="group" aria-label="Elige un beneficio">
+      <p class="menu__fake" aria-hidden="true"><span>Ver</span><span>›</span></p>
+      <p class="menu__fake" aria-hidden="true"><span>Ordenar por</span><span>›</span></p>
+      <hr class="menu__sep" aria-hidden="true" />
+      {opciones.map((o, i) => (
+        <button type="button" class:list={['menu__item', { 'menu__item--star': o.id === 'happy' }]} aria-pressed={i === 0 ? 'true' : 'false'} data-ben-option={o.id}>
+          <span class="menu__icon" set:html={o.icon} />
+          <span>{o.label}</span>
+        </button>
+      ))}
     </div>
 
+    <!-- Aviso tipo recordatorio (solo con "Happy Skin") -->
+    <div class="toast" role="status" data-toast hidden>
+      <p class="toast__title">Recordatorio</p>
+      <p class="toast__text">Bebe agua, ponte tu crema y sonríe.</p>
+      <div class="toast__actions">
+        <button type="button" data-toast-close>Más tarde</button>
+        <button type="button" data-toast-close class="toast__primary">Hecho</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Columna derecha: título + texto de la opción elegida -->
+  <div class="ben__side">
+    <div class="ben__head">
+      <p class="ben__label" data-reveal="up">Beneficios</p>
+      <h2 id="ben-title" class="ben__title" data-reveal="lines">Haz clic en tu piel.</h2>
+    </div>
     <div class="ben__panel" aria-live="polite">
       {opciones.map((o, i) => (
         <div class="ben__text" data-ben-text={o.id} hidden={i !== 0}>
@@ -122,11 +122,17 @@ const opciones = [
 </script>
 
 <style>
+  /* Móvil: título → foto → texto, una cosa debajo de otra.
+     Escritorio: la foto ocupa TODA la mitad izquierda (a sangre, de arriba abajo)
+     y el título y el texto van en la mitad derecha. */
   .ben {
+    display: grid;
+    gap: var(--space-6);
     padding: var(--section-space) var(--space-5);
     background: var(--glossy-frost);
   }
-  .ben__head { max-width: 72rem; margin: 0 auto var(--space-7); }
+  .ben__side { display: contents; }
+  .ben__head { order: -1; }
   .ben__label {
     margin: 0 0 var(--space-3);
     font-style: italic;
@@ -139,14 +145,6 @@ const opciones = [
     font-weight: 400;
     font-size: clamp(2.5rem, 1.5rem + 4.4vw, 5rem);
     line-height: 1.02;
-  }
-
-  .ben__stage {
-    display: grid;
-    gap: var(--space-6);
-    max-width: 72rem;
-    margin: 0 auto;
-    align-items: center;
   }
 
   /* ---- Foto con capas de luz ---- */
@@ -284,13 +282,32 @@ const opciones = [
   }
   /* Móvil: menú más compacto para que se vea la cara */
   @media (max-width: 47.99rem) {
+    /* La foto también a sangre en móvil, de borde a borde */
+    .ben__photo { margin-inline: calc(var(--space-5) * -1); border-radius: 0; box-shadow: none; }
     .menu { left: 4%; top: auto; bottom: 4%; width: 58%; }
     .menu__fake { display: none; }
     .menu__sep { display: none; }
     .toast { top: 6%; }
   }
-  @media (min-width: 64rem) {
-    .ben { padding-inline: var(--space-7); }
-    .ben__stage { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: var(--space-8); }
+  @media (min-width: 48rem) {
+    .ben {
+      grid-template-columns: 1fr 1fr;
+      gap: 0;
+      padding: 0;
+    }
+    .ben__photo {
+      aspect-ratio: auto;
+      min-height: 100svh;
+      border-radius: 0;
+      box-shadow: none;
+    }
+    .ben__side {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: var(--space-7);
+      padding: var(--space-9) clamp(var(--space-6), 6vw, var(--space-9)) calc(var(--space-9) + 1rem);
+    }
+    .ben__head { order: 0; }
   }
 </style>
