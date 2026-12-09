@@ -9,3 +9,4 @@ Por hacer (9 dic, las genera Sandra con IA): 13–31. Lista, formato y descripci
 cada una en docs/glossy-concepto.md → "Imágenes (Parte 3)". Basta con dejarlas aquí con su número
 delante (p. ej. 24-editorial-cara.jpg); mientras falte una, la web pinta un hueco lila con su número.
 Ninguna foto se repite en dos secciones.
+Hechas el 9 dic (Sandra, IA): 13, 15–31. La 14 es la 13 retocada en código (sin brillo, apagada).

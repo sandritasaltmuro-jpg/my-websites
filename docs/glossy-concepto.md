@@ -142,7 +142,9 @@ Variar tonos de piel entre fotos.
 | 11 | 11-revista-vientre | Revista, hoja izquierda | Figma (3x) |
 | 12 | 12-revista-retrato | Revista, hoja derecha | Figma (3x) |
 
-### Por hacer (Sandra, con IA y sus referencias)
+### 13–31 · generadas por Sandra con IA (9 dic)
+Hechas con los textos de abajo; las 4:5 venían a 895 × 1120 y se han ampliado ×2 (Lanczos + enfoque suave).
+La 14 (antes) se sacó en código de la 13: sin reflejos, menos color y piel más plana. Imagen ilustrativa.
 | # | Archivo | Formato | Uso | Descripción para la IA (+ texto base) |
 |---|---|---|---|---|
 | 13 | 13-antes-despues-despues | 4:5 | Antes y después: DESPUÉS | Front view from the eyes down to the chin, plump hydrated cheeks, glowing glass skin, glossy natural lips slightly parted. |

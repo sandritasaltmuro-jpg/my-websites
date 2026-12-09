@@ -56,9 +56,9 @@ import GlossyImage from './GlossyImage.astro';
     position: absolute;
     inset: 0;
     z-index: -1;
-    background: radial-gradient(ellipse 80% 45% at 50% 50%, rgba(12, 8, 14, 0.34), rgba(12, 8, 14, 0) 75%);
+    background: linear-gradient(180deg, rgba(12, 8, 14, 0) 30%, rgba(12, 8, 14, 0.5) 45%, rgba(12, 8, 14, 0.5) 60%, rgba(12, 8, 14, 0) 75%);
   }
-  .ed__shade--full { background: linear-gradient(180deg, rgba(12, 8, 14, 0.42) 0%, rgba(12, 8, 14, 0.05) 45%, rgba(12, 8, 14, 0.5) 100%); }
+  .ed__shade--full { background: linear-gradient(180deg, rgba(12, 8, 14, 0.6) 0%, rgba(12, 8, 14, 0.35) 30%, rgba(12, 8, 14, 0) 50%, rgba(12, 8, 14, 0.25) 70%, rgba(12, 8, 14, 0.62) 100%); }
 
   /* Tres palabras repartidas a lo ancho, a media altura */
   .ed__words {
@@ -72,6 +72,7 @@ import GlossyImage from './GlossyImage.astro';
     font-size: clamp(1.5rem, 1rem + 2.2vw, 2.5rem);
     font-weight: 500;
     letter-spacing: -0.01em;
+    text-shadow: 0 1px 12px rgba(12, 8, 14, 0.45);
   }
 
   .ed__text {
@@ -91,6 +92,7 @@ import GlossyImage from './GlossyImage.astro';
     max-width: 14ch;
   }
   .ed__title em { font-style: italic; }
+  .ed__title, .ed__body { text-shadow: 0 1px 14px rgba(12, 8, 14, 0.4); }
   .ed__body {
     margin: 0;
     max-width: 30ch;
