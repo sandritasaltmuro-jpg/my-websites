@@ -5,8 +5,8 @@
  * Como en el Figma: menú a la izquierda en Work Sans fina y cursiva, logo centrado
  * y redes a la derecha. Texto blanco sobre las fotos (cada panel del Hero lleva un
  * velo violeta arriba para que se lea). Al pasar el Hero, la cabecera se vuelve
- * escarchada con texto violeta (clase .is-solid; desde el 9 dic siempre puesta, porque
- * las fotos del Hero ya no llevan velo oscuro arriba).
+ * escarchada con texto violeta (clase .is-solid, la pone el script). Sobre el Hero, del
+ * todo transparente y en blanco, con una sombra suave en las letras (las fotos no llevan velo).
  * Móvil: botón de menú que abre un panel a pantalla completa (Escape lo cierra).
  *
  * Logo: de momento el nombre en texto. Cuando Sandra exporte el logo del Figma
@@ -59,10 +59,13 @@ import Icon from './Icon.astro';
 
   // Escarchada en cuanto se deja atrás el Hero. En páginas sin Hero (legales, 404),
   // siempre escarchada: el texto blanco no se leería sobre fondo claro
-  // (9 dic) Siempre escarchada: las fotos del Hero ya no llevan velo oscuro arriba,
-  // así que el menú blanco no se leería encima de la piel
+  // Transparente con letra blanca a la entrada (primer panel del Hero, el de las fotos);
+  // escarchada en cuanto se baja: el segundo panel es claro y el blanco no se leería.
+  // En páginas sin Hero (legales, 404), siempre escarchada
+  const hero = document.querySelector<HTMLElement>('[data-hero]');
   const onScroll = () => {
-    header?.classList.add('is-solid');
+    const limit = hero ? hero.offsetTop + window.innerHeight * 0.85 : -1;
+    header?.classList.toggle('is-solid', window.scrollY > limit);
   };
   onScroll();
   window.addEventListener('scroll', onScroll, { passive: true });
@@ -95,8 +98,13 @@ import Icon from './Icon.astro';
     height: 4.5rem;
     padding-inline: var(--space-5);
     color: #fff;
+    background: transparent;
+    /* Sombra suave en las letras blancas para que se lean sobre la piel (sin velo en la foto) */
+    text-shadow: 0 1px 8px rgba(12, 8, 14, 0.45);
     transition: background-color 300ms ease, color 300ms ease, box-shadow 300ms ease;
   }
+  .g-header :global(svg) { filter: drop-shadow(0 1px 4px rgba(12, 8, 14, 0.4)); }
+  .g-header.is-solid :global(svg), .g-header.menu-open :global(svg) { filter: none; }
   .g-header.is-solid,
   .g-header.menu-open {
     color: var(--color-text);
@@ -104,6 +112,7 @@ import Icon from './Icon.astro';
     -webkit-backdrop-filter: var(--frost-blur);
     backdrop-filter: var(--frost-blur);
     box-shadow: 0 1px 0 var(--color-border);
+    text-shadow: none;
   }
 
   .g-header a { color: inherit; text-decoration: none; }

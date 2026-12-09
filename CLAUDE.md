@@ -84,7 +84,7 @@ Titulares mixtos (`.t-sans` MAYÚSCULAS + serif) y líneas a mano que se dibujan
 Fotos en `sectores/belleza/src/assets/glossy/` por número (`GlossyImage`); solo piel y cara (productos solo en Colección: tubos de aluminio sin texto, fotos 32–35), y **ninguna repetida**.
 Fondos: blanco o `FondoVivo` (hielo, espuma, cristal; se mueve con el ratón). Nunca lila oscuro ni beige.
 Las 13–31 las generó Sandra con IA (9 dic; lista y descripciones en `docs/glossy-concepto.md`, Parte 3); estilo cálido y húmedo de la Section 3 del FigJam. La 14 sale de la 13 en código.
-Fotos SIN velos ni filtros encima (9 dic): el texto blanco lleva sombra en las letras y los textos pequeños van en cápsulas de cristal oscuro (`--pill-bg`); la cabecera es siempre escarchada. Segundo panel del Hero mitad y mitad.
+Fotos SIN velos ni filtros encima (9 dic): el texto blanco lleva solo sombra en las letras (sin cápsulas oscuras). Cabecera transparente y blanca a la entrada; escarchada al bajar del primer panel. Segundo panel del Hero mitad y mitad.
 Animaciones: el mismo sistema `data-reveal` de Brava (`src/scripts/animations.ts`) + `data-reveal="fade"` (solo fundido, para velos); arrancan con el evento `glossy:ready`.
 Rama de trabajo: `kit-belleza`.
 

@@ -60,7 +60,7 @@ encoge y oscurece un poco. Antes de que entren las fotos, el fondo es claro (esc
    "Cosmética glossy · maquillaje y cuidado de la piel" + **Glossy Skin** / *Every Day* +
    *Descubre la magia de nuestra línea de maquillaje y rutina de cuidado de la piel, pensada para realzar tu brillo natural.*
 2. **Explora** (mitad y mitad): burbujas, titular *Descubre toda la colección: tonos y texturas pensados para
-   todo tipo de piel* (subrayado a mano), foto pequeña de labios con hielo y retrato con píldora "Piel".
+   todo tipo de piel* (subrayado a mano), foto pequeña de labios con hielo y, a la derecha, primer plano de pecas y rubor (22) con píldora "Piel" (9 dic: sustituye al retrato 03, que se veía borroso).
 3. **Cool as ice**: doble página de revista (en código) sobre fondo de hielo con las fotos de la maqueta original (vientre y retrato con "COOL AS / ICE") y píldora "Cuerpo".
 
 ### Banda editorial partida (ref. Plum · Section 4)
@@ -158,7 +158,6 @@ Variar tonos de piel entre fotos.
 |---|---|---|---|
 | 01 | 01-hero-ojos | Hero panel 1 | Figma, ampliada (EDSR ×2) |
 | 02 | 02-hero-labios | Hero panel 1 | Figma, ampliada |
-| 03 | 03-retrato-piel | Hero panel 2 | Figma, ampliada |
 | 04 | 04-labios-hielo | Hero panel 2 (foto pequeña) | Figma, ampliada (×4) |
 | 05 | 05-textura-burbujas | Hero panel 2 (fondo) | Figma, ampliada |
 | 06 | 06-textura-hielo | Hero panel 3 (fondo) | IA (Higgsfield) |
@@ -180,7 +179,7 @@ La 14 (antes) se sacó en código de la 13: sin reflejos, menos color y piel má
 | 19 | 19-textura-rocio | 1:1 | Texturas · Rocío | Closed eyelid and lashes covered in tiny dew droplets. |
 | 20 | 20-carta-labios | 1:1 | Carta · polaroid | Wide smile with juicy clear-gloss lips, freckles, direct camera flash, grainy film look. |
 | 21 | 21-carta-ojo | 1:1 | Carta · foto | One open eye looking up, glossy lid, wet lashes, direct flash, grainy film look. |
-| 22 | 22-carta-pecas | 1:1 | Carta · foto | Nose tip and cheek with lots of freckles and a rosy flush, very shiny skin, a strand of hair crossing, direct flash. |
+| 22 | 22-carta-pecas | 1:1 | Hero panel 2 (antes Carta) | Nose tip and cheek with lots of freckles and a rosy flush, very shiny skin, a strand of hair crossing, direct flash. |
 | 23 | 23-carta-dedo | 1:1 | Carta · polaroid | Fingertip with a short pink nail touching a glossy plump lower lip, deep brown skin, direct flash. |
 | 24 | 24-editorial-cara | 4:5 | Banda editorial · izquierda | Young woman's face, fingertips touching her lower lip, peachy flushed cheeks, very light background. Upper middle area calm for white text. |
 | 25 | 25-editorial-labios | 4:5 | Banda editorial · derecha | Extreme macro of plump lips with thick glossy cherry-pink gloss, wet reflections, lips slightly parted. Darker, richer tones so white text reads on top. |
