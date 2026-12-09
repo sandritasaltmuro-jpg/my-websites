@@ -44,7 +44,7 @@ Productos · Ingredientes · Resultados · Beneficios · Texturas · Contacto (+
 
 ## Orden de la página (9 dic)
 Pantalla de carga → Hero (3 paneles) → **Banda editorial** → Productos → **Ingredientes sobre la cara**
-→ **Glosario** → Antes y después → **Dato sobre el ojo** → Beneficios "Happy skin" → Texturas → Carta → Pie.
+→ **Glosario** → Antes y después → **Dato sobre el ojo** → Beneficios "Happy skin" → Texturas → **Manifiesto** → Carta → Pie.
 Ninguna foto se repite en dos sitios (decisión 9 dic).
 
 ## Secciones
@@ -106,6 +106,11 @@ Cuadrícula 2 × 2 a sangre: Agua (16) · Hielo (17) · Cristal (18) · Rocío (
 centro (sin franja blanca aparte). Nombre en mayúsculas espaciadas; con ratón, la descripción sube al pasar por
 encima (sin clics); en móvil se ve siempre.
 
+### Manifiesto (ref. True Kind · 9 dic)
+Frase gigante en cuatro líneas que suben con el scroll: **BRILLO** *sin filtros.* **PIEL** *de verdad.*
+Gotas de gloss hechas con CSS que flotan a distinta velocidad, una línea a mano que se dibuja y cuatro
+compromisos con los iconos dibujados: Fórmulas ligeras · Sin promesas imposibles · Para todas las pieles · Hecha en Madrid.
+
 ### Carta (`#contacto`)
 Papel azul grisáceo; sobre que se abre SOLO al llegar a la sección (sin botón) y saca una carta escrita a mano (Homemade Apple) con email e
 Instagram; alrededor, fotos de "Glossy friends" (20–23) pegadas con celo y caritas dibujadas que se arrastran
@@ -116,6 +121,12 @@ Barra fija en escritorio (en el Figma era la newsletter; aquí, sin formularios,
 Pie: wordmark gigante, *Glossy skin, every day.*, email, redes, legales y etiqueta de concepto.
 
 ---
+
+## Recursos de la web (ref. True Kind, vista en Land-book · 9 dic)
+- **Titulares mixtos**: una parte en MAYÚSCULAS Work Sans (clase `.t-sans`, en `base.css`) y el resto en la serif.
+- **Líneas a mano** que se dibujan con el scroll (`LineaMano.astro`: arco en Productos, onda en Ingredientes,
+  lazo en el Manifiesto). Efectos de scroll en `src/scripts/scroll-fx.ts`.
+- Galería de inspiración que usa Sandra: **Land-book** (land-book.com).
 
 ## Imágenes (Parte 3) · `sectores/belleza/src/assets/glossy/`
 

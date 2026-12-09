@@ -1,0 +1,47 @@
+---
+/**
+ * LineaMano.astro (kit belleza · Glossy) — Trazo fino "a mano" que se dibuja al hacer scroll
+ * (ref. True Kind). Decorativo: aria-hidden, no recibe clics.
+ * ---------------------------------------------------------------------------
+ * Uso (dentro de una sección con position: relative):
+ *   <LineaMano forma="arco" class="mi-linea" />
+ * y en el CSS de la sección se coloca y dimensiona .mi-linea (position absolute, width…).
+ *
+ * Formas: "arco" (curva grande abierta), "onda" (S suave) y "lazo" (curva con un bucle).
+ * El dibujo lo hace src/scripts/scroll-fx.ts con el atributo data-draw: avanza con el
+ * scroll y retrocede si se vuelve atrás. Sin JavaScript o con "reducir movimiento",
+ * la línea se ve entera desde el principio.
+ */
+interface Props {
+  forma?: 'arco' | 'onda' | 'lazo';
+  class?: string;
+}
+const { forma = 'arco', class: className = '' } = Astro.props;
+
+// Trazos dibujados en un lienzo de 400 × 400
+const paths = {
+  arco: 'M8 30 C 140 -8, 330 20, 380 150 C 420 260, 360 360, 250 392',
+  onda: 'M4 60 C 110 0, 170 150, 220 200 S 340 330, 396 300',
+  lazo: 'M6 360 C 90 250, 160 120, 260 110 C 360 100, 360 220, 280 230 C 200 240, 210 120, 300 60 C 340 34, 380 30, 396 34',
+};
+---
+
+<svg class:list={['linea-mano', className]} viewBox="0 0 400 400" fill="none" aria-hidden="true" focusable="false">
+  <path d={paths[forma]} pathLength="1" data-draw />
+</svg>
+
+<style>
+  .linea-mano {
+    position: absolute;
+    pointer-events: none;
+    overflow: visible;
+    color: var(--glossy-violet);
+  }
+  .linea-mano path {
+    stroke: currentColor;
+    stroke-width: 1;
+    stroke-linecap: round;
+    vector-effect: non-scaling-stroke;
+    opacity: 0.55;
+  }
+</style>

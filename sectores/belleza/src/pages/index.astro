@@ -3,7 +3,7 @@
  * index.astro — Glossy (concepto del kit belleza). Landing de una sola página.
  * Orden: Hero (tres paneles que se superponen) → Banda editorial → Productos (polaroids)
  * → Ingredientes sobre la cara → Glosario → Antes y después → Dato sobre el ojo
- * → Beneficios ("Happy skin") → Texturas → Carta (contacto + Glossy friends) → Pie.
+ * → Beneficios ("Happy skin") → Texturas → Manifiesto → Carta (contacto + Glossy friends) → Pie.
  * Contenido y fotos: docs/glossy-concepto.md.
  */
 import BaseLayout from '../layouts/BaseLayout.astro';
@@ -17,6 +17,7 @@ import AntesDespues from '../components/AntesDespues.astro';
 import DatoOjo from '../components/DatoOjo.astro';
 import Beneficios from '../components/Beneficios.astro';
 import Texturas from '../components/Texturas.astro';
+import Manifiesto from '../components/Manifiesto.astro';
 import Carta from '../components/Carta.astro';
 import Footer from '../components/Footer.astro';
 import { site } from '../config/site';
@@ -33,6 +34,7 @@ import { site } from '../config/site';
   <DatoOjo />
   <Beneficios />
   <Texturas />
+  <Manifiesto />
   <Carta />
   <Footer slot="footer" />
 </BaseLayout>

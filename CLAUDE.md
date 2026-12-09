@@ -79,7 +79,8 @@ a partir del Figma GlossyBar de Sandra. Tema `glossy.css` (lilas, hielo, violeta
 sobre lila). Titulares en Bloverly (pendiente de licencia web; mientras, Italiana) y Work Sans.
 Orden (9 dic): pantalla de carga propia ("Glossy" que se llena de brillo) → Hero de tres paneles que se superponen →
 Banda editorial partida → Productos (polaroids) → Ingredientes sobre la cara → Glosario → Antes y después →
-Dato sobre el ojo → Beneficios "Happy skin" → Texturas (2 × 2) → Carta (contacto) → pie con barra escarchada.
+Dato sobre el ojo → Beneficios "Happy skin" → Texturas (2 × 2) → Manifiesto → Carta (contacto) → pie con barra escarchada.
+Titulares mixtos (`.t-sans` MAYÚSCULAS + serif) y líneas a mano que se dibujan con el scroll (`LineaMano`, `scroll-fx.ts`), ref. True Kind.
 Fotos en `sectores/belleza/src/assets/glossy/` por número (`GlossyImage`); solo piel y cara, sin productos, y **ninguna repetida**.
 Las 13–31 las generó Sandra con IA (9 dic; lista y descripciones en `docs/glossy-concepto.md`, Parte 3); estilo cálido y húmedo de la Section 3 del FigJam. La 14 sale de la 13 en código.
 Fotos SIN velo de color (9 dic): solo sombra neutra detrás del texto blanco (`--shade-text`, `--pill-bg`). Segundo panel del Hero mitad y mitad.
@@ -95,5 +96,6 @@ Rama de trabajo: `kit-belleza`.
 - Commits en español, describiendo el porqué.
 
 ## Marcas y derechos
-- De las referencias (Rush_lab, Tempo Studios, Rhode, Quantum Body, Fire Pilates, Lusion, Opal…) se toma estructura, ritmo y técnica; nunca textos, fotos, logotipos ni código.
+- Galería de inspiración de Sandra: Land-book (land-book.com).
+- De las referencias (Rush_lab, Tempo Studios, Rhode, Quantum Body, Fire Pilates, Lusion, Opal, True Kind…) se toma estructura, ritmo y técnica; nunca textos, fotos, logotipos ni código.
 - Fotos: solo propias, generadas por nosotros o con licencia. Con clientes reales, las publicaciones de redes (You + Brava) solo con permiso de cada autora.

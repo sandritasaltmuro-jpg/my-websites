@@ -94,3 +94,18 @@ strong { font-weight: var(--weight-bold); }
   padding-block: 0.16em;
   margin-block: -0.16em;
 }
+
+/* ---------------------------------------------------------------------------
+   Titulares mixtos (ref. True Kind, 9 dic): una parte en MAYÚSCULAS de palo seco
+   (Work Sans) y el resto en la serif de titulares. Uso dentro de un H2:
+     <h2 class="…">  <span class="t-sans">Texturas</span> que se sienten.</h2>
+   El tamaño es relativo al titular (em), así sirve en cualquier sección.
+   --------------------------------------------------------------------------- */
+.t-sans {
+  font-family: var(--font-body);
+  font-weight: 500;
+  font-style: normal;
+  font-size: 0.8em;
+  letter-spacing: -0.025em;
+  text-transform: uppercase;
+}

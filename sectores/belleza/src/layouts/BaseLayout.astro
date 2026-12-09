@@ -79,8 +79,10 @@ const { showPreloader = true, ...seo } = Astro.props;
       // Si no hay pantalla de carga, la página está lista ya.
       import { initAnimations } from '../scripts/animations';
       import { announceReady } from '../scripts/preloader';
+      import { initScrollFx } from '../scripts/scroll-fx';
       if (!document.querySelector('[data-preloader]')) announceReady();
       initAnimations();
+      initScrollFx(); // líneas a mano, manifiesto y parallax (ver scroll-fx.ts)
     </script>
   </body>
 </html>

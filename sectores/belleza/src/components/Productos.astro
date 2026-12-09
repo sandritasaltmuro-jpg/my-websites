@@ -10,13 +10,15 @@
  * Sin tienda online: es una web de escaparate (ver docs/glossy-concepto.md).
  */
 import GlossyImage from './GlossyImage.astro';
+import LineaMano from './LineaMano.astro';
 import { lineas } from '../data/productos';
 ---
 
 <section id="productos" class="productos" aria-labelledby="productos-title">
+  <LineaMano forma="arco" class="productos__line" />
   <header class="productos__head">
-    <h2 id="productos-title" class="productos__title" data-reveal="lines">Productos</h2>
-    <p class="productos__intro" data-reveal="up" data-delay="0.1">Cuatro líneas para brillar de la cabeza a los pies.</p>
+    <h2 id="productos-title" class="productos__title" data-reveal="lines"><span class="t-sans">Productos</span> para brillar</h2>
+    <p class="productos__intro" data-reveal="up" data-delay="0.1">Cuatro líneas, de la cabeza a los pies.</p>
   </header>
 
   <ul class="productos__grid" role="list">
@@ -41,11 +43,16 @@ import { lineas } from '../data/productos';
 
 <style>
   .productos {
+    position: relative;
+    overflow: hidden;
     padding: clamp(6rem, 12vw, 9rem) var(--space-5) var(--section-space);
     background: var(--glossy-white);
     text-align: center;
   }
   .productos__head { margin-bottom: var(--space-8); }
+  /* Trazo a mano que sale del titular y rodea las polaroids por la derecha */
+  :global(.productos__line) { right: 2%; top: 7rem; width: min(30rem, 40vw); height: auto; }
+  @media (max-width: 47.99rem) { :global(.productos__line) { display: none; } }
   .productos__title {
     margin: 0 0 var(--space-2);
     font-family: var(--font-display);

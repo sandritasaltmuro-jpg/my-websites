@@ -12,15 +12,17 @@
  * Datos: src/data/ingredientes.ts (los que tienen `box`).
  */
 import GlossyImage from './GlossyImage.astro';
+import LineaMano from './LineaMano.astro';
 import { ingredientes } from '../data/ingredientes';
 
 const items = ingredientes.filter((i) => i.box);
 ---
 
 <section id="ingredientes" class="ing" aria-labelledby="ing-title" data-ing>
+  <LineaMano forma="onda" class="ing__line" />
   <header class="ing__head">
     <p class="ing__eyebrow" data-reveal="up">Ingredientes</p>
-    <h2 id="ing-title" class="ing__title" data-reveal="lines">Lo que hay dentro, se nota fuera.</h2>
+    <h2 id="ing-title" class="ing__title" data-reveal="lines"><span class="t-sans">Lo que hay dentro</span> se nota fuera.</h2>
   </header>
 
   <div class="ing__stage">
@@ -64,6 +66,8 @@ const items = ingredientes.filter((i) => i.box);
 
 <style>
   .ing {
+    position: relative;
+    overflow: hidden;
     padding: var(--section-space) var(--space-5);
     background: var(--glossy-white);
   }
@@ -82,6 +86,10 @@ const items = ingredientes.filter((i) => i.box);
     font-size: clamp(2.25rem, 1.5rem + 3vw, 4rem);
     line-height: 1.05;
   }
+
+  /* Trazo a mano por la izquierda del retrato */
+  :global(.ing__line) { left: 2%; top: 30%; width: min(28rem, 34vw); height: auto; }
+  @media (max-width: 47.99rem) { :global(.ing__line) { display: none; } }
 
   .ing__stage { position: relative; max-width: 36rem; margin: 0 auto; }
   .ing__photo {
