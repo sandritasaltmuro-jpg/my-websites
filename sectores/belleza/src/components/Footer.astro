@@ -6,7 +6,7 @@
  *   llevaba un formulario de newsletter; aquí no hay formularios (CLAUDE.md), así que
  *   invita a seguir la marca en Instagram y escribir por email.
  * - Pie minimal en blanco (9 dic): línea fina con la frase y los enlaces en fila
- *   (email, redes, legales), el nombre muy grande en violeta y la etiqueta de concepto.
+ *   (email, redes, legales), el nombre muy grande en violeta (misma letra que el logo) y la etiqueta de concepto.
  *
  * Datos: site.ts (nombre, email, redes).
  */
@@ -92,15 +92,16 @@ const year = new Date().getFullYear();
     font-size: var(--text-sm);
   }
 
+  /* Misma letra que el logo de la cabecera (Work Sans muy gruesa) */
   .g-footer__word {
     margin: var(--space-8) 0 0;
     max-width: none;
-    font-family: var(--font-display);
-    font-weight: 400;
-    font-size: clamp(6rem, 27vw, 26rem);
-    line-height: 0.8;
-    letter-spacing: -0.02em;
-    padding-bottom: 0.2em; /* sitio para la cola de la "y" */
+    font-family: var(--font-body);
+    font-weight: 800;
+    font-size: clamp(5rem, 24vw, 22rem);
+    line-height: 0.85;
+    letter-spacing: -0.06em;
+    padding-bottom: 0.12em; /* sitio para la cola de la "y" */
     text-align: center;
     white-space: nowrap;
   }

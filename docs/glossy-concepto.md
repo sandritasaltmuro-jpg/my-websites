@@ -123,7 +123,7 @@ Instagram; alrededor, fotos de "Glossy friends" (20–23) pegadas con celo y car
 
 ### Pie + barra escarchada
 Barra fija en escritorio (en el Figma era la newsletter; aquí, sin formularios, invita a Instagram).
-Pie minimal en blanco (9 dic): línea fina con *Glossy skin, every day.* y los enlaces en fila (email, redes, legales); debajo "Glossy" enorme en violeta (serif de titulares) y la etiqueta de concepto.
+Pie minimal en blanco (9 dic): línea fina con *Glossy skin, every day.* y los enlaces en fila (email, redes, legales); debajo "Glossy" enorme en violeta (misma letra que el logo: Work Sans 800) y la etiqueta de concepto.
 
 ---
 
