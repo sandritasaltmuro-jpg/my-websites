@@ -1,0 +1,107 @@
+---
+/**
+ * Editorial.astro (kit belleza · Glossy) — Banda editorial partida (ref. "Plum", Section 4 del FigJam).
+ * ---------------------------------------------------------------------------
+ * Dos fotos a sangre, mitad y mitad (en móvil, una encima de otra):
+ *   - izquierda: cara (foto 24) con tres palabras grandes encima;
+ *   - derecha: macro de labios (foto 25) con el titular de la sección y un párrafo.
+ * Texto blanco: lleva detrás solo una sombra neutra suave (nunca velo de color).
+ * Las fotos entran con data-reveal="image" y el texto con "lines" / "up".
+ */
+import GlossyImage from './GlossyImage.astro';
+---
+
+<section class="ed" aria-labelledby="ed-title">
+  <div class="ed__half ed__half--face" data-reveal="image">
+    <GlossyImage num="24" alt="Chica con las mejillas sonrosadas tocándose el labio con los dedos" sizes="(min-width: 48rem) 50vw, 100vw" position="center 30%" />
+    <span class="ed__shade" aria-hidden="true"></span>
+    <p class="ed__words" aria-hidden="true">
+      <span data-reveal="up">Hidrata.</span>
+      <span data-reveal="up" data-delay="0.1">Ilumina.</span>
+      <span data-reveal="up" data-delay="0.2">Brilla.</span>
+    </p>
+  </div>
+
+  <div class="ed__half ed__half--lips" data-reveal="image" data-delay="0.1">
+    <GlossyImage num="25" alt="Labios jugosos con brillo rosa cereza" sizes="(min-width: 48rem) 50vw, 100vw" />
+    <span class="ed__shade ed__shade--full" aria-hidden="true"></span>
+    <div class="ed__text">
+      <h2 id="ed-title" class="ed__title" data-reveal="lines">
+        <em>Jugosa como una fruta.</em><br />Lisa como el cristal.
+      </h2>
+      <p class="ed__body" data-reveal="up" data-delay="0.2">
+        En Glossy creemos que el brillo más bonito es el de tu piel. Por eso hacemos fórmulas ligeras
+        que cuidan mientras maquillan.
+      </p>
+    </div>
+  </div>
+</section>
+
+<style>
+  .ed {
+    display: grid;
+    grid-template-columns: 1fr;
+    background: var(--glossy-frost); /* claro: es lo que se ve antes de que entren las fotos */
+  }
+  .ed__half {
+    position: relative;
+    min-height: 85svh;
+    color: #fff;
+    isolation: isolate;
+  }
+  .ed__half :global(.gimg) { position: absolute; inset: 0; z-index: -2; }
+
+  /* Sombra neutra solo donde hay texto */
+  .ed__shade {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: radial-gradient(ellipse 80% 45% at 50% 50%, rgba(12, 8, 14, 0.34), rgba(12, 8, 14, 0) 75%);
+  }
+  .ed__shade--full { background: linear-gradient(180deg, rgba(12, 8, 14, 0.42) 0%, rgba(12, 8, 14, 0.05) 45%, rgba(12, 8, 14, 0.5) 100%); }
+
+  /* Tres palabras repartidas a lo ancho, a media altura */
+  .ed__words {
+    position: absolute;
+    left: var(--space-5);
+    right: var(--space-5);
+    top: 50%;
+    display: flex;
+    justify-content: space-between;
+    margin: 0;
+    font-size: clamp(1.5rem, 1rem + 2.2vw, 2.5rem);
+    font-weight: 500;
+    letter-spacing: -0.01em;
+  }
+
+  .ed__text {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: clamp(5rem, 9vw, 6rem) var(--space-5) var(--space-7);
+  }
+  .ed__title {
+    margin: 0;
+    font-family: var(--font-display);
+    font-weight: 400;
+    font-size: clamp(2.25rem, 1.4rem + 3.6vw, 4.25rem);
+    line-height: 1;
+    max-width: 14ch;
+  }
+  .ed__title em { font-style: italic; }
+  .ed__body {
+    margin: 0;
+    max-width: 30ch;
+    font-size: var(--text-base);
+    line-height: var(--leading-snug);
+  }
+
+  @media (min-width: 48rem) {
+    .ed { grid-template-columns: 1fr 1fr; }
+    .ed__half { min-height: 100svh; }
+    .ed__words { left: var(--space-7); right: var(--space-7); }
+    .ed__text { padding: var(--space-9) var(--space-7) calc(var(--space-9) + 1rem); } /* aire para la barra fija de abajo */
+  }
+</style>

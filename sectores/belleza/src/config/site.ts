@@ -84,6 +84,7 @@ export const site = {
   /** Menú principal. En una one-page, los enlaces van a las secciones (#servicios…) */
   nav: [
     { label: 'Productos', href: '/#productos' },
+    { label: 'Ingredientes', href: '/#ingredientes' },
     { label: 'Resultados', href: '/#resultados' },
     { label: 'Beneficios', href: '/#beneficios' },
     { label: 'Texturas', href: '/#texturas' },

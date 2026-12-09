@@ -1,0 +1,197 @@
+---
+/**
+ * Ingredientes.astro (kit belleza · Glossy) — Ingredientes señalados sobre un retrato
+ * (ref. retrato con cajas finas, Section 4 del FigJam).
+ * ---------------------------------------------------------------------------
+ * - Escritorio: tres cajas de línea fina ENCIMA de la foto (26), cada una con el ingrediente
+ *   a la izquierda y lo que hace a la derecha. Cada caja es un botón: al pulsar se abre
+ *   una frase más (aria-expanded). Solo una abierta a la vez.
+ * - Móvil: las mismas cajas pasan debajo de la foto, numeradas; en la foto queda un punto
+ *   con su número para saber a qué zona se refiere.
+ * - Sin JavaScript: las frases se ven siempre (nada queda escondido).
+ * Datos: src/data/ingredientes.ts (los que tienen `box`).
+ */
+import GlossyImage from './GlossyImage.astro';
+import { ingredientes } from '../data/ingredientes';
+
+const items = ingredientes.filter((i) => i.box);
+---
+
+<section id="ingredientes" class="ing" aria-labelledby="ing-title" data-ing>
+  <header class="ing__head">
+    <p class="ing__eyebrow" data-reveal="up">Ingredientes</p>
+    <h2 id="ing-title" class="ing__title" data-reveal="lines">Lo que hay dentro, se nota fuera.</h2>
+  </header>
+
+  <div class="ing__stage">
+    <div class="ing__photo" data-reveal="image">
+      <GlossyImage num="26" alt="Perfil de una chica con la piel luminosa en la cara, el cuello y los hombros" sizes="(min-width: 48rem) 36rem, 100vw" position="center 30%" />
+      <!-- Puntos numerados (solo móvil) -->
+      {items.map((it, i) => (
+        <span class="ing__dot" style={`--y: ${it.box!.y + it.box!.h / 2}%`} aria-hidden="true">{i + 1}</span>
+      ))}
+    </div>
+
+    <ol class="ing__list" role="list">
+      {items.map((it, i) => (
+        <li class="ing__item" style={`--x: ${it.box!.x}%; --y: ${it.box!.y}%; --w: ${it.box!.w}%; --h: ${it.box!.h}%`} data-reveal="up" data-delay={String(0.15 + i * 0.1)}>
+          <button class="ing__box" type="button" aria-expanded="false" aria-controls={`ing-${it.id}`}>
+            <span class="ing__num" aria-hidden="true">{i + 1}</span>
+            <span class="ing__name">{it.name}</span>
+            <span class="ing__short">{it.short}</span>
+          </button>
+          <p class="ing__text" id={`ing-${it.id}`}>{it.text}</p>
+        </li>
+      ))}
+    </ol>
+  </div>
+</section>
+
+<script>
+  // Abre/cierra cada caja; solo una abierta a la vez
+  document.querySelectorAll<HTMLElement>('[data-ing]').forEach((root) => {
+    root.classList.add('ing--js');
+    const boxes = [...root.querySelectorAll<HTMLButtonElement>('.ing__box')];
+    boxes.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const open = btn.getAttribute('aria-expanded') !== 'true';
+        boxes.forEach((b) => b.setAttribute('aria-expanded', 'false'));
+        btn.setAttribute('aria-expanded', String(open));
+      });
+    });
+  });
+</script>
+
+<style>
+  .ing {
+    padding: var(--section-space) var(--space-5);
+    background: var(--glossy-white);
+  }
+  .ing__head { max-width: 40rem; margin: 0 auto var(--space-7); text-align: center; }
+  .ing__eyebrow {
+    margin: 0 0 var(--space-2);
+    font-size: var(--text-sm);
+    font-style: italic;
+    font-weight: var(--weight-light);
+    color: var(--color-muted);
+  }
+  .ing__title {
+    margin: 0;
+    font-family: var(--font-display);
+    font-weight: 400;
+    font-size: clamp(2.25rem, 1.5rem + 3vw, 4rem);
+    line-height: 1.05;
+  }
+
+  .ing__stage { position: relative; max-width: 36rem; margin: 0 auto; }
+  .ing__photo {
+    position: relative;
+    aspect-ratio: 4 / 5;
+    background: var(--glossy-frost);
+  }
+  .ing__photo :global(.gimg) { position: absolute; inset: 0; }
+
+  /* Puntos numerados sobre la foto (móvil) */
+  .ing__dot {
+    position: absolute;
+    left: 50%;
+    top: var(--y);
+    display: grid;
+    place-items: center;
+    width: 1.75rem;
+    height: 1.75rem;
+    border: 1px solid #fff;
+    border-radius: 50%;
+    background: var(--pill-bg);
+    color: #fff;
+    font-size: var(--text-xs);
+    transform: translate(-50%, -50%);
+  }
+
+  /* Lista de cajas: en móvil, debajo de la foto */
+  .ing__list { margin: var(--space-5) 0 0; padding: 0; list-style: none; display: grid; gap: var(--space-3); }
+  .ing__box {
+    display: grid;
+    grid-template-columns: auto 1fr auto;
+    align-items: baseline;
+    gap: var(--space-3);
+    width: 100%;
+    min-height: var(--tap);
+    padding: var(--space-3) var(--space-4);
+    border: 1px solid rgba(21, 0, 54, 0.25);
+    border-radius: var(--radius-card);
+    background: none;
+    color: inherit;
+    font: inherit;
+    text-align: left;
+    cursor: pointer;
+    transition: border-color var(--duration-base) var(--ease), background var(--duration-base) var(--ease);
+  }
+  .ing__box:hover { border-color: var(--glossy-violet); }
+  .ing__num { font-size: var(--text-xs); color: var(--color-muted); }
+  .ing__name { font-weight: 500; }
+  .ing__short { font-size: var(--text-sm); font-style: italic; font-weight: var(--weight-light); text-align: right; }
+  .ing__text {
+    margin: var(--space-2) 0 0;
+    padding: 0 var(--space-4);
+    font-size: var(--text-sm);
+    line-height: var(--leading-snug);
+    color: var(--color-muted);
+  }
+  /* Con JavaScript, la frase solo se ve al abrir la caja */
+  .ing--js .ing__text { display: none; }
+  .ing--js .ing__box[aria-expanded='true'] + .ing__text { display: block; }
+
+  /* Escritorio: las cajas se colocan ENCIMA de la foto, en línea blanca fina; nombre y efecto
+     en etiquetas escarchadas con texto violeta (contraste AA sobre cualquier foto) */
+  @media (min-width: 48rem) {
+    .ing__dot, .ing__num { display: none; }
+    .ing__list { position: absolute; inset: 0; margin: 0; display: block; }
+    .ing__item {
+      position: absolute;
+      left: var(--x);
+      top: var(--y);
+      width: var(--w);
+      height: var(--h);
+    }
+    .ing__box {
+      grid-template-columns: 1fr auto;
+      align-items: start;
+      height: 100%;
+      padding: var(--space-3) var(--space-4);
+      /* Línea blanca fina con un velo escarchado muy ligero: el texto violeta se lee sobre cualquier foto */
+      border-color: rgba(255, 255, 255, 0.9);
+      background: rgba(248, 246, 250, 0.16);
+      color: var(--glossy-violet);
+      font-size: var(--text-sm);
+    }
+    .ing__name { justify-self: start; }
+    .ing__name, .ing__short {
+      padding: 0.15rem 0.5rem;
+      border-radius: var(--radius-card);
+      background: var(--frost-bg);
+      -webkit-backdrop-filter: var(--frost-blur);
+      backdrop-filter: var(--frost-blur);
+    }
+    .ing__box:hover,
+    .ing__box[aria-expanded='true'] { border-color: #fff; background: rgba(248, 246, 250, 0.28); }
+    .ing__short { font-size: var(--text-sm); }
+    /* La frase sale dentro de la caja, abajo, sobre un cristal escarchado */
+    .ing__text {
+      position: absolute;
+      left: var(--space-3);
+      right: var(--space-3);
+      bottom: var(--space-3);
+      margin: 0;
+      padding: var(--space-2) var(--space-3);
+      border-radius: var(--radius-card);
+      background: var(--frost-bg);
+      -webkit-backdrop-filter: var(--frost-blur);
+      backdrop-filter: var(--frost-blur);
+      color: var(--glossy-violet);
+      pointer-events: none;
+    }
+    /* Sin JavaScript en escritorio: frase siempre visible pero sin tapar (debajo del nombre) */
+    .ing:not(.ing--js) .ing__text { position: static; margin-top: var(--space-2); }
+  }
+</style>

@@ -76,10 +76,12 @@ Contenido completo, textos, precios, imágenes y reglas: **`docs/brava-concepto.
 ## Concepto en marcha: GLOSSY (kit belleza)
 Contenido, fotos y reglas: **`docs/glossy-concepto.md`**. Marca de cosmética (web de escaparate, sin tienda),
 a partir del Figma GlossyBar de Sandra. Tema `glossy.css` (lilas, hielo, violeta `#150036`; nunca texto blanco
-sobre lila). Titulares en Bloverly (pendiente de licencia web; mientras, Italiana) y Work Sans. Hero de tres
-paneles que se superponen al hacer scroll → Productos (polaroids) → Antes y después (comparador) → Beneficios
-"Happy skin" (menú interactivo) → Texturas (2 × 2) → Carta (sobre + fotos arrastrables, contacto) → pie con barra escarchada.
-Fotos en `sectores/belleza/src/assets/glossy/` por número (`GlossyImage`); solo piel y cara, sin productos.
+sobre lila). Titulares en Bloverly (pendiente de licencia web; mientras, Italiana) y Work Sans.
+Orden (9 dic): pantalla de carga propia ("Glossy" que se llena de brillo) → Hero de tres paneles que se superponen →
+Banda editorial partida → Productos (polaroids) → Ingredientes sobre la cara → Glosario → Antes y después →
+Dato sobre el ojo → Beneficios "Happy skin" → Texturas (2 × 2) → Carta (contacto) → pie con barra escarchada.
+Fotos en `sectores/belleza/src/assets/glossy/` por número (`GlossyImage`); solo piel y cara, sin productos, y **ninguna repetida**.
+Las 13–31 las genera Sandra con IA (lista y descripciones en `docs/glossy-concepto.md`, Parte 3); estilo cálido y húmedo de la Section 3 del FigJam.
 Fotos SIN velo de color (9 dic): solo sombra neutra detrás del texto blanco (`--shade-text`, `--pill-bg`). Segundo panel del Hero mitad y mitad.
 Animaciones: el mismo sistema `data-reveal` de Brava (`src/scripts/animations.ts`), sin pantalla de carga.
 Rama de trabajo: `kit-belleza`.

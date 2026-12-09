@@ -1,0 +1,209 @@
+---
+/**
+ * Glosario.astro (kit belleza · Glossy) — Glosario de ingredientes (ref. "Ina", Section 4 del FigJam).
+ * ---------------------------------------------------------------------------
+ * Panel crema a la izquierda con una gota líquida brillante (solo CSS, se mueve despacio),
+ * el ingrediente activo y flechas para pasar; a la derecha, la foto de ese ingrediente
+ * (27–30) que cambia con un fundido. En móvil, la foto arriba y el panel debajo.
+ *
+ * Accesible: las flechas son botones con nombre, el texto cambia en una región aria-live
+ * y también se puede elegir con los puntos (aria-pressed).
+ * Sin JavaScript: se ve el primer ingrediente y la lista completa debajo.
+ * Datos: src/data/ingredientes.ts
+ */
+import GlossyImage from './GlossyImage.astro';
+import { ingredientes } from '../data/ingredientes';
+---
+
+<section class="glo" aria-labelledby="glo-title" data-glo>
+  <div class="glo__panel">
+    <p class="glo__eyebrow" data-reveal="up">Glosario</p>
+    <h2 id="glo-title" class="glo__title" data-reveal="lines">Ingredientes</h2>
+
+    <!-- Gota líquida: decorativa -->
+    <div class="glo__drop" aria-hidden="true"><span></span></div>
+
+    <div class="glo__slides" aria-live="polite">
+      {ingredientes.map((it, i) => (
+        <div class="glo__slide" data-slide={i} hidden={i !== 0}>
+          <h3 class="glo__name">{it.name}</h3>
+          <p class="glo__text">{it.text}</p>
+        </div>
+      ))}
+    </div>
+
+    <div class="glo__nav">
+      <button class="glo__arrow" type="button" data-prev aria-label="Ingrediente anterior">←</button>
+      <div class="glo__dots">
+        {ingredientes.map((it, i) => (
+          <button class="glo__dot" type="button" data-go={i} aria-pressed={i === 0 ? 'true' : 'false'}>
+            <span class="sr-only">{it.name}</span>
+          </button>
+        ))}
+      </div>
+      <button class="glo__arrow" type="button" data-next aria-label="Ingrediente siguiente">→</button>
+    </div>
+  </div>
+
+  <div class="glo__photos" data-reveal="image">
+    {ingredientes.map((it, i) => (
+      <div class:list={['glo__photo', { 'is-active': i === 0 }]} data-photo={i}>
+        <GlossyImage num={it.photo} alt={it.photoAlt} sizes="(min-width: 48rem) 50vw, 100vw" />
+      </div>
+    ))}
+  </div>
+</section>
+
+<script>
+  document.querySelectorAll<HTMLElement>('[data-glo]').forEach((root) => {
+    const slides = [...root.querySelectorAll<HTMLElement>('[data-slide]')];
+    const photos = [...root.querySelectorAll<HTMLElement>('[data-photo]')];
+    const dots = [...root.querySelectorAll<HTMLButtonElement>('[data-go]')];
+    let current = 0;
+
+    function show(i: number) {
+      current = (i + slides.length) % slides.length;
+      slides.forEach((s, n) => (s.hidden = n !== current));
+      photos.forEach((p, n) => p.classList.toggle('is-active', n === current));
+      dots.forEach((d, n) => d.setAttribute('aria-pressed', String(n === current)));
+      // La gota "salpica" un poco en cada cambio
+      root.classList.remove('is-changing');
+      void root.offsetWidth;
+      root.classList.add('is-changing');
+    }
+
+    root.querySelector('[data-prev]')?.addEventListener('click', () => show(current - 1));
+    root.querySelector('[data-next]')?.addEventListener('click', () => show(current + 1));
+    dots.forEach((d) => d.addEventListener('click', () => show(Number(d.dataset.go))));
+  });
+</script>
+
+<style>
+  .glo {
+    display: grid;
+    grid-template-columns: 1fr;
+    background: #f1ede9; /* crema de la referencia, cálido junto al lila */
+  }
+
+  .glo__photos {
+    position: relative;
+    aspect-ratio: 4 / 5;
+    background: var(--glossy-frost);
+  }
+  .glo__photo {
+    position: absolute;
+    inset: 0;
+    opacity: 0;
+    transition: opacity 700ms var(--ease);
+  }
+  .glo__photo.is-active { opacity: 1; }
+  .glo__photo :global(.gimg) { position: absolute; inset: 0; }
+
+  .glo__panel {
+    display: grid;
+    justify-items: center;
+    align-content: center;
+    gap: var(--space-4);
+    padding: var(--section-space) var(--space-5);
+    text-align: center;
+    order: 2;
+  }
+  .glo__eyebrow {
+    margin: 0;
+    font-size: var(--text-xs);
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--color-muted);
+  }
+  .glo__title {
+    margin: 0;
+    font-family: var(--font-display);
+    font-weight: 400;
+    font-size: clamp(2.5rem, 1.6rem + 3.6vw, 4.5rem);
+    line-height: 1;
+  }
+
+  /* ---- Gota líquida: forma blanda que respira, con reflejos ---- */
+  .glo__drop {
+    width: clamp(6rem, 18vw, 9rem);
+    aspect-ratio: 1;
+    margin: var(--space-4) 0;
+  }
+  .glo__drop span {
+    display: block;
+    width: 100%;
+    height: 100%;
+    border-radius: 52% 48% 58% 42% / 46% 56% 44% 54%;
+    background:
+      radial-gradient(circle at 30% 26%, rgba(255, 255, 255, 0.95) 0 7%, rgba(255, 255, 255, 0) 12%),
+      radial-gradient(circle at 68% 72%, rgba(255, 255, 255, 0.6) 0 5%, rgba(255, 255, 255, 0) 10%),
+      radial-gradient(circle at 50% 50%, rgba(255, 255, 255, 0.15), rgba(201, 197, 208, 0.55) 70%, rgba(142, 47, 99, 0.25) 100%);
+    box-shadow:
+      inset -10px -14px 24px rgba(21, 0, 54, 0.14),
+      inset 10px 10px 20px rgba(255, 255, 255, 0.7),
+      0 18px 30px rgba(21, 0, 54, 0.12);
+    animation: glo-wobble 7s ease-in-out infinite;
+  }
+  @keyframes glo-wobble {
+    0%, 100% { border-radius: 52% 48% 58% 42% / 46% 56% 44% 54%; transform: rotate(0deg); }
+    50% { border-radius: 44% 56% 46% 54% / 56% 44% 56% 44%; transform: rotate(8deg); }
+  }
+  .glo.is-changing .glo__drop { animation: glo-splash 500ms var(--ease); }
+  @keyframes glo-splash {
+    40% { transform: scale(1.08, 0.92); }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .glo__drop span, .glo.is-changing .glo__drop { animation: none; }
+    .glo__photo { transition: none; }
+  }
+
+  .glo__slides { min-height: 7.5rem; max-width: 30ch; }
+  .glo__name {
+    margin: 0 0 var(--space-2);
+    font-size: var(--text-xl);
+    font-style: italic;
+    font-weight: var(--weight-light);
+  }
+  .glo__text { margin: 0; font-size: var(--text-sm); line-height: var(--leading-snug); color: var(--color-muted); }
+
+  .glo__nav { display: flex; align-items: center; gap: var(--space-3); }
+  .glo__arrow {
+    width: var(--tap);
+    height: var(--tap);
+    border: 1px solid rgba(21, 0, 54, 0.3);
+    border-radius: 50%;
+    background: none;
+    color: inherit;
+    font-size: var(--text-lg);
+    cursor: pointer;
+  }
+  .glo__arrow:hover { border-color: var(--glossy-violet); background: rgba(21, 0, 54, 0.05); }
+  .glo__dots { display: flex; }
+  /* Objetivo táctil de 44 px con un punto pequeño dentro */
+  .glo__dot {
+    position: relative;
+    width: 1.75rem;
+    height: var(--tap);
+    border: 0;
+    background: none;
+    cursor: pointer;
+  }
+  .glo__dot::after {
+    content: '';
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: rgba(21, 0, 54, 0.25);
+    transform: translate(-50%, -50%);
+  }
+  .glo__dot[aria-pressed='true']::after { background: var(--glossy-violet); width: 18px; border-radius: 4px; }
+
+  @media (min-width: 48rem) {
+    .glo { grid-template-columns: 1fr 1fr; }
+    .glo__panel { order: 0; }
+    .glo__photos { aspect-ratio: auto; min-height: 100svh; }
+  }
+</style>

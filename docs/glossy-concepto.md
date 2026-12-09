@@ -1,6 +1,6 @@
 # Concepto Glossy · kit belleza
 
-Concepto de portfolio para el kit belleza (actualizado 9 dic 2026). Parte del diseño propio de
+Concepto de portfolio para el kit belleza (actualizado 9 dic 2026, tarde). Parte del diseño propio de
 Sandra "GlossyBar" (Figma, 2023). **Glossy es una marca de cosmética** (maquillaje y cuidado de la piel),
 sin equipo ni local. Web de escaparate: sin tienda online ni carrito.
 
@@ -20,7 +20,7 @@ Proyecto conceptual: `noindex: true` y etiqueta visible "Proyecto conceptual · 
 - schema.org: `Organization` (marca sin local: nombre, web, email y redes).
 
 ## Menú
-Productos · Resultados · Beneficios · Texturas · Contacto (+ Instagram y TikTok a la derecha, logo centrado)
+Productos · Ingredientes · Resultados · Beneficios · Texturas · Contacto (+ Instagram y TikTok a la derecha, logo centrado)
 
 ---
 
@@ -42,11 +42,21 @@ Productos · Resultados · Beneficios · Texturas · Contacto (+ Instagram y Tik
 
 ---
 
+## Orden de la página (9 dic)
+Pantalla de carga → Hero (3 paneles) → **Banda editorial** → Productos → **Ingredientes sobre la cara**
+→ **Glosario** → Antes y después → **Dato sobre el ojo** → Beneficios "Happy skin" → Texturas → Carta → Pie.
+Ninguna foto se repite en dos sitios (decisión 9 dic).
+
 ## Secciones
+
+### Pantalla de carga
+"Glossy" grande en el centro que se llena de brillo de abajo arriba (degradado violeta-rosa con un
+reflejo que pasa) y porcentaje pequeño debajo. Sale agrandándose y desenfocándose. Fondo blanco con halo
+escarcha. Solo primera visita de la sesión, nunca con "reducir movimiento", ni en legales ni 404.
 
 ### Hero · tres paneles que se superponen al hacer scroll (frames 1, 3 y 4)
 Cada panel ocupa una pantalla y se queda fijo; el siguiente sube y lo tapa. El de debajo se
-encoge y oscurece un poco.
+encoge y oscurece un poco. Antes de que entren las fotos, el fondo es claro (escarcha), nunca violeta.
 1. **Glossy Skin**: fotos partidas de ojos y labios con píldoras. H1:
    "Cosmética glossy · maquillaje y cuidado de la piel" + **Glossy Skin** / *Every Day* +
    *Descubre la magia de nuestra línea de maquillaje y rutina de cuidado de la piel, pensada para realzar tu brillo natural.*
@@ -54,32 +64,49 @@ encoge y oscurece un poco.
    todo tipo de piel* (subrayado a mano), foto pequeña de labios con hielo y retrato con píldora "Piel".
 3. **Cool as ice**: doble página de revista (en código) sobre fondo de hielo con las fotos de la maqueta original (vientre y retrato con "COOL AS / ICE") y píldora "Cuerpo".
 
+### Banda editorial partida (ref. Plum · Section 4)
+Dos fotos a sangre, mitad y mitad (en móvil, una encima de otra). Izquierda: cara con la mano en el labio (24)
+y tres palabras sobre la foto: *Hidrata. Ilumina. Brilla.* Derecha: macro de labios (25) con el titular
+(H2) *Jugosa como una fruta. Lisa como el cristal.* y un párrafo corto. Texto blanco con sombra neutra.
+
 ### Productos (frame 2)
 Polaroids 2 × 2 (piel, labios, ojos, cuerpo) con frase y dos productos ficticios por línea
 (`src/data/productos.ts`): Glass Drops, Jelly Cream · Lip Glaze, Ice Balm · Wet Shadow, Clear Brow · Body Glow, Dew Mist.
 
-### Texturas (sección nueva)
-Fondo lila papel, *Tres texturas, una piel jugosa.* y tres fotos altas con arco arriba y píldora:
-**Agua** (jugosa) · **Hielo** (fresca) · **Cristal** (brillante).
+### Ingredientes sobre la cara (ref. retrato con cajas · Section 4)
+Retrato de perfil con cuello y escote (26) y tres cajas de línea fina encima, cada una con el ingrediente
+a la izquierda y lo que hace a la derecha: **Ácido hialurónico** · agua para la piel · **Niacinamida** ·
+tono más uniforme · **Ceramidas** · piel protegida y en calma. Cada caja es un botón que abre una frase más.
+En móvil las cajas pasan debajo de la foto, numeradas, con un punto en la foto. Datos: `src/data/ingredientes.ts`.
+
+### Glosario (ref. Ina · Section 4)
+Panel crema a la izquierda: "Glosario", titular *Ingredientes*, una gota líquida brillante (CSS) que se
+mueve despacio y el ingrediente activo con su texto; flechas para pasar. A la derecha, una foto por
+ingrediente (27–30) que cambia con un fundido. Mismos datos que la sección anterior + agua de rosas.
 
 ### Antes y después (`#resultados`)
 Lámina "colgada" con chincheta y etiquetas de cinta; comparador que se arrastra (input range).
-Fotos 13/14 a partir del retrato 03 (el "antes" apagado a propósito): **imagen ilustrativa**, así se indica.
+Fotos 13/14 (misma cara y luz): **imagen ilustrativa**, así se indica.
 Con un cliente real: fotos reales, misma persona y luz, sin retoque.
 
+### Dato sobre el ojo (ref. "Clarity starts from within" · Section 4)
+Mitad crema con círculos concéntricos (Agua · Luz · Calma · Piel) y titular *La luz empieza por dentro*;
+mitad con macro de ojo (31), puntitos que parpadean y una cifra enorme que cuenta al llegar: **92 %**
+*notó la piel más jugosa en dos semanas*. Debajo: "Dato ilustrativo · proyecto conceptual".
+
 ### Beneficios "Happy skin" (`#beneficios`)
-Primer plano (foto 15, generada con IA; mientras falte, la 03) con un menú escarchado tipo menú contextual:
+Primer plano con toalla en el pelo (15) con un menú escarchado tipo menú contextual:
 Hidrata · Ilumina · Calma · Happy Skin. Cada opción cambia el texto y enciende una capa de luz en la foto;
 Happy Skin lanza corazones dibujados y un aviso tipo recordatorio ("Bebe agua, ponte tu crema y sonríe").
 Iconos: pack "Hand Drawn Emojis" (comunidad de Figma) en `src/icons/` (revisar licencia).
 
-### Texturas (rehecha 9 dic)
-Cuadrícula 2 × 2 a sangre: Agua · Hielo · Cristal · Rocío. Nombre en mayúsculas espaciadas; al pulsar
-se abre la descripción.
+### Texturas
+Cuadrícula 2 × 2 a sangre: Agua (16) · Hielo (17) · Cristal (18) · Rocío (19). Nombre en mayúsculas
+espaciadas; al pulsar se abre la descripción.
 
 ### Carta (`#contacto`)
 Papel azul grisáceo; sobre que se abre y saca una carta escrita a mano (Homemade Apple) con email e
-Instagram; alrededor, fotos de "Glossy friends" pegadas con celo y caritas dibujadas que se arrastran
+Instagram; alrededor, fotos de "Glossy friends" (20–23) pegadas con celo y caritas dibujadas que se arrastran
 (también con las flechas del teclado). Fotos y usuarias ficticias, indicado en la web.
 
 ### Pie + barra escarchada
@@ -88,20 +115,55 @@ Pie: wordmark gigante, *Glossy skin, every day.*, email, redes, legales y etique
 
 ---
 
-## Imágenes (`sectores/belleza/src/assets/glossy/`)
+## Imágenes (Parte 3) · `sectores/belleza/src/assets/glossy/`
+
+Cómo se usan: se dejan en la carpeta con su número delante (`24-editorial-cara.jpg`) y la web las coge
+sola. Mientras falte una, sale un hueco lila con su número. JPG, lado largo de 2000 px como mínimo.
+
+**Reglas de estilo** (referencias de la Section 3 del FigJam): primerísimos planos de piel cortados por el
+encuadre, piel cálida y húmeda con pecas y poros naturales, brillo tipo gloss, rubor rosado, labios
+rosa-rojo jugosos, gotas, hielo y espuma. Luz suave de estudio, aire de revista de belleza. La web es
+lila y hielo: las fotos ponen el calor. **Nunca** envases, tubos ni productos a la vista, ni texto, ni marcos.
+Variar tonos de piel entre fotos.
+
+**Texto base para la IA** (se añade al final de cada descripción):
+`Beauty editorial macro photograph, cropped tightly by the frame, warm natural skin with visible pores and freckles, ultra glossy wet dewy highlights, rosy pink flush, soft diffused studio light, high-end beauty magazine look, plain soft background. No makeup packaging, no tubes, no bottles, no text, no border.`
+
+### Ya hechas
 | # | Archivo | Uso | Origen |
 |---|---|---|---|
 | 01 | 01-hero-ojos | Hero panel 1 | Figma, ampliada (EDSR ×2) |
-| 02 | 02-hero-labios | Hero panel 1 · Texturas "Cristal" | Figma, ampliada |
+| 02 | 02-hero-labios | Hero panel 1 | Figma, ampliada |
 | 03 | 03-retrato-piel | Hero panel 2 | Figma, ampliada |
 | 04 | 04-labios-hielo | Hero panel 2 (foto pequeña) | Figma, ampliada (×4) |
-| 05 | 05-textura-burbujas | Hero panel 2 · Texturas "Agua" | Figma, ampliada |
-| 06 | 06-textura-hielo | Hero panel 3 · Texturas "Hielo" | IA (Higgsfield) |
-| 07–10 | piel, labios, ojos, cuerpo | Polaroids | Figma, recortadas de las polaroids y ampliadas (×4) |
-| 11 | 11-revista-vientre | Revista, hoja izquierda | Figma (maqueta de revista, 3x) |
-| 12 | 12-revista-retrato | Revista, hoja derecha (trae "COOL AS / ICE" en Bloverly) | Figma (3x) |
+| 05 | 05-textura-burbujas | Hero panel 2 (fondo) | Figma, ampliada |
+| 06 | 06-textura-hielo | Hero panel 3 (fondo) | IA (Higgsfield) |
+| 07–10 | piel, labios, ojos, cuerpo | Polaroids de Productos | Figma, recortadas y ampliadas (×4) |
+| 11 | 11-revista-vientre | Revista, hoja izquierda | Figma (3x) |
+| 12 | 12-revista-retrato | Revista, hoja derecha | Figma (3x) |
 
-01–05 exportadas a 3x desde el Figma (la nitidez la limita el original que hay dentro del Figma).
+### Por hacer (Sandra, con IA y sus referencias)
+| # | Archivo | Formato | Uso | Descripción para la IA (+ texto base) |
+|---|---|---|---|---|
+| 13 | 13-antes-despues-despues | 4:5 | Antes y después: DESPUÉS | Front view from the eyes down to the chin, plump hydrated cheeks, glowing glass skin, glossy natural lips slightly parted. |
+| 14 | 14-antes-despues-antes | 4:5 | Antes y después: ANTES | **La misma foto 13 editada** (usarla de referencia): same face, same light and framing, but dull, dry, matte skin with no glow, slightly uneven tone, dry lips. |
+| 15 | 15-beneficios-toalla | 4:5 | Beneficios | Side of a smiling face with a white fluffy towel turban at the top, fingertips resting on the glossy cheek, eyes closed. Leave calm space on the left. |
+| 16 | 16-textura-agua | 1:1 | Texturas · Agua | Shoulder and collarbone covered in clear water droplets. |
+| 17 | 17-textura-hielo | 1:1 | Texturas · Hielo | Fingertips pressing a melting ice cube against the cheek, drops running down. |
+| 18 | 18-textura-cristal | 1:1 | Texturas · Cristal | Cheekbone with a mirror-like glass-skin highlight and a soft pink iridescent shimmer. |
+| 19 | 19-textura-rocio | 1:1 | Texturas · Rocío | Closed eyelid and lashes covered in tiny dew droplets. |
+| 20 | 20-carta-labios | 1:1 | Carta · polaroid | Wide smile with juicy clear-gloss lips, freckles, direct camera flash, grainy film look. |
+| 21 | 21-carta-ojo | 1:1 | Carta · foto | One open eye looking up, glossy lid, wet lashes, direct flash, grainy film look. |
+| 22 | 22-carta-pecas | 1:1 | Carta · foto | Nose tip and cheek with lots of freckles and a rosy flush, very shiny skin, a strand of hair crossing, direct flash. |
+| 23 | 23-carta-dedo | 1:1 | Carta · polaroid | Fingertip with a short pink nail touching a glossy plump lower lip, deep brown skin, direct flash. |
+| 24 | 24-editorial-cara | 4:5 | Banda editorial · izquierda | Young woman's face, fingertips touching her lower lip, peachy flushed cheeks, very light background. Upper middle area calm for white text. |
+| 25 | 25-editorial-labios | 4:5 | Banda editorial · derecha | Extreme macro of plump lips with thick glossy cherry-pink gloss, wet reflections, lips slightly parted. Darker, richer tones so white text reads on top. |
+| 26 | 26-ingredientes-retrato | 4:5 | Ingredientes sobre la cara | Three-quarter profile from the temple to the chest, hair in a low bun, small gold hoop earring, sun-kissed glowing skin on neck and shoulders, light grey background, a lot of calm skin area. |
+| 27 | 27-glosario-hialuronico | 4:5 | Glosario · Ácido hialurónico | Macro of a clear gel drop sitting on glowing skin, magnified pores under the drop. |
+| 28 | 28-glosario-niacinamida | 4:5 | Glosario · Niacinamida | Macro of a cheek with an even, luminous tone and a single drop of clear serum rolling down. |
+| 29 | 29-glosario-ceramidas | 4:5 | Glosario · Ceramidas | Fingertips with a swirl of soft pink cream texture (texture only, no jar), resting on the back of a hand. |
+| 30 | 30-glosario-rosas | 4:5 | Glosario · Agua de rosas | Pink rose petals with water drops on wet skin of a wrist. |
+| 31 | 31-dato-ojo | 4:5 | Dato sobre el ojo | Extreme macro of one open eye with a warm hazel iris, glossy lid and dewy undereye skin, darker warm tones so light text reads on top. |
 
 ## Avisos
 - "Glossy" se parece a Glossier (marca de cosmética conocida): Sandra decide mantenerlo (8 dic).

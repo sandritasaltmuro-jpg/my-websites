@@ -4,3 +4,8 @@ Fotos del concepto Glossy (kit belleza). GlossyImage las busca por el número de
 07 piel · 08 labios · 09 ojos · 10 cuerpo (polaroids, recortadas y ampliadas con EDSR)
 11 revista vientre · 12 revista retrato (con "COOL AS / ICE" del diseño original)
 Origen: diseño GlossyBar de Sandra (Figma, 2023), exportadas a 3x. Ver docs/glossy-concepto.md.
+
+Por hacer (9 dic, las genera Sandra con IA): 13–31. Lista, formato y descripción para la IA de
+cada una en docs/glossy-concepto.md → "Imágenes (Parte 3)". Basta con dejarlas aquí con su número
+delante (p. ej. 24-editorial-cara.jpg); mientras falte una, la web pinta un hueco lila con su número.
+Ninguna foto se repite en dos secciones.

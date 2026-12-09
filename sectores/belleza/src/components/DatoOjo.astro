@@ -1,0 +1,190 @@
+---
+/**
+ * DatoOjo.astro (kit belleza · Glossy) — Dato grande sobre un macro de ojo
+ * (ref. "Clarity starts from within", Section 4 del FigJam).
+ * ---------------------------------------------------------------------------
+ * Mitad lila papel con círculos concéntricos (Agua · Luz · Calma · Piel) y titular;
+ * mitad con la foto 31, puntitos que parpadean y una cifra enorme que cuenta hasta
+ * el dato al llegar a la sección. Es un DATO ILUSTRATIVO (concepto): se indica debajo.
+ * En el HTML ya está la cifra final (sin JavaScript o con "reducir movimiento" no cuenta).
+ */
+import GlossyImage from './GlossyImage.astro';
+
+const DATO = 92;
+const rings = ['Agua', 'Luz', 'Calma', 'Piel'];
+// Puntitos sobre la foto: posición en % (fijos para que no cambien en cada carga)
+const dots = [
+  [18, 22], [30, 14], [46, 10], [62, 13], [76, 20], [86, 32], [12, 40], [88, 52],
+  [14, 62], [84, 70], [24, 80], [40, 88], [58, 90], [72, 84], [34, 28], [68, 30],
+];
+---
+
+<section class="dato" aria-labelledby="dato-title" data-dato>
+  <div class="dato__panel">
+    <h2 id="dato-title" class="dato__title" data-reveal="lines">La luz empieza por dentro.</h2>
+    <div class="dato__rings" aria-hidden="true" data-reveal="up" data-delay="0.1">
+      {rings.map((r, i) => <span class="dato__ring" style={`--i: ${i}`}><em>{r}</em></span>)}
+    </div>
+    <p class="dato__body" data-reveal="up" data-delay="0.2">
+      Empieza con un gesto al día: agua, tu crema y un poco de brillo. Con el tiempo, la piel lo cuenta sola.
+    </p>
+  </div>
+
+  <div class="dato__visual" data-reveal="image">
+    <GlossyImage num="31" alt="Primer plano de un ojo color avellana con la piel jugosa alrededor" sizes="(min-width: 48rem) 50vw, 100vw" />
+    <span class="dato__shade" aria-hidden="true"></span>
+    <span class="dato__dots" aria-hidden="true">
+      {dots.map(([x, y], i) => <i style={`left: ${x}%; top: ${y}%; --d: ${(i % 5) * 0.4}s`}></i>)}
+    </span>
+    <div class="dato__box">
+      <p class="dato__num"><span data-count={DATO}>{DATO}</span>&nbsp;%</p>
+      <p class="dato__label">notó la piel más jugosa en dos semanas</p>
+    </div>
+    <p class="dato__note">Dato ilustrativo · proyecto conceptual</p>
+  </div>
+</section>
+
+<script>
+  // Cuenta de 0 al dato cuando la sección entra en pantalla (una vez)
+  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  document.querySelectorAll<HTMLElement>('[data-count]').forEach((el) => {
+    if (reduce || !('IntersectionObserver' in window)) return;
+    const target = Number(el.dataset.count);
+    el.textContent = '0';
+    const io = new IntersectionObserver((entries) => {
+      if (!entries[0].isIntersecting) return;
+      io.disconnect();
+      const start = performance.now();
+      const dur = 1800;
+      const tick = (now: number) => {
+        const t = Math.min((now - start) / dur, 1);
+        const eased = 1 - Math.pow(1 - t, 4); // frena al final
+        el.textContent = String(Math.round(target * eased));
+        if (t < 1) requestAnimationFrame(tick);
+      };
+      requestAnimationFrame(tick);
+    }, { threshold: 0.5 });
+    io.observe(el);
+  });
+</script>
+
+<style>
+  .dato {
+    display: grid;
+    grid-template-columns: 1fr;
+    background: var(--glossy-lilac);
+  }
+
+  .dato__panel {
+    display: grid;
+    justify-items: center;
+    align-content: center;
+    gap: var(--space-6);
+    padding: var(--section-space) var(--space-5);
+    text-align: center;
+  }
+  .dato__title {
+    margin: 0;
+    font-family: var(--font-display);
+    font-weight: 400;
+    font-size: clamp(2.25rem, 1.5rem + 3vw, 4rem);
+    line-height: 1.05;
+    max-width: 14ch;
+  }
+
+  /* Círculos concéntricos con su palabra arriba (como capas de la piel) */
+  .dato__rings {
+    position: relative;
+    width: min(18rem, 70vw);
+    aspect-ratio: 1;
+  }
+  .dato__ring {
+    position: absolute;
+    left: 50%;
+    bottom: 0;
+    width: calc(100% - var(--i) * 18%);
+    aspect-ratio: 1;
+    border: 1px solid rgba(255, 255, 255, 0.9);
+    border-radius: 50%;
+    background: radial-gradient(circle at 50% 70%, rgba(255, 255, 255, 0.35), rgba(255, 255, 255, 0.05) 70%);
+    transform: translateX(-50%);
+  }
+  .dato__ring em {
+    position: absolute;
+    left: 50%;
+    top: 0.7rem;
+    transform: translateX(-50%);
+    font-size: var(--text-sm);
+    font-weight: var(--weight-light);
+    color: var(--glossy-violet);
+  }
+  .dato__body { margin: 0; max-width: 34ch; font-size: var(--text-sm); line-height: var(--leading-snug); color: var(--glossy-violet); }
+
+  .dato__visual {
+    position: relative;
+    min-height: 80svh;
+    color: #fff;
+    isolation: isolate;
+    background: var(--glossy-frost);
+    overflow: hidden;
+  }
+  .dato__visual :global(.gimg) { position: absolute; inset: 0; z-index: -2; }
+  .dato__shade {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: radial-gradient(ellipse 55% 40% at 50% 50%, rgba(12, 8, 14, 0.42), rgba(12, 8, 14, 0) 80%);
+  }
+
+  /* Puntitos que parpadean, en rosa gloss y blanco */
+  .dato__dots i {
+    position: absolute;
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: #fff;
+    box-shadow: 0 0 8px rgba(255, 255, 255, 0.9);
+    animation: dato-twinkle 2.4s ease-in-out infinite;
+    animation-delay: var(--d);
+  }
+  .dato__dots i:nth-child(3n) { background: #f4a7c8; box-shadow: 0 0 8px rgba(244, 167, 200, 0.9); }
+  @keyframes dato-twinkle { 50% { opacity: 0.25; transform: scale(0.6); } }
+  @media (prefers-reduced-motion: reduce) { .dato__dots i { animation: none; } }
+
+  /* Caja de línea fina con la cifra enorme */
+  .dato__box {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    width: min(20rem, 76%);
+    padding: var(--space-4) var(--space-5) var(--space-5);
+    border: 1px solid rgba(255, 255, 255, 0.85);
+    text-align: center;
+    transform: translate(-50%, -50%);
+  }
+  .dato__num {
+    margin: 0;
+    font-family: var(--font-display);
+    font-size: clamp(4.5rem, 3rem + 7vw, 8rem);
+    line-height: 1;
+    font-variant-numeric: tabular-nums;
+    text-shadow: 0 2px 18px rgba(12, 8, 14, 0.35);
+  }
+  .dato__label { margin: var(--space-2) 0 0; font-size: var(--text-base); text-shadow: 0 1px 8px rgba(12, 8, 14, 0.5); }
+  .dato__note {
+    position: absolute;
+    left: var(--space-5);
+    bottom: var(--space-4);
+    margin: 0;
+    padding: 0.25rem 0.75rem;
+    border-radius: var(--radius-pill);
+    background: var(--pill-bg);
+    font-size: var(--text-xs);
+  }
+
+  @media (min-width: 48rem) {
+    .dato { grid-template-columns: 1fr 1fr; }
+    .dato__visual { min-height: 100svh; }
+    .dato__note { bottom: calc(var(--space-9) - 0.5rem); } /* por encima de la barra fija de abajo */
+  }
+</style>
