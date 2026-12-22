@@ -57,7 +57,8 @@ barra fina de progreso; al terminar, el hielo se abre en dos mitades hacia los l
 Cada panel ocupa una pantalla y se queda fijo; el siguiente sube y lo tapa. El de debajo se
 encoge y oscurece un poco. Antes de que entren las fotos, el fondo es claro (escarcha), nunca violeta.
 1. **Glossy Skin**: fotos partidas de ojos y labios con píldoras. H1:
-   "Cosmética glossy · maquillaje y cuidado de la piel" + **Glossy Skin** / *Every Day* +
+   "Cosmética glossy · maquillaje y cuidado de la piel" + **Glossy Skin** / *Every Day*.
+   Debajo de las fotos, en una franja blanca dentro del mismo panel y con texto oscuro sin sombra (22 dic):
    *Descubre la magia de nuestra línea de maquillaje y rutina de cuidado de la piel, pensada para realzar tu brillo natural.*
 2. **Explora** (mitad y mitad): burbujas, titular *Descubre toda la colección: tonos y texturas pensados para
    todo tipo de piel* (subrayado a mano), foto pequeña de labios con hielo y, a la derecha, primer plano de pecas y rubor (22) con píldora "Piel" (9 dic: sustituye al retrato 03, que se veía borroso).
