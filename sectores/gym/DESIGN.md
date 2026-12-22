@@ -1,18 +1,15 @@
-# DESIGN.md · Base común
+# DESIGN.md · Sistema de diseño de la plantilla
 
-Sistema de diseño de la plantilla madre. Todas las webs (conceptos y clientes) parten de aquí.
-**Base común** = estructura, espaciado, componentes, accesibilidad y SEO (igual en todas).
-**Tema** = personalidad: colores, fuentes y radios (cambia por sector y por cliente).
+**Base común** (`src/styles/`): espaciado, tamaños, anchos y movimiento. Es igual en cualquier marca.
+**Tema** (`src/themes/`): colores, fuentes, degradados y efecto de las fotos. Cambia con cada marca.
+
+Para instalar y editar la plantilla, ver `README.md`.
 
 ---
 
-## 1. Cómo se monta una web nueva
+## 1. Regla principal
 
-1. Copiar `base/` con el nombre del proyecto.
-2. Rellenar `src/config/site.ts` (datos del negocio, dominio, horario, WhatsApp, tipo de negocio para Google).
-3. Elegir o crear el tema en `src/themes/` y activarlo en `src/layouts/BaseLayout.astro`.
-4. Editar `src/pages/index.astro`: textos, imágenes y secciones que hagan falta.
-5. Pasar el checklist de `claude/seo-bases.md` antes de publicar.
+Los componentes no llevan textos, fotos ni colores escritos: los textos y las fotos salen de `src/config/site.ts` y `src/data/`, y los colores, de las variables del tema. Los nombres de color de una marca (`--brava-…`) solo se usan dentro de su tema.
 
 ---
 
@@ -30,51 +27,44 @@ Sistema de diseño de la plantilla madre. Todas las webs (conceptos y clientes) 
 | Táctil | `--tap` (44px) | Altura mínima de botones y enlaces importantes |
 | Movimiento | `--duration-fast/base/slow`, `--ease` | Se anulan con "reducir movimiento" |
 
-## 3. Roles de color (los define cada tema)
+## 3. Variables del tema
+
+Todo tema debe definirlas todas.
 
 | Variable | Uso |
 |---|---|
-| `--color-bg` | Fondo general |
-| `--color-surface` | Tarjetas |
-| `--color-surface-alt` | Secciones alternas |
-| `--color-border` | Líneas y bordes |
-| `--color-text` | Texto principal |
-| `--color-muted` | Texto secundario |
-| `--color-link` | Enlaces |
-| `--color-primary` / `--color-on-primary` | Botón principal y su texto |
-| `--color-accent` / `--color-on-accent` | Detalles (etiquetas, iconos) |
+| `--color-bg` | Fondo general, cabecera y etiquetas sobre fotos |
+| `--color-surface` / `--color-surface-alt` | Superficies / tarifa destacada |
+| `--color-border` | Líneas finas |
+| `--color-hover` | Fondo de los botones al pasar el ratón |
+| `--color-text` / `--color-muted` / `--color-link` | Texto, texto secundario y enlaces |
+| `--color-primary` / `--color-on-primary` | Botón principal y su texto (reservado: aún no hay botones) |
+| `--color-accent` / `--color-on-accent` | Etiquetas destacadas y su texto |
 | `--color-focus` | Contorno de foco (teclado) |
+| `--color-whatsapp` / `--color-on-whatsapp` | Botón flotante de WhatsApp |
+| `--wordmark-dot` / `--wordmark-glow` | Puntos de la marca del pie, en RGB sin paréntesis: `251, 237, 218` |
+| `--font-display` | Marca gigante, contador de carga y nombres del carrusel |
+| `--font-title` | Titulares de sección |
+| `--font-heading` / `--font-body` / `--font-mono` | Páginas interiores / texto / etiquetas, H1 del hero y datos |
+| `--gradient-section` | Fondo de Manifiesto, Clases, Horario y Equipo |
+| `--gradient-glow` / `--gradient-glow-corner` | Resplandor de las secciones / de Equipo |
+| `--gradient-featured` | Resplandor de la tarifa destacada |
+| `--gradient-hot` / `--gradient-hot-desktop` | Fondo del bloque Hot |
+| `--gradient-wellness` / `--gradient-wellness-desktop` | Fondo de Wellness |
+| `--gradient-heat` | Hueco de las fotos que faltan |
+| `--gradient-photo` / `--gradient-photo-bottom` | Capas sobre fotos, para que se lea el texto |
+| `--gradient-hero-center` / `-top` / `-menu` | Capas del hero |
+| `--gradient-stage` / `--gradient-strip` | Capa de El estudio / del Manifiesto |
+| `--film-filter` / `--film-grain` / `--film-grain-opacity` | Efecto película de las fotos |
+| `--radius` | Esquinas |
 
-Tipografía del tema: `--font-display` (titular del hero), `--font-heading`, `--font-body`, `--font-mono`.
-
-**Regla de contraste:** todo texto ≥ 4.5:1 sobre su fondo (titulares grandes ≥ 3:1). Se comprueba y se anota en el propio archivo del tema.
-
-**Verde de WhatsApp** (fijo en todos los temas): `#0e7a41` con texto blanco (5.4:1). Hover `#0b6636`.
+**Regla de contraste:** todo texto ≥ 4,5:1 sobre su fondo (titulares grandes ≥ 3:1). Se comprueba y se anota en el propio archivo del tema.
 
 ---
 
-## 4. Componentes (src/components/)
+## 4. Componentes
 
-| Componente | Qué es | Datos |
-|---|---|---|
-| `Header` | Cabecera fija: nombre, menú, botón WhatsApp. Menú móvil accesible (Escape cierra) | `site.nav` |
-| `Hero` | Primera pantalla con el **único H1**. Imagen opcional con carga prioritaria | props |
-| `Section` | Envoltorio con id, H2, etiqueta y entradilla. `alt` = fondo alterno, `narrow` = estrecho | props |
-| `Services` | Tarjetas con H3, precio y duración | `items` |
-| `About` | Texto + imagen opcional | slot |
-| `Testimonials` | Opiniones reales (sin marcar valoraciones para Google) | `items` |
-| `HoursLocation` | Horario, dirección y mapa que carga **solo al pulsar** (velocidad y RGPD) | `site.hours`, `site.address` |
-| `FAQ` | Preguntas desplegables sin JavaScript + datos FAQPage | `items` |
-| `Contact` | WhatsApp como acción principal; teléfono y email en texto | `site.contact` |
-| `Footer` | NAP en texto, horario, redes y enlaces legales | `site` |
-| `WhatsAppFloat` | Botón flotante de WhatsApp | `site.contact` |
-| `Button` | Botón-enlace: `primary`, `secondary`, `whatsapp` | props |
-| `Icon` | Iconos SVG en línea, decorativos | `name` |
-| `SEO` | Title, description, canonical, Open Graph, noindex | props / `site` |
-| `LocalBusinessSchema` | JSON-LD del negocio | `site` |
-
-Layouts: `BaseLayout` (todas las páginas) y `LegalLayout` (textos legales).
-Páginas incluidas: inicio de demostración, `404`, `aviso-legal`, `privacidad`, `robots.txt` (automático).
+La página `/componentes` los enseña todos, con el archivo donde se edita cada uno.
 
 ---
 
@@ -91,9 +81,3 @@ Páginas incluidas: inicio de demostración, `404`, `aviso-legal`, `privacidad`,
 Enlace "Saltar al contenido", foco visible, menú móvil con `aria-expanded`, objetivos táctiles de 44px,
 enlaces externos avisados para lectores de pantalla, `prefers-reduced-motion` respetado, HTML semántico
 (`header`, `nav`, `main`, `section` con H2, `footer`, `address`, `dl` para horarios).
-
-## 7. Pendiente / siguientes pasos
-
-- Fuentes propias por tema: alojarlas en la web (paquetes `@fontsource`), máximo 2 familias.
-- Formulario de contacto (Web3Forms o similar) cuando un cliente lo pida.
-- Componente de galería, si varios sectores lo necesitan.
