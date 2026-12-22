@@ -74,7 +74,7 @@ Contenido completo, textos, precios, imágenes y reglas: **`docs/brava-concepto.
 - Imágenes: van en `sectores/gym/src/assets/brava/` con nombre numerado y descriptivo (lista y números en `docs/brava-concepto.md`, Parte 3). Ej.: `01-hero-sentadilla.png`, `05-clase-pole.png`, `13-ugc-espejo.png`, `22-estudio-fuerza.png`.
 
 ## Bots de Orca
-Sandra trabaja con bots de Orca (UX, diseñadora web, revisora SEO y accesibilidad) que cogen issues de GitHub
+Sandra trabaja con bots de Orca (Coordinadora, UX, diseñadora web, revisora SEO y accesibilidad, fotografía y vídeo) que cogen issues de GitHub
 por etiqueta (`rol:*` y `proyecto:*`). Normas comunes, ramas y lo que nunca hacen: **`docs/bots.md`**.
 Los bots llegan solo hasta la vista previa: nunca suben a `main`.
 

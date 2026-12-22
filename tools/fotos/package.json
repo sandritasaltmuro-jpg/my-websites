@@ -1,0 +1,9 @@
+{
+  "name": "herramientas-fotos",
+  "private": true,
+  "type": "module",
+  "description": "Herramientas de la bot Fotografía y vídeo: generar imágenes con la API de Gemini.",
+  "dependencies": {
+    "@google/genai": "^1.0.0"
+  }
+}
