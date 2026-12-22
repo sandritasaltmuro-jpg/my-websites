@@ -1,6 +1,6 @@
 ---
 /**
- * Tarifas.astro (kit gym · Brava) — Planes y precios (ref. "Membership", SIN negro).
+ * Tarifas.astro (kit gym · Brava) — Planes y precios.
  * ---------------------------------------------------------------------------
  * - Fondo rojo intenso. Arriba: etiquetas, H2 y foto de apoyo (12) en franja.
  * - Cuatro tarjetas en rejilla de líneas finas: nombre (H3), precio grande,
@@ -8,24 +8,27 @@
  * - Debajo, precios sueltos de wellness y condiciones en mono.
  * - Sin botones por ahora (las llamadas a la acción se definirán más adelante).
  *
- * Datos: src/data/tarifas.ts. Uso: <Tarifas />
+ * Datos: src/data/tarifas.ts y src/data/textos.ts (tarifas). Uso: <Tarifas />
  * Contraste: crema sobre rojo intenso (7,3:1). En la tarjeta destacada el naranja
  * queda arriba a la derecha, lejos del texto pequeño (que cae sobre rojo Brava, 5,0:1).
  */
 import { planes, tarifasNotas } from '../data/tarifas';
+import { textos } from '../data/textos';
 import FilmImage from './FilmImage.astro';
+
+const t = textos.tarifas;
 ---
 
 <section id="tarifas" class="tarifas" aria-labelledby="tarifas-title">
   <div class="tarifas__head">
     <div class="tarifas__labels" data-reveal="up">
-      <p>06 · Tarifas</p>
-      <p>Sin matrícula</p>
+      <p>{t.label}</p>
+      <p>{t.labelDerecha}</p>
     </div>
     <div class="tarifas__intro">
-      <h2 id="tarifas-title" class="tarifas__title" data-reveal="lines">Tu ritmo, tu tarifa.</h2>
+      <h2 id="tarifas-title" class="tarifas__title" data-reveal="lines">{t.title}</h2>
       <div class="tarifas__photo" data-reveal="image">
-        <FilmImage num="12" alt="Mujer con gafas de sol negras y una mancuerna cromada apoyada en el hombro" sizes="(min-width: 64rem) 30vw, 100vw" widths={[480, 800, 1200]} position="center 40%" />
+        <FilmImage num={t.foto.num} alt={t.foto.alt} sizes="(min-width: 64rem) 30vw, 100vw" widths={[480, 800, 1200]} position={t.foto.position} />
       </div>
     </div>
   </div>
@@ -33,7 +36,7 @@ import FilmImage from './FilmImage.astro';
   <ul class="tarifas__grid" role="list">
     {planes.map((p) => (
       <li class:list={['plan', { 'plan--featured': p.featured }]} data-reveal="up">
-        {p.featured && <p class="plan__badge">La más elegida</p>}
+        {p.featured && <p class="plan__badge">{t.destacada}</p>}
         <h3 class="plan__name">{p.name}</h3>
         <p class="plan__price">
           {p.price}
@@ -52,7 +55,7 @@ import FilmImage from './FilmImage.astro';
 <style>
   .tarifas {
     padding: var(--section-space) var(--space-5);
-    background: var(--brava-red-intense);
+    background: var(--color-bg);
     color: var(--color-text);
   }
 
@@ -133,8 +136,8 @@ import FilmImage from './FilmImage.astro';
   /* Destacada: rojo Brava con resplandor naranja arriba a la derecha (decorativo) */
   .plan--featured {
     background:
-      radial-gradient(ellipse 80% 60% at 100% 0%, rgba(211, 128, 46, 0.85) 0%, rgba(210, 76, 48, 0.4) 45%, rgba(210, 76, 48, 0) 75%),
-      var(--brava-red);
+      var(--gradient-featured),
+      var(--color-surface-alt);
   }
   /* Etiqueta: negro sobre ámbar (6,1:1) */
   .plan__badge {

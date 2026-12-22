@@ -9,20 +9,23 @@
  * - Móvil: pestañas por día (empieza en el día de hoy). Sin JavaScript se ven
  *   todos los días uno debajo de otro.
  *
- * Datos: src/data/horario.ts y site.hours. Uso: <Horario />
+ * Datos: src/data/horario.ts, src/data/textos.ts (horario) y site.hours. Uso: <Horario />
  * Fondo: --gradient-section (crema encima ≥ 5:1).
  */
 import { site } from '../config/site';
 import { semana, horarioNotas } from '../data/horario';
+import { textos } from '../data/textos';
+
+const t = textos.horario;
 ---
 
 <section id="horario" class="horario" aria-labelledby="horario-title" data-schedule>
   <div class="horario__head">
     <div class="horario__labels" data-reveal="up">
-      <p>05 · Horario</p>
-      <p>Semana tipo</p>
+      <p>{t.label}</p>
+      <p>{t.labelDerecha}</p>
     </div>
-    <h2 id="horario-title" class="horario__title" data-reveal="lines">Elige tu hora.</h2>
+    <h2 id="horario-title" class="horario__title" data-reveal="lines">{t.title}</h2>
     <div class="horario__info" data-reveal="up">
       <ul role="list">
         {site.hours.map((h) => <li>{h.label} · {h.opens}–{h.closes}</li>)}
@@ -35,7 +38,7 @@ import { semana, horarioNotas } from '../data/horario';
   </div>
 
   <!-- Pestañas por día: solo en móvil y con JavaScript -->
-  <div class="horario__tabs" aria-label="Elige el día" role="group" data-schedule-tabs>
+  <div class="horario__tabs" aria-label={t.pestanas} role="group" data-schedule-tabs>
     {semana.map((d, i) => (
       <button type="button" class="horario__tab" aria-controls={`dia-${i}`} aria-pressed={i === 0 ? 'true' : 'false'} data-day={i}>
         <span aria-hidden="true">{d.short}</span><span class="sr-only">{d.name}</span>
@@ -43,7 +46,7 @@ import { semana, horarioNotas } from '../data/horario';
     ))}
   </div>
 
-  <div class="horario__week">
+  <div class="horario__week" style={`--days: ${semana.length}`}>
     {semana.map((d, i) => (
       <div id={`dia-${i}`} class:list={['horario__day', { 'is-active': i === 0 }]} data-reveal="up" data-delay={String(i * 0.05)}>
         <h3 class="horario__dayname">{d.name}</h3>
@@ -52,7 +55,7 @@ import { semana, horarioNotas } from '../data/horario';
             <li class="horario__session">
               <time class="horario__time">{s.time}</time>
               <span class="horario__name">{s.name}</span>
-              {s.hot && <span class="horario__hot">Hot</span>}
+              {s.hot && <span class="horario__hot">{t.marcaHot}</span>}
             </li>
           ))}
         </ol>
@@ -62,7 +65,7 @@ import { semana, horarioNotas } from '../data/horario';
 </section>
 
 <script>
-  // Pestañas por día (móvil). Empieza en el día de hoy (domingo → lunes).
+  // Pestañas por día (móvil). Empieza en el día de hoy; si hoy no hay clases, en el primero.
   document.querySelectorAll<HTMLElement>('[data-schedule]').forEach((root) => {
     const tabs = [...root.querySelectorAll<HTMLButtonElement>('[data-day]')];
     const days = [...root.querySelectorAll<HTMLElement>('.horario__day')];
@@ -74,8 +77,8 @@ import { semana, horarioNotas } from '../data/horario';
     }
 
     tabs.forEach((t, i) => t.addEventListener('click', () => select(i)));
-    const today = new Date().getDay(); // 0 domingo … 6 sábado
-    select(today === 0 ? 0 : today - 1);
+    const today = (new Date().getDay() + 6) % 7; // 0 lunes … 6 domingo
+    select(today < days.length ? today : 0);
   });
 </script>
 
@@ -139,9 +142,9 @@ import { semana, horarioNotas } from '../data/horario';
   .horario__tab + .horario__tab { border-left: 0; }
   /* Pestaña activa: crema con texto rojo intenso (7,3:1) */
   .horario__tab[aria-pressed='true'] {
-    background: var(--brava-cream);
-    color: var(--brava-red-intense);
-    border-color: var(--brava-cream);
+    background: var(--color-text);
+    color: var(--color-bg);
+    border-color: var(--color-text);
   }
 
   /* ---- Semana ---- */
@@ -202,7 +205,7 @@ import { semana, horarioNotas } from '../data/horario';
 
   /* ---- Escritorio: los seis días ---- */
   @media (min-width: 72rem) {
-    .horario__week { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+    .horario__week { grid-template-columns: repeat(var(--days), minmax(0, 1fr)); }
     .horario__session { grid-template-columns: 1fr auto; row-gap: 0; }
     .horario__time { grid-column: 1 / -1; }
   }

@@ -75,7 +75,7 @@ export function initPreloader() {
   function finish() {
     try { sessionStorage.setItem('brava-loaded', '1'); } catch {}
     root!.classList.add('is-leaving');
-    // Las entradas empiezan mientras la cortina sube (como en Lusion)
+    // Las entradas empiezan mientras la cortina sube
     setTimeout(announceReady, 250);
     root!.addEventListener('transitionend', () => root!.remove(), { once: true });
     setTimeout(() => root!.remove(), 1600); // por si no llega el evento

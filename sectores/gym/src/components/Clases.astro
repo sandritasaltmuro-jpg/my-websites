@@ -9,28 +9,29 @@
  *    con la foto de la sala; debajo, titular, entradilla y aviso de salud a la izquierda
  *    y las tres clases hot en filas separadas por líneas finas a la derecha.
  *
- * Datos: src/data/clases.ts. (Sin botones de reserva por ahora: se definirán más adelante.)
+ * Datos: src/data/clases.ts y src/data/textos.ts (clases y hot).
+ * Si `clasesHot` está vacío, el bloque Hot no se pinta. (Sin botones de reserva por ahora: se definirán más adelante.)
  * Uso: <Clases />
  *
  * Contraste: texto crema sobre --gradient-section (≥ 5:1) y sobre la parte roja del
  * degradado hot; el naranja intenso queda detrás de la foto y del titular grande.
  */
 import { clases, clasesHot, intensityDots, intensityLabel } from '../data/clases';
+import { textos } from '../data/textos';
 import FilmImage from './FilmImage.astro';
 
+const t = textos.clases;
+const h = textos.hot;
 ---
 
 <section id="clases" class="clases" aria-labelledby="clases-title">
   <div class="clases__head">
     <div class="clases__labels" data-reveal="up">
-      <p>02 · Clases</p>
-      <p>Máximo 12 por clase</p>
+      <p>{t.label}</p>
+      <p>{t.labelDerecha}</p>
     </div>
-    <h2 id="clases-title" class="clases__title" data-reveal="lines">Hyrox, HIIT, barre y pole.</h2>
-    <p class="clases__intro" data-reveal="up">
-      Cuatro formas de entrenar fuerte, en grupos reducidos y con entrenadoras que te corrigen de verdad.
-      Tu primera clase, la que tú elijas, es gratis.
-    </p>
+    <h2 id="clases-title" class="clases__title" data-reveal="lines">{t.title}</h2>
+    <p class="clases__intro" data-reveal="up">{t.intro}</p>
   </div>
 
   <ul class="clases__grid" role="list">
@@ -44,12 +45,12 @@ import FilmImage from './FilmImage.astro';
           </div>
         </div>
         <dl class="card__facts">
-          <div><dt>Duración</dt><dd>{c.minutes} min</dd></div>
+          <div><dt>{t.duracion}</dt><dd>{c.minutes} min</dd></div>
           <div>
-            <dt>Intensidad</dt>
+            <dt>{t.intensidad}</dt>
             <dd><span aria-hidden="true">{intensityDots(c.intensity)}</span><span class="sr-only">{intensityLabel(c.intensity)}</span></dd>
           </div>
-          <div><dt>Nivel</dt><dd>{c.level}</dd></div>
+          {c.level && <div><dt>{t.nivel}</dt><dd>{c.level}</dd></div>}
         </dl>
         <p class="card__text">{c.description}</p>
       </li>
@@ -57,23 +58,19 @@ import FilmImage from './FilmImage.astro';
   </ul>
 </section>
 
+{clasesHot.length > 0 && (
 <section id="hot" class="hot" aria-labelledby="hot-title">
   <div class="hot__media" data-reveal="image">
-    <FilmImage num="23" alt="Sala hot de Brava Club iluminada con paneles de infrarrojos" sizes="(min-width: 64rem) 50vw, 100vw" />
-    <p class="hot__tag" aria-hidden="true">Sala hot · 35–38 °C · 14 plazas</p>
+    <FilmImage num={h.foto.num} alt={h.foto.alt} position={h.foto.position} sizes="(min-width: 64rem) 50vw, 100vw" />
+    <p class="hot__tag" aria-hidden="true">{h.etiqueta}</p>
   </div>
 
   <div class="hot__body">
     <div class="hot__lead">
-      <p class="hot__label" data-reveal="up">02b · Hot</p>
-      <h2 id="hot-title" class="hot__title" data-reveal="lines">Sube la temperatura.</h2>
-      <p class="hot__intro" data-reveal="up">
-        Nuestra sala hot se calienta a 35–38 °C con paneles de infrarrojos.
-        Más sudor, más flexibilidad, la misma actitud.
-      </p>
-      <p class="hot__note">
-        Hidrátate antes y después. Si estás embarazada o tienes alguna condición médica, consulta antes con tu médico.
-      </p>
+      <p class="hot__label" data-reveal="up">{h.label}</p>
+      <h2 id="hot-title" class="hot__title" data-reveal="lines">{h.title}</h2>
+      <p class="hot__intro" data-reveal="up">{h.intro}</p>
+      <p class="hot__note">{h.aviso}</p>
     </div>
 
     <ul class="hot__list" role="list">
@@ -83,7 +80,7 @@ import FilmImage from './FilmImage.astro';
             <h3 class="hot__name">{c.name}</h3>
             <p class="hot__meta">
               {c.minutes} min · <span aria-hidden="true">{intensityDots(c.intensity)}</span>
-              <span class="sr-only">intensidad {intensityLabel(c.intensity)}</span>
+              <span class="sr-only">{h.intensidad} {intensityLabel(c.intensity)}</span>
             </p>
           </div>
           <p class="hot__text">{c.description}</p>
@@ -92,6 +89,7 @@ import FilmImage from './FilmImage.astro';
     </ul>
   </div>
 </section>
+)}
 
 <style>
   /* =========================================================
@@ -219,7 +217,7 @@ import FilmImage from './FilmImage.astro';
   .hot {
     display: grid;
     background:
-      radial-gradient(circle at 100% 0%, var(--brava-amber) 0, var(--brava-brick) 16rem, var(--brava-red) 30rem, var(--brava-red-intense) 52rem);
+      var(--gradient-hot);
     color: var(--color-text);
   }
   /* Franja de foto a todo el ancho (la foto es horizontal) */
@@ -233,7 +231,7 @@ import FilmImage from './FilmImage.astro';
     left: var(--space-5);
     bottom: var(--space-4);
     padding: var(--space-1) var(--space-2);
-    background: var(--brava-red-intense);
+    background: var(--color-bg);
   }
 
   .hot__body {
@@ -317,7 +315,7 @@ import FilmImage from './FilmImage.astro';
     }
     .hot {
       background:
-        radial-gradient(circle at 100% 0%, var(--brava-amber) 0, var(--brava-brick) 22rem, var(--brava-red) 40rem, var(--brava-red-intense) 70rem);
+        var(--gradient-hot-desktop);
     }
   }
 </style>

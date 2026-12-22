@@ -4,7 +4,7 @@
  * <head> con SEO y datos para Google, header, contenido, footer y botón de WhatsApp.
  *
  * Uso en una página:
- *   <BaseLayout title="Peluquería en Chamberí | Estudio Lúa" description="...">
+ *   <BaseLayout title="Gimnasio en Chamberí | Nombre del gimnasio" description="...">
  *     ...secciones...
  *   </BaseLayout>
  */
@@ -15,6 +15,7 @@ import Footer from '../components/Footer.astro';
 import WhatsAppFloat from '../components/WhatsAppFloat.astro';
 import Preloader from '../components/Preloader.astro';
 // Fuentes del tema, alojadas en la propia web (sin peticiones a Google)
+import { textos } from '../data/textos';
 import '@fontsource/anton';
 import '@fontsource-variable/archivo';
 import '@fontsource/space-mono';
@@ -75,7 +76,7 @@ const { showWhatsAppFloat = false, showPreloader = true, showFaq = true, ...seo 
   </head>
   <body>
     {showPreloader && <Preloader />}
-    <a class="skip-link" href="#contenido">Saltar al contenido</a>
+    <a class="skip-link" href="#contenido">{textos.comun.saltar}</a>
     <Header />
     <main id="contenido">
       <slot />

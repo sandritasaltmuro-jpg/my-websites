@@ -3,7 +3,6 @@
    Editorial deportivo con estética de película analógica:
    rojos ladrillo y borgoña, ámbar, crema y negro cálido.
 
-   Paleta MEDIDA de las referencias del tablero de FigJam (20 nov 2026).
    Contraste comprobado (texto normal necesita 4,5; titulares grandes 3):
    - Crema sobre rojo Brava (#B8391F): 5,0  → texto y botones
    - Crema sobre rojo intenso (#961D13): 7,3
@@ -18,7 +17,8 @@
    Space Mono (microtextos tipo ficha). Se alojan en la propia web (@fontsource, ver BaseLayout). */
 
 :root {
-  /* ---- Paleta de marca (de las referencias) ---- */
+  /* ---- Paleta de marca ----
+     Solo se usa dentro de este archivo: los componentes usan los ROLES de abajo */
   --brava-brick: #d24c30;      /* fondo de estudio rojo ladrillo: grandes superficies */
   --brava-red: #b8391f;        /* rojo Brava: botones y fondos con texto */
   --brava-red-intense: #961d13;/* rojo de la tipografía: texto rojo sobre crema */
@@ -46,6 +46,12 @@
   --color-accent: var(--brava-amber);       /* acentos; texto encima en negro */
   --color-on-accent: var(--brava-black);
   --color-focus: var(--brava-amber);
+  --color-hover: rgba(251, 237, 218, 0.08); /* fondo de las flechas al pasar el ratón */
+  --color-whatsapp: #0e7a41;                /* botón flotante; blanco encima: 5,4 */
+  --color-on-whatsapp: #ffffff;
+  /* Marca en puntos del pie (en RGB, porque el canvas les añade la transparencia) */
+  --wordmark-dot: 251, 237, 218;            /* crema */
+  --wordmark-glow: 211, 128, 46;            /* ámbar */
 
   /* ---- Tipografía ---- */
   --font-display: 'Anton', 'Impact', 'Arial Narrow', sans-serif;  /* marca gigante, vertical */
@@ -70,10 +76,29 @@
      de la esquina se quedan por encima de 4,5:1 (revisión final, 8 dic).
      Aun así, debajo de la zona más naranja solo titulares grandes o fotos */
   --gradient-glow: radial-gradient(48rem 36rem at calc(100% + 6rem) -6rem, rgba(211, 128, 46, 0.75) 0%, rgba(210, 76, 48, 0.45) 40%, rgba(210, 76, 48, 0) 75%);
+  /* Resplandor de la esquina inferior izquierda (Equipo) y de la tarifa destacada */
+  --gradient-glow-corner: radial-gradient(ellipse 50% 45% at 0% 100%, rgba(211, 128, 46, 0.7) 0%, rgba(210, 76, 48, 0.35) 45%, rgba(210, 76, 48, 0) 80%);
+  --gradient-featured: radial-gradient(ellipse 80% 60% at 100% 0%, rgba(211, 128, 46, 0.85) 0%, rgba(210, 76, 48, 0.4) 45%, rgba(210, 76, 48, 0) 75%);
+  /* Fondos de calor: el naranja nace detrás de las fotos y el texto cae en la zona roja.
+     Las paradas van en rem; en escritorio el recorrido es más largo */
+  --gradient-hot: radial-gradient(circle at 100% 0%, var(--brava-amber) 0, var(--brava-brick) 16rem, var(--brava-red) 30rem, var(--brava-red-intense) 52rem);
+  --gradient-hot-desktop: radial-gradient(circle at 100% 0%, var(--brava-amber) 0, var(--brava-brick) 22rem, var(--brava-red) 40rem, var(--brava-red-intense) 70rem);
+  --gradient-wellness: radial-gradient(circle at 0% 0%, var(--brava-amber) 0, var(--brava-brick) 16rem, var(--brava-red) 32rem, var(--brava-red-intense) 54rem);
+  --gradient-wellness-desktop: radial-gradient(circle at 0% 100%, var(--brava-amber) 0, var(--brava-brick) 24rem, var(--brava-red) 44rem, var(--brava-red-intense) 72rem);
   --gradient-shadow: linear-gradient(180deg, var(--brava-burgundy) 0%, var(--brava-black) 100%);
   /* Capas sobre fotos para que el texto se lea siempre */
   --gradient-photo: linear-gradient(90deg, rgba(28, 15, 12, 0.88) 0%, rgba(94, 37, 27, 0.5) 45%, rgba(211, 128, 46, 0) 100%);
   --gradient-photo-bottom: linear-gradient(0deg, rgba(28, 15, 12, 0.92) 0%, rgba(28, 15, 12, 0) 60%);
+  /* Hero: sombra detrás del H1, sombra superior (móvil) y sombra fina bajo el menú (desde tableta) */
+  --gradient-hero-center: radial-gradient(ellipse 55% 38% at 50% 42%, rgba(28, 15, 12, 0.6) 0%, rgba(28, 15, 12, 0) 100%);
+  --gradient-hero-top: linear-gradient(180deg, rgba(28, 15, 12, 0.7) 0%, rgba(28, 15, 12, 0) 55%);
+  --gradient-hero-menu: linear-gradient(180deg, rgba(28, 15, 12, 0.55) 0%, rgba(28, 15, 12, 0) 18%);
+  /* El estudio: sombra en el centro (título), arriba (etiquetas) y abajo (contador) */
+  --gradient-stage:
+    radial-gradient(ellipse 50% 30% at 50% 50%, rgba(28, 15, 12, 0.55) 0%, rgba(28, 15, 12, 0) 100%),
+    linear-gradient(180deg, rgba(28, 15, 12, 0.6) 0%, rgba(28, 15, 12, 0) 25%, rgba(28, 15, 12, 0) 70%, rgba(28, 15, 12, 0.55) 100%);
+  /* Manifiesto: capa sobre la franja de foto, detrás del titular */
+  --gradient-strip: linear-gradient(90deg, rgba(94, 37, 27, 0.6) 0%, rgba(150, 29, 19, 0.3) 50%, rgba(94, 37, 27, 0.6) 100%);
 
   /* ---- Efecto película analógica ----
      Se aplica a todas las fotos del kit (ver componente FilmImage / clase .film):

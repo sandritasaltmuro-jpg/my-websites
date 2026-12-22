@@ -1,11 +1,11 @@
 ---
 /**
- * Estudio.astro (kit gym · Brava) — Sección "El estudio" (ref. "Welcome to the club").
+ * Estudio.astro (kit gym · Brava) — Sección "El estudio".
  * ---------------------------------------------------------------------------
  * Fotos de las salas a PANTALLA COMPLETA. La sección se queda fija mientras se
  * hace scroll y cada sala entra SUBIENDO DESDE ABAJO, tapando a la anterior
  * (la de debajo se desplaza un poco hacia arriba, efecto profundidad).
- * Encima, fijos: etiquetas en mono, título centrado "Bienvenida al club" (H2),
+ * Encima, fijos: etiquetas en mono, título centrado (H2),
  * contador "01 / 04" y barra de progreso. Cada foto lleva su línea en mono.
  *
  * Cómo funciona: la sección mide (nº de salas × alto de pantalla); dentro, un
@@ -14,18 +14,15 @@
  * movimiento" (clase .is-pinned); si no, las fotos se ven una debajo de otra,
  * cada una a pantalla completa.
  *
- * Datos: la lista `salas` de este archivo. Uso: <Estudio />
+ * Datos: src/data/estudio.ts (salas) y src/data/textos.ts (estudio). Uso: <Estudio />
  * Contraste: título crema sobre una sombra cálida encima de las fotos; las líneas
  * en mono llevan fondo rojo intenso (7,3:1).
  */
+import { salas } from '../data/estudio';
+import { textos } from '../data/textos';
 import FilmImage from './FilmImage.astro';
 
-const salas = [
-  { photo: '22', name: 'Sala de fuerza', line: 'Racks · mancuernas · trineo de Hyrox', alt: 'Sala de fuerza de Brava Club con mancuernas cromadas y paredes rojas' },
-  { photo: '23', name: 'Sala hot', line: '35–38 °C · 14 plazas', alt: 'Sala hot con paneles de infrarrojos en el techo, barras de ballet y esterillas' },
-  { photo: '24', name: 'Sala de pole', line: 'Ocho barras · grupos por nivel', alt: 'Sala de pole con barras verticales cromadas y cortinas rojas' },
-  { photo: '25', name: 'Zona wellness', line: 'Sauna de infrarrojos · agua fría', alt: 'Zona wellness con sauna de infrarrojos y bañera de agua fría' },
-];
+const t = textos.estudio;
 const pad = (n: number) => String(n).padStart(2, '0');
 const captionHtml = (i: number) =>
   `<span>${pad(i + 1)}</span> <strong>${salas[i].name}</strong> <span>${salas[i].line}</span>`;
@@ -53,10 +50,10 @@ const captions = salas.map((_, i) => captionHtml(i));
     <!-- Capa fija encima de las fotos -->
     <div class="estudio__overlay">
       <div class="estudio__labels">
-        <p>03 · El estudio</p>
-        <p aria-hidden="true">Malasaña, Madrid</p>
+        <p>{t.label}</p>
+        <p aria-hidden="true">{t.labelDerecha}</p>
       </div>
-      <h2 id="estudio-title" class="estudio__title">Bienvenida al club</h2>
+      <h2 id="estudio-title" class="estudio__title">{t.title}</h2>
       <div class="estudio__meta" aria-hidden="true">
         <!-- Línea de la sala visible (con animación; sin ella, cada foto lleva la suya) -->
         <p class="estudio__caption estudio__caption--live" data-stack-caption set:html={captionHtml(0)} />
@@ -121,7 +118,7 @@ const captions = salas.map((_, i) => captionHtml(i));
 <style>
   .estudio {
     position: relative;
-    background: var(--brava-red-intense);
+    background: var(--color-bg);
     color: var(--color-text);
   }
 
@@ -164,9 +161,7 @@ const captions = salas.map((_, i) => captionHtml(i));
 
   /* Sombra cálida: arriba (etiquetas), centro (título) y abajo (contador) */
   .estudio__shade {
-    background:
-      radial-gradient(ellipse 50% 30% at 50% 50%, rgba(28, 15, 12, 0.55) 0%, rgba(28, 15, 12, 0) 100%),
-      linear-gradient(180deg, rgba(28, 15, 12, 0.6) 0%, rgba(28, 15, 12, 0) 25%, rgba(28, 15, 12, 0) 70%, rgba(28, 15, 12, 0.55) 100%);
+    background: var(--gradient-stage);
   }
 
   /* ---- Capa fija: etiquetas arriba, título en el centro, contador abajo ---- */
@@ -218,12 +213,12 @@ const captions = salas.map((_, i) => captionHtml(i));
   .estudio__progress {
     width: min(12rem, 30vw);
     height: 2px;
-    background: rgba(251, 237, 218, 0.3);
+    background: color-mix(in srgb, var(--color-text) 30%, transparent);
   }
   .estudio__progress span {
     display: block;
     height: 100%;
-    background: var(--brava-cream);
+    background: var(--color-text);
     transform-origin: left;
     transform: scaleX(var(--progress, 0));
   }
@@ -243,7 +238,7 @@ const captions = salas.map((_, i) => captionHtml(i));
     gap: var(--space-1) var(--space-3);
     max-width: calc(100% - 2 * var(--space-5) - 8rem);
     padding: var(--space-2) var(--space-3);
-    background: var(--brava-red-intense);
+    background: var(--color-bg);
   }
   .estudio__caption strong { font-weight: 400; }
 

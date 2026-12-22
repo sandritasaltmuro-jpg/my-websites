@@ -1,18 +1,19 @@
 ---
 /**
- * Manifesto.astro (kit gym · Brava) — Sección "Manifiesto" (ref. "About the brand").
+ * Manifesto.astro (kit gym · Brava) — Sección "Manifiesto".
  * ---------------------------------------------------------------------------
  * - Arriba, una línea fina con etiquetas en mono (número de sección y nombre).
  * - Título H2 apilado y gigante en tres líneas escalonadas, montado sobre una
  *   franja horizontal de foto (09, sentadilla de perfil) con efecto película.
  * - Abajo a la derecha, el texto del manifiesto en mono.
  *
- * Uso: <Manifesto />  (textos por props, con los del concepto por defecto)
+ * Uso: <Manifesto />  (textos y foto de src/data/textos.ts → manifiesto)
  *
- * Tipografía del H2: --font-title del tema (provisional, por decidir).
+ * Tipografía del H2: --font-title del tema.
  * Fondo: --gradient-section + --gradient-glow. Contraste: crema sobre el degradado rojo (≥ 5:1); sobre la foto, la franja lleva una capa
  * oscura del tema para que el titular se lea siempre.
  */
+import { textos } from '../data/textos';
 import FilmImage from './FilmImage.astro';
 
 interface Props {
@@ -22,25 +23,26 @@ interface Props {
 }
 
 const {
-  lines = ['Aquí nadie', 'viene a', 'encogerse'],
-  text = 'Venimos a levantar peso, a sudar, a subir a la barra y a ocupar todo el espacio. Con tacones o con zapatillas: fuerte es fuerte.',
+  lines = textos.manifiesto.lines,
+  text = textos.manifiesto.text,
 } = Astro.props;
+const t = textos.manifiesto;
 ---
 
 <section id="manifiesto" class="manifesto" aria-labelledby="manifiesto-title">
   <div class="manifesto__head" data-reveal="up">
-    <p>01 · Manifiesto</p>
-    <p aria-hidden="true">Brava Club · Malasaña</p>
+    <p>{t.label}</p>
+    <p aria-hidden="true">{t.labelDerecha}</p>
   </div>
 
   <div class="manifesto__stage">
     <!-- Franja de foto detrás del titular -->
     <div class="manifesto__strip" data-reveal="image">
       <FilmImage
-        num="09"
-        alt="Mujer haciendo una sentadilla de perfil con una mancuerna cromada en cada mano"
+        num={t.foto.num}
+        alt={t.foto.alt}
         sizes="100vw"
-        position="center 62%"
+        position={t.foto.position}
       />
     </div>
 
@@ -53,7 +55,7 @@ const {
   </div>
 
   <div class="manifesto__foot">
-    <p class="manifesto__aside" aria-hidden="true" data-reveal="up">Fuerza · Energía · Cuidado · Comunidad</p>
+    <p class="manifesto__aside" aria-hidden="true" data-reveal="up">{t.valores}</p>
     <p class="manifesto__text" data-reveal="up">{text}</p>
   </div>
 </section>
@@ -104,7 +106,7 @@ const {
     content: '';
     position: absolute;
     inset: 0;
-    background: linear-gradient(90deg, rgba(94, 37, 27, 0.6) 0%, rgba(150, 29, 19, 0.3) 50%, rgba(94, 37, 27, 0.6) 100%);
+    background: var(--gradient-strip);
     pointer-events: none;
   }
 

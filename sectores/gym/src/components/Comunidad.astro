@@ -1,6 +1,6 @@
 ---
 /**
- * Comunidad.astro (kit gym · Brava) — Sección "You + Brava" (ref. "you + rhode").
+ * Comunidad.astro (kit gym · Brava) — Sección "You + Brava".
  * ---------------------------------------------------------------------------
  * - Cabecera pequeña "you + brava" (H2), texto con la cuenta y el hashtag.
  * - Carrusel horizontal de fotos verticales de clientas (13–21) con su @usuario.
@@ -9,34 +9,37 @@
  * - Abajo: barra de progreso y flechas redondas.
  * - Sin botón "Síguenos" por ahora (las llamadas a la acción se definirán después).
  *
- * Datos: src/data/comunidad.ts (@usuarios ficticios). Las fotos llevan el filtro
+ * Datos: src/data/comunidad.ts (@usuarios ficticios) y src/data/textos.ts (comunidad). Las fotos llevan el filtro
  * analógico de la web (FilmImage). Carrusel: src/scripts/carousel.ts.
  * Uso: <Comunidad />
  */
 import { site } from '../config/site';
 import { posts, hashtag, cuenta } from '../data/comunidad';
+import { textos } from '../data/textos';
 import FilmImage from './FilmImage.astro';
 import Icon from './Icon.astro';
+
+const t = textos.comunidad;
 ---
 
 <section id="comunidad" class="comunidad" aria-labelledby="comunidad-title">
   <div class="comunidad__head">
     <div class="comunidad__labels" data-reveal="up">
-      <p>08 · Comunidad</p>
+      <p>{t.label}</p>
       <p>{hashtag}</p>
     </div>
     <div class="comunidad__intro">
-      <h2 id="comunidad-title" class="comunidad__title" data-reveal="up">you + brava</h2>
+      <h2 id="comunidad-title" class="comunidad__title" data-reveal="up">{t.title}</h2>
       <p class="comunidad__text" data-reveal="up">
-        Así entrenáis vosotras. Etiqueta <strong>{cuenta}</strong> con <strong>{hashtag}</strong> y aparece aquí.
+        {t.intro} <strong>{cuenta}</strong> {t.introEntre} <strong>{hashtag}</strong> {t.introFin}
       </p>
     </div>
   </div>
 
-  <div class="comunidad__carousel" role="region" aria-roledescription="carrusel" aria-label="Publicaciones de la comunidad" data-carousel>
+  <div class="comunidad__carousel" role="region" aria-roledescription="carrusel" aria-label={t.carrusel} data-carousel>
     <ul class="comunidad__track" role="list" data-carousel-track>
       {posts.map((p, i) => (
-        <li class="post" aria-label={`${i + 1} de ${posts.length}`} role="group" aria-roledescription="diapositiva">
+        <li class="post" aria-label={textos.comun.posicion(i + 1, posts.length)} role="group" aria-roledescription="diapositiva">
           <figure class="post__fig" tabindex="0">
             <FilmImage num={p.photo} alt={p.alt} sizes="(min-width: 64rem) 22vw, (min-width: 40rem) 40vw, 72vw" widths={[360, 600, 900]} />
             <figcaption class="post__user">
@@ -51,17 +54,17 @@ import Icon from './Icon.astro';
     <div class="comunidad__controls">
       <div class="comunidad__progress" aria-hidden="true" data-carousel-progress><span></span></div>
       <div class="comunidad__arrows" data-carousel-controls>
-        <button type="button" class="comunidad__arrow comunidad__arrow--prev" data-carousel-prev aria-label="Publicación anterior">
+        <button type="button" class="comunidad__arrow comunidad__arrow--prev" data-carousel-prev aria-label={t.anterior}>
           <Icon name="arrow" size={18} />
         </button>
-        <button type="button" class="comunidad__arrow" data-carousel-next aria-label="Publicación siguiente">
+        <button type="button" class="comunidad__arrow" data-carousel-next aria-label={t.siguiente}>
           <Icon name="arrow" size={18} />
         </button>
       </div>
     </div>
   </div>
 
-  {site.noindex && <p class="comunidad__note">Publicaciones y @usuarios ficticios · proyecto conceptual</p>}
+  {site.noindex && <p class="comunidad__note">{t.avisoConcepto}</p>}
 </section>
 
 <script>
@@ -72,7 +75,7 @@ import Icon from './Icon.astro';
 <style>
   .comunidad {
     padding-block: var(--section-space);
-    background: var(--gradient-glow), var(--brava-red-intense);
+    background: var(--gradient-glow), var(--color-bg);
     color: var(--color-text);
     overflow: hidden;
   }
@@ -182,7 +185,7 @@ import Icon from './Icon.astro';
   .comunidad__progress span {
     display: block;
     height: 100%;
-    background: var(--brava-cream);
+    background: var(--color-text);
     transform-origin: left;
     transform: scaleX(var(--progress, 0.25));
     transition: transform var(--duration-base) var(--ease);
@@ -202,7 +205,7 @@ import Icon from './Icon.astro';
     cursor: pointer;
     transition: border-color var(--duration-base) var(--ease), background-color var(--duration-base) var(--ease);
   }
-  .comunidad__arrow:hover { border-color: var(--color-text); background: rgba(251, 237, 218, 0.08); }
+  .comunidad__arrow:hover { border-color: var(--color-text); background: var(--color-hover); }
   .comunidad__arrow--prev :global(svg) { transform: scaleX(-1); }
 
   .comunidad__note { margin: var(--space-5) var(--space-5) 0; }

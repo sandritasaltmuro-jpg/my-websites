@@ -1,13 +1,14 @@
 ---
 /**
  * Preloader.astro — Pantalla de carga en rojo intenso con contador gigante
- * abajo a la izquierda (dígitos que ruedan, tipo odómetro). Inspirada en lusion.co.
+ * abajo a la izquierda (dígitos que ruedan, tipo odómetro).
  *
  * Va dentro de <body>, al principio. El script del <head> (PreloaderHead) decide
  * ANTES de pintar si se muestra: solo primera visita y sin "reducir movimiento".
  * Sin JavaScript no se muestra nunca (el contenido siempre está visible).
  */
 import { site } from '../config/site';
+import { textos } from '../data/textos';
 
 const digits = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9];
 ---
@@ -30,7 +31,7 @@ const digits = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9];
         </span>
       ))}
     </div>
-    <span class="preloader__label">Cargando</span>
+    <span class="preloader__label">{textos.carga.label}</span>
   </div>
 </div>
 
@@ -45,8 +46,8 @@ const digits = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9];
     position: fixed;
     inset: 0;
     z-index: 1000;
-    background: var(--brava-red-intense, #961d13);
-    color: var(--brava-cream, #fbedda);
+    background: var(--color-bg);
+    color: var(--color-text);
     padding: var(--space-5);
     flex-direction: column;
     justify-content: space-between;
@@ -67,7 +68,7 @@ const digits = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9];
   }
   .preloader__top { display: flex; justify-content: space-between; }
 
-  /* Barrita central como en Lusion */
+  /* Barrita central */
   .preloader__bar {
     position: absolute;
     left: 50%;
@@ -75,7 +76,7 @@ const digits = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9];
     width: 96px;
     height: 18px;
     transform: translate(-50%, -50%);
-    background: rgba(251, 237, 218, 0.25);
+    background: color-mix(in srgb, var(--color-text) 25%, transparent);
     --progress: 0;
   }
   .preloader__bar span {
