@@ -11,11 +11,12 @@
  * - Móvil: botón de menú accesible (aria-expanded) que abre un panel a pantalla
  *   completa; se cierra con Escape, al elegir un enlace o al volver a pulsar.
  *
- * Datos: site.name y site.nav (src/config/site.ts).
+ * Datos: site.name y site.nav (src/config/site.ts); textos accesibles en src/data/textos.ts.
  * Altura: --header-h (4rem). Las páginas dejan ese hueco arriba (ver base.css)
  * y el Hero se mete debajo para que la cabecera quede encima de la foto.
  */
 import { site } from '../config/site';
+import { textos } from '../data/textos';
 import Icon from './Icon.astro';
 ---
 
@@ -32,10 +33,10 @@ import Icon from './Icon.astro';
     >
       <span class="icon-open"><Icon name="menu" size={24} /></span>
       <span class="icon-close"><Icon name="close" size={24} /></span>
-      <span class="sr-only">Abrir o cerrar el menú</span>
+      <span class="sr-only">{textos.cabecera.abrirCerrar}</span>
     </button>
 
-    <nav id="menu-principal" class="site-header__nav" aria-label="Principal" data-menu>
+    <nav id="menu-principal" class="site-header__nav" aria-label={textos.cabecera.nav} data-menu>
       <ul role="list">
         {site.nav.map((item) => (
           <li><a href={item.href}>{item.label}</a></li>

@@ -1,6 +1,6 @@
 /**
  * horario.ts — Horario semanal de clases de Brava Club.
- * Textos: docs/brava-concepto.md (sección 6). El horario de apertura general
+ * El horario de apertura general
  * (lunes a viernes, sábados, domingos cerrado) sale de site.ts.
  * hot: true → clase en la sala a 35–38 °C (se marca en la tabla).
  */

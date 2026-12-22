@@ -1,7 +1,8 @@
 /**
  * site.ts — DATOS DEL NEGOCIO (un solo sitio para todo)
  * ---------------------------------------------------------
- * Para cada cliente nuevo, rellena SOLO este archivo.
+ * Para cada cliente nuevo, empieza por este archivo. Los textos de las secciones
+ * están en src/data/ y los colores y fuentes en src/themes/.
  * De aquí salen: header, footer, contacto, horario, mapa, botón de WhatsApp
  * y los datos estructurados para Google (LocalBusiness).
  *
@@ -45,6 +46,8 @@ export const site = {
   address: {
     street: 'Calle Ficticia 7', // dirección inventada (concepto)
     postalCode: '28004',
+    /** Barrio o zona: aparece en las etiquetas del Hero, el Manifiesto y El estudio */
+    district: 'Malasaña',
     city: 'Madrid',
     region: 'Madrid',
     country: 'ES',

@@ -1,6 +1,6 @@
 /**
  * tarifas.ts — Planes y precios de Brava Club.
- * Textos: docs/brava-concepto.md (sección 7). Precios del concepto (ficticios).
+ * Precios del concepto (ficticios).
  */
 
 export interface Plan {

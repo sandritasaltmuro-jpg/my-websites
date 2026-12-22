@@ -1,10 +1,10 @@
 ---
 /**
- * index.astro — Brava Club (concepto del kit gym). Landing de una sola página.
- * Secciones en el orden de CLAUDE.md:
+ * index.astro — Portada. Landing de una sola página.
+ * Para quitar o reordenar secciones, borra o mueve su línea de abajo:
  * Hero → Manifiesto → Clases + Hot → El estudio → Wellness → Horario → Tarifas
  * → Equipo → You + Brava → FAQ unido al pie.
- * Contenido y textos: docs/brava-concepto.md.
+ * Contenido y textos: src/config/site.ts y src/data/.
  */
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Hero from '../components/Hero.astro';
@@ -17,9 +17,10 @@ import Tarifas from '../components/Tarifas.astro';
 import Equipo from '../components/Equipo.astro';
 import Comunidad from '../components/Comunidad.astro';
 import { site } from '../config/site';
+import { textos } from '../data/textos';
 ---
 
-<BaseLayout title={`Gimnasio para mujeres en Madrid | ${site.name}`} description={site.description}>
+<BaseLayout title={`${textos.inicio.title} | ${site.name}`} description={site.description}>
   <Hero />
   <Manifesto />
   <Clases />

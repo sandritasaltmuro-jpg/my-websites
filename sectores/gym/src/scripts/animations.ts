@@ -1,7 +1,7 @@
 /**
  * animations.ts — Entradas de textos, bloques e imágenes con GSAP.
  * --------------------------------------------------------------------
- * Inspiradas en lusion.co: titulares que suben línea a línea desde una máscara,
+ * Titulares que suben línea a línea desde una máscara,
  * curvas suaves tipo "expo" y pequeños retrasos escalonados.
  *
  * Uso en el HTML (sin escribir JavaScript en cada componente):

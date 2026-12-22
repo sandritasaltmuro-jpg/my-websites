@@ -2,15 +2,16 @@
 /**
  * WhatsAppFloat.astro — Botón flotante de WhatsApp (abajo a la derecha).
  * Siempre visible en móvil: es la acción principal de casi todos los pequeños negocios.
- * Se puede quitar en BaseLayout con showWhatsAppFloat={false}.
+ * Desactivado por defecto: se activa con <BaseLayout showWhatsAppFloat>.
  */
+import { textos } from '../data/textos';
 import { whatsappUrl } from '../utils/contact';
 import Icon from './Icon.astro';
 ---
 
 <a class="wa-float" href={whatsappUrl()} target="_blank" rel="noopener">
   <Icon name="whatsapp" size={28} />
-  <span class="sr-only">Escríbenos por WhatsApp (se abre en una pestaña nueva)</span>
+  <span class="sr-only">{textos.whatsapp.label} ({textos.comun.pestanaNueva})</span>
 </a>
 
 <style>
@@ -24,8 +25,8 @@ import Icon from './Icon.astro';
     width: 56px;
     height: 56px;
     border-radius: var(--radius-pill);
-    background: #0e7a41;
-    color: #ffffff;
+    background: var(--color-whatsapp);
+    color: var(--color-on-whatsapp);
     box-shadow: var(--shadow-md);
     transition: transform var(--duration-fast) var(--ease);
   }

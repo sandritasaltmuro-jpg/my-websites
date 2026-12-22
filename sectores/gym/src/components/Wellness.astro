@@ -2,27 +2,30 @@
 /**
  * Wellness.astro (kit gym · Brava) — Sección "Wellness · Recupera brava".
  * ---------------------------------------------------------------------------
- * Ref. "Every Body Has A Pattern": foto grande con líneas finas tipo gráfico encima.
+ * Foto grande con líneas finas tipo gráfico encima.
  * - Izquierda: foto de la sauna (06) con rejilla y curva de "temperatura" en SVG,
  *   y debajo dos fotos pequeñas (fisio 07 y spa 08) con su etiqueta en mono.
  * - Derecha: etiquetas, H2, entradilla, los cuatro servicios en filas separadas
  *   por líneas finas (nombre, descripción, duración y precio).
  *   (Sin botón de reserva por ahora: se definirá más adelante.)
  *
- * Datos: src/data/wellness.ts. Uso: <Wellness />
- * Tono más calmado que el resto de la web (ver docs/brava-concepto.md).
+ * Datos: src/data/wellness.ts y src/data/textos.ts (wellness). Uso: <Wellness />
+ * Tono más calmado que el resto de la web.
  *
  * Fondo: degradado de calor con el naranja detrás de las fotos (arriba a la izquierda
  * en móvil, abajo a la izquierda en escritorio); el texto cae siempre en la zona roja.
  */
 import { servicios } from '../data/wellness';
+import { textos } from '../data/textos';
 import FilmImage from './FilmImage.astro';
+
+const t = textos.wellness;
 ---
 
 <section id="wellness" class="wellness" aria-labelledby="wellness-title">
   <div class="wellness__visual">
     <figure class="wellness__main" data-reveal="image">
-      <FilmImage num="06" alt="Hombros de una mujer envuelta en una toalla dentro de la sauna de infrarrojos" sizes="(min-width: 64rem) 45vw, 100vw" position="center 35%" />
+      <FilmImage num={t.foto.num} alt={t.foto.alt} sizes="(min-width: 64rem) 45vw, 100vw" position={t.foto.position} />
       <!-- Líneas finas tipo gráfico: rejilla y curva de calor (decorativo) -->
       <svg class="wellness__chart" viewBox="0 0 400 500" preserveAspectRatio="none" aria-hidden="true" focusable="false">
         <g class="wellness__grid">
@@ -38,32 +41,27 @@ import FilmImage from './FilmImage.astro';
         <circle class="wellness__point" cx="270" cy="150" r="5" />
       </svg>
       <figcaption class="wellness__ticks" aria-hidden="true">
-        <span>Sauna · 20 min</span>
-        <span>Infrarrojos · luz roja</span>
+        {t.fotoDatos.map((d) => <span>{d}</span>)}
       </figcaption>
     </figure>
 
     <div class="wellness__minis">
-      <figure class="wellness__mini" data-reveal="up">
-        <FilmImage num="07" alt="Manos de una fisioterapeuta trabajando el gemelo de una mujer" sizes="(min-width: 64rem) 22vw, 50vw" widths={[400, 700, 1000]} />
-        <figcaption>Fisio</figcaption>
-      </figure>
-      <figure class="wellness__mini" data-reveal="up">
-        <FilmImage num="08" alt="Gotas de agua y vapor sobre el hombro de una mujer al salir del agua fría" sizes="(min-width: 64rem) 22vw, 50vw" widths={[400, 700, 1000]} />
-        <figcaption>Spa</figcaption>
-      </figure>
+      {t.minis.map((m) => (
+        <figure class="wellness__mini" data-reveal="up">
+          <FilmImage num={m.num} alt={m.alt} position={m.position} sizes="(min-width: 64rem) 22vw, 50vw" widths={[400, 700, 1000]} />
+          <figcaption>{m.label}</figcaption>
+        </figure>
+      ))}
     </div>
   </div>
 
   <div class="wellness__body">
     <div class="wellness__labels" data-reveal="up">
-      <p>04 · Wellness</p>
-      <p>Recupera brava</p>
+      <p>{t.label}</p>
+      <p>{t.labelDerecha}</p>
     </div>
-    <h2 id="wellness-title" class="wellness__title" data-reveal="lines">Entrenar fuerte también es saber parar.</h2>
-    <p class="wellness__intro" data-reveal="up">
-      Después del esfuerzo, el cuidado. Fisio, spa y sauna en el mismo sitio donde entrenas.
-    </p>
+    <h2 id="wellness-title" class="wellness__title" data-reveal="lines">{t.title}</h2>
+    <p class="wellness__intro" data-reveal="up">{t.intro}</p>
 
     <ul class="wellness__list" role="list">
       {servicios.map((s) => (
@@ -86,7 +84,7 @@ import FilmImage from './FilmImage.astro';
     /* Móvil: las fotos van arriba, así que el naranja nace ARRIBA a la izquierda
        y el texto (debajo) cae en la zona roja */
     background:
-      radial-gradient(circle at 0% 0%, var(--brava-amber) 0, var(--brava-brick) 16rem, var(--brava-red) 32rem, var(--brava-red-intense) 54rem);
+      var(--gradient-wellness);
     color: var(--color-text);
   }
   .wellness figure { margin: 0; }
@@ -114,17 +112,17 @@ import FilmImage from './FilmImage.astro';
     pointer-events: none;
   }
   .wellness__grid line {
-    stroke: rgba(251, 237, 218, 0.28);
+    stroke: color-mix(in srgb, var(--color-text) 28%, transparent);
     stroke-width: 1;
     vector-effect: non-scaling-stroke;
   }
   .wellness__curve {
     fill: none;
-    stroke: var(--brava-cream);
+    stroke: var(--color-text);
     stroke-width: 1.5;
     vector-effect: non-scaling-stroke;
   }
-  .wellness__point { fill: var(--brava-cream); }
+  .wellness__point { fill: var(--color-text); }
 
   .wellness__ticks {
     position: absolute;
@@ -136,7 +134,7 @@ import FilmImage from './FilmImage.astro';
   .wellness__ticks span,
   .wellness__mini figcaption {
     padding: var(--space-1) var(--space-2);
-    background: var(--brava-red-intense);
+    background: var(--color-bg);
     font-family: var(--font-mono);
     font-size: 0.6875rem;
     letter-spacing: 0.08em;
@@ -232,7 +230,7 @@ import FilmImage from './FilmImage.astro';
       gap: var(--space-9);
       align-items: start;
       background:
-        radial-gradient(circle at 0% 100%, var(--brava-amber) 0, var(--brava-brick) 24rem, var(--brava-red) 44rem, var(--brava-red-intense) 72rem);
+        var(--gradient-wellness-desktop);
     }
     .wellness__visual { position: sticky; top: calc(var(--header-h) + var(--space-5)); }
   }

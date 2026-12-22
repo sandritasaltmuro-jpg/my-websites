@@ -1,7 +1,7 @@
 /**
  * clases.ts — Clases de Brava Club (un solo sitio para sus datos).
  * Las usan el mini carrusel del Hero y la sección Clases (con su bloque Hot).
- * Textos: docs/brava-concepto.md (secciones 3 y 3b).
+ * El titular y la entradilla de la sección están en textos.ts.
  * photo = número de la foto en src/assets/brava/ (ver FilmImage.astro).
  */
 

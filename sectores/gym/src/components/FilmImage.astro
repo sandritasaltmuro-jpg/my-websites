@@ -1,6 +1,6 @@
 ---
 /**
- * FilmImage.astro (kit gym) — Foto con el efecto película analógica de Brava.
+ * FilmImage.astro (kit gym) — Foto con el efecto película analógica.
  * ---------------------------------------------------------------------------
  * - Busca la foto por su NÚMERO en src/assets/brava/ (p. ej. "01" → 01-hero-sentadilla.png).
  *   Así basta con dejar el archivo en la carpeta: no hay que tocar el código.
@@ -18,9 +18,10 @@
  */
 import { Image } from 'astro:assets';
 import type { ImageMetadata } from 'astro';
+import { textos } from '../data/textos';
 
 interface Props {
-  /** Número de la foto (dos cifras), según docs/brava-concepto.md, Parte 3 */
+  /** Número de la foto (dos cifras): el del principio del nombre del archivo */
   num: string;
   /** Texto alternativo. Vacío ("") si la foto es decorativa */
   alt: string;
@@ -71,7 +72,7 @@ const usableWidths = src ? widths.filter((w) => w <= src.width) : [];
     />
   ) : (
     // Marcador de posición: decorativo para lectores de pantalla
-    <span class="film__missing" aria-hidden="true">Foto {num}</span>
+    <span class="film__missing" aria-hidden="true">{textos.comun.fotoPendiente} {num}</span>
   )}
 </div>
 
@@ -109,7 +110,7 @@ const usableWidths = src ? widths.filter((w) => w <= src.width) : [];
     font-size: 0.625rem;
     letter-spacing: 0.1em;
     text-transform: uppercase;
-    color: var(--brava-cream);
+    color: var(--color-text);
     opacity: 0.6;
   }
 </style>

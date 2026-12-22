@@ -1,6 +1,5 @@
 /**
  * wellness.ts — Servicios de Wellness de Brava Club (un solo sitio para sus datos).
- * Textos y precios: docs/brava-concepto.md (sección 5).
  * Con clientes reales, la fisioterapia es un servicio sanitario: textos prudentes.
  */
 

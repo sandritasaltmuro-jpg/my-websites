@@ -1,6 +1,6 @@
 /**
  * equipo.ts — Equipo de Brava Club (FICTICIO: proyecto conceptual).
- * Textos: docs/brava-concepto.md (sección 8). Con un cliente real: nombres,
+ * Con un cliente real: nombres,
  * titulaciones y fotos reales, con permiso de cada persona.
  */
 

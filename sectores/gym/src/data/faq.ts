@@ -1,8 +1,11 @@
 /**
  * faq.ts — Preguntas frecuentes de Brava Club, por categorías.
- * Textos: docs/brava-concepto.md (sección 10). Se muestran en el pie (Footer.astro)
+ * Se muestran en el pie (Footer.astro)
  * y se marcan para Google como FAQPage (son visibles en la página).
  */
+
+import { site } from '../config/site';
+import { cuenta, hashtag } from './comunidad';
 
 export interface Pregunta {
   q: string;
@@ -18,9 +21,9 @@ export const faq: Categoria[] = [
   {
     name: 'El estudio',
     items: [
-      { q: '¿Es solo para mujeres?', a: 'Sí, Brava Club es un espacio solo para mujeres.' },
+      { q: '¿Es solo para mujeres?', a: `Sí, ${site.name} es un espacio solo para mujeres.` },
       { q: '¿Hay duchas y taquillas?', a: 'Sí, vestuario con duchas, taquillas y secadores.' },
-      { q: '¿Dónde estáis?', a: 'En Malasaña, a cinco minutos del metro de Tribunal.' },
+      { q: '¿Dónde estáis?', a: site.address.directions },
     ],
   },
   {
@@ -49,7 +52,7 @@ export const faq: Categoria[] = [
   {
     name: 'You + Brava',
     items: [
-      { q: '¿Cómo salgo en la web?', a: 'Etiqueta @bravaclub con #EntrenaBrava; te escribimos para pedirte permiso antes de publicarlo.' },
+      { q: '¿Cómo salgo en la web?', a: `Etiqueta ${cuenta} con ${hashtag}; te escribimos para pedirte permiso antes de publicarlo.` },
     ],
   },
 ];

@@ -1,7 +1,7 @@
 ---
 /**
  * Footer.astro (kit gym · Brava) — Preguntas frecuentes + pie en UN SOLO BLOQUE
- * sobre rojo intenso (ref. FAQ con categorías).
+ * sobre rojo intenso.
  * ---------------------------------------------------------------------------
  * De arriba abajo:
  *   1. Preguntas frecuentes (H2): categorías a la izquierda y preguntas
@@ -9,11 +9,11 @@
  *      JavaScript, las categorías funcionan como pestañas; en móvil o sin JS se
  *      ven todas, una debajo de otra. Debajo: "¿Más dudas?" con el email.
  *   2. Llamada final (solo texto por ahora; el botón se definirá más adelante).
- *   3. BRAVA en puntos animados (DotWordmark).
+ *   3. La marca en puntos animados (DotWordmark).
  *   4. Columnas en mono: Menú · El club · Contacto · Únete a la comunidad.
  *   5. Línea final: ©, "Proyecto conceptual" y legales.
  *
- * Datos: site.ts (NAP, horario, redes, menú) y src/data/faq.ts.
+ * Datos: site.ts (NAP, horario, redes, menú) src/data/faq.ts y src/data/textos.ts (pie).
  * Las preguntas se marcan para Google como FAQPage (son visibles).
  * Uso: <Footer />  ·  <Footer showFaq={false} /> en páginas legales.
  * Contraste: crema sobre rojo intenso (7,3:1).
@@ -21,6 +21,7 @@
 import { site } from '../config/site';
 import { fullAddress, phoneUrl, emailUrl, whatsappUrl } from '../utils/contact';
 import { faq } from '../data/faq';
+import { textos } from '../data/textos';
 import DotWordmark from './DotWordmark.astro';
 
 interface Props {
@@ -33,7 +34,8 @@ interface Props {
 }
 const { word = site.name.split(' ')[0].toUpperCase(), concept = site.noindex, showFaq = true } = Astro.props;
 
-const newTab = ' (se abre en una pestaña nueva)';
+const t = textos.pie;
+const newTab = ` (${textos.comun.pestanaNueva})`;
 const comunidad = [
   { name: 'Instagram', url: site.social.instagram },
   { name: 'TikTok', url: site.social.tiktok },
@@ -58,15 +60,15 @@ const pad = (n: number) => String(n).padStart(2, '0');
     <>
       <section class="faq" aria-labelledby="faq-title" data-faq>
         <div class="faq__labels" data-reveal="up">
-          <p>09 · Preguntas frecuentes</p>
-          <p aria-hidden="true">{faq.reduce((n, c) => n + c.items.length, 0)} respuestas</p>
+          <p>{t.faqLabel}</p>
+          <p aria-hidden="true">{faq.reduce((n, c) => n + c.items.length, 0)} {t.faqUnidad}</p>
         </div>
 
         <div class="faq__layout">
           <div class="faq__side">
-            <h2 id="faq-title" class="faq__title" data-reveal="lines">Lo que nos preguntáis.</h2>
+            <h2 id="faq-title" class="faq__title" data-reveal="lines">{t.faqTitle}</h2>
             <!-- Categorías como pestañas (solo escritorio con JavaScript) -->
-            <div class="faq__cats" role="group" aria-label="Categorías de preguntas">
+            <div class="faq__cats" role="group" aria-label={t.faqCategorias}>
               {faq.map((c, i) => (
                 <button type="button" class="faq__cat" aria-controls={`faq-${i}`} aria-pressed={i === 0 ? 'true' : 'false'} data-faq-cat={i}>
                   <span aria-hidden="true">{pad(i + 1)}</span> {c.name}
@@ -91,7 +93,7 @@ const pad = (n: number) => String(n).padStart(2, '0');
               </div>
             ))}
             <p class="faq__more">
-              ¿Más dudas? Escríbenos a <a href={emailUrl()}>{site.contact.email}</a>
+              {t.faqMas} <a href={emailUrl()}>{site.contact.email}</a>
             </p>
           </div>
         </div>
@@ -99,8 +101,8 @@ const pad = (n: number) => String(n).padStart(2, '0');
 
       <!-- Llamada final: solo texto por ahora -->
       <div class="final" data-reveal="up">
-        <p class="final__title">Tu primera clase va por nuestra cuenta.</p>
-        <p class="final__text">Elige disciplina, escríbenos y te reservamos sitio. Quédate después a la sauna.</p>
+        <p class="final__title">{t.finalTitle}</p>
+        <p class="final__text">{t.finalText}</p>
       </div>
 
       <script type="application/ld+json" set:html={JSON.stringify(faqSchema)} />
@@ -112,15 +114,15 @@ const pad = (n: number) => String(n).padStart(2, '0');
   </div>
 
   <div class="gym-footer__grid">
-    <nav aria-label="Pie de página">
-      <p class="gym-footer__label">Menú</p>
+    <nav aria-label={t.nav}>
+      <p class="gym-footer__label">{t.menu}</p>
       <ul role="list">
         {site.nav.map((item) => <li><a href={item.href}>{item.label}</a></li>)}
       </ul>
     </nav>
 
     <div>
-      <p class="gym-footer__label">El club</p>
+      <p class="gym-footer__label">{t.club}</p>
       <address>
         {site.name}<br />
         {fullAddress()}<br />
@@ -133,7 +135,7 @@ const pad = (n: number) => String(n).padStart(2, '0');
     </div>
 
     <div>
-      <p class="gym-footer__label">Contacto</p>
+      <p class="gym-footer__label">{t.contacto}</p>
       <ul role="list">
         <li><a href={whatsappUrl()} target="_blank" rel="noopener">WhatsApp<span class="sr-only">{newTab}</span></a></li>
         <li><a href={phoneUrl()}>{site.contact.phone}</a></li>
@@ -142,7 +144,7 @@ const pad = (n: number) => String(n).padStart(2, '0');
     </div>
 
     <div>
-      <p class="gym-footer__label">Únete a la comunidad</p>
+      <p class="gym-footer__label">{t.comunidad}</p>
       <ul role="list">
         {comunidad.map((s) => (
           <li><a href={s.url} target="_blank" rel="noopener">{s.name}<span class="sr-only">{newTab}</span></a></li>
@@ -153,10 +155,10 @@ const pad = (n: number) => String(n).padStart(2, '0');
 
   <div class="gym-footer__bottom">
     <p>© {year} {site.name}</p>
-    {concept && <p>Proyecto conceptual · no es un negocio real</p>}
+    {concept && <p>{t.avisoConcepto}</p>}
     <ul role="list">
-      <li><a href="/aviso-legal/">Aviso legal</a></li>
-      <li><a href="/privacidad/">Privacidad</a></li>
+      <li><a href="/aviso-legal/">{t.avisoLegal}</a></li>
+      <li><a href="/privacidad/">{t.privacidad}</a></li>
     </ul>
   </div>
 </footer>
@@ -178,8 +180,8 @@ const pad = (n: number) => String(n).padStart(2, '0');
 <style>
   .gym-footer {
     /* Un solo bloque rojo intenso, con un resplandor naranja suave arriba a la derecha */
-    background: var(--gradient-glow), var(--brava-red-intense);
-    color: var(--brava-cream);
+    background: var(--gradient-glow), var(--color-bg);
+    color: var(--color-text);
     padding-top: var(--section-space);
     padding-bottom: var(--space-5);
     overflow: hidden;
@@ -326,7 +328,7 @@ const pad = (n: number) => String(n).padStart(2, '0');
   .gym-footer__bottom a {
     display: inline-flex;
     align-items: center;
-    min-height: var(--tap); /* 44 px: objetivo táctil mínimo (CLAUDE.md) */
+    min-height: var(--tap); /* 44 px: objetivo táctil mínimo */
   }
   address { font-style: normal; }
   .gym-footer__hours { margin-top: var(--space-3) !important; }

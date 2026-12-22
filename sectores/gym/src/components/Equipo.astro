@@ -7,31 +7,32 @@
  *   grande (H3), especialidad en mono y una frase.
  * - Aviso visible de que el equipo es ficticio (proyecto conceptual).
  *
- * Datos: src/data/equipo.ts. Uso: <Equipo />
+ * Datos: src/data/equipo.ts y src/data/textos.ts (equipo). Uso: <Equipo />
  * Fondo: --gradient-section con resplandor naranja; el naranja queda detrás
  * de las fotos (columna izquierda) y el texto pequeño sobre rojo (≥ 5:1).
  */
 import { site } from '../config/site';
 import { equipo } from '../data/equipo';
+import { textos } from '../data/textos';
 import FilmImage from './FilmImage.astro';
 
+const t = textos.equipo;
 const pad = (n: number) => String(n).padStart(2, '0');
 ---
 
 <section id="equipo" class="equipo" aria-labelledby="equipo-title">
   <div class="equipo__side">
     <div class="equipo__labels" data-reveal="up">
-      <p>07 · Equipo</p>
-      <p>{equipo.length} entrenadoras</p>
+      <p>{t.label}</p>
+      <p>{equipo.length} {t.unidad}</p>
     </div>
-    <h2 id="equipo-title" class="equipo__title" data-reveal="lines">Las que te van a hacer sudar.</h2>
+    <h2 id="equipo-title" class="equipo__title" data-reveal="lines">{t.title}</h2>
     <div class="equipo__photos">
-      <div class="equipo__photo" data-reveal="image">
-        <FilmImage num="11" alt="Patada alta congelada en el aire, con mallas y zapatillas negras" sizes="(min-width: 64rem) 20vw, 50vw" widths={[400, 700, 1000]} />
-      </div>
-      <div class="equipo__photo" data-reveal="image" data-delay="0.1">
-        <FilmImage num="10" alt="Mandíbula y cuello con gotas de sudor después de entrenar" sizes="(min-width: 64rem) 20vw, 50vw" widths={[400, 700, 1000]} />
-      </div>
+      {t.fotos.map((f, i) => (
+        <div class="equipo__photo" data-reveal="image" data-delay={i ? String(i * 0.1) : undefined}>
+          <FilmImage num={f.num} alt={f.alt} position={f.position} sizes="(min-width: 64rem) 20vw, 50vw" widths={[400, 700, 1000]} />
+        </div>
+      ))}
     </div>
   </div>
 
@@ -46,7 +47,7 @@ const pad = (n: number) => String(n).padStart(2, '0');
         </li>
       ))}
     </ol>
-    {site.noindex && <p class="equipo__note">Equipo ficticio · proyecto conceptual</p>}
+    {site.noindex && <p class="equipo__note">{t.avisoConcepto}</p>}
   </div>
 </section>
 
@@ -56,7 +57,7 @@ const pad = (n: number) => String(n).padStart(2, '0');
     gap: var(--space-8);
     padding: var(--section-space) var(--space-5);
     background:
-      radial-gradient(ellipse 50% 45% at 0% 100%, rgba(211, 128, 46, 0.7) 0%, rgba(210, 76, 48, 0.35) 45%, rgba(210, 76, 48, 0) 80%),
+      var(--gradient-glow-corner),
       var(--gradient-section);
     color: var(--color-text);
   }

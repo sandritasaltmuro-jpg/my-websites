@@ -2,24 +2,25 @@
 /**
  * Hero.astro (kit gym · Brava) — Primera pantalla con el ÚNICO H1 de la página.
  * ---------------------------------------------------------------------------
- * Composición (ref. editorial "foto a sangre + rejilla de líneas finas"):
+ * Composición (foto a sangre + rejilla de líneas finas):
  *   - Foto 01 a pantalla completa con efecto película, degradado y grano.
  *   - Arriba: etiquetas en mono; en el centro, el H1 en Space Mono.
  *   - Abajo, dividido por líneas finas:
  *       izquierda → mini carrusel de clases (foto, nombre, duración, flechas y puntos)
  *       derecha   → entradilla
  *
- * Datos: textos por props (con los del concepto por defecto), clases de src/data/clases.ts
+ * Datos: textos y foto de src/data/textos.ts (hero), clases de src/data/clases.ts
  * y coordenadas de site.ts. Sin JavaScript el carrusel se puede deslizar igualmente
  * (scroll horizontal); el script solo añade flechas y puntos.
  *
- * Uso: <Hero />
+ * Uso: <Hero />  ·  <Hero headingTag="h2" /> si la página ya tiene otro H1 (p. ej. /componentes).
  *
  * Contraste: el texto crema va siempre sobre los degradados oscuros de la foto
  * (--gradient-photo + --gradient-photo-bottom) o sobre borgoña/rojo intenso.
  */
 import { site } from '../config/site';
 import { clases, clasesHot } from '../data/clases';
+import { textos } from '../data/textos';
 import FilmImage from './FilmImage.astro';
 import Icon from './Icon.astro';
 
@@ -29,13 +30,17 @@ interface Props {
   /** Segunda parte del H1, en línea aparte */
   tagline?: string;
   intro?: string;
+  /** Etiqueta del titular: h1 en la portada */
+  headingTag?: 'h1' | 'h2';
 }
 
 const {
-  title = 'Gimnasio para mujeres en Madrid.',
-  tagline = 'Entrena brava.',
-  intro = 'Hyrox, HIIT, barre, pole y clases hot en grupos reducidos. Y después, fisio, spa y sauna. Llegas como quieras; sales más fuerte.',
+  title = textos.hero.title,
+  tagline = textos.hero.tagline,
+  intro = textos.hero.intro,
+  headingTag: Heading = 'h1',
 } = Astro.props;
+const t = textos.hero;
 
 // Coordenadas en formato de ficha (40°25′N 3°42′W) a partir de site.ts
 function dms(value: number, pos: string, neg: string) {
@@ -47,10 +52,10 @@ function dms(value: number, pos: string, neg: string) {
 const coords = `${dms(site.geo.latitude, 'N', 'S')} ${dms(site.geo.longitude, 'E', 'W')}`;
 
 const pad = (n: number) => String(n).padStart(2, '0');
-// Carrusel: las cuatro clases principales + Hot Barre como muestra de la sala hot
-const slides = [...clases, clasesHot[0]].map((c) => ({
+// Carrusel: las clases principales + la primera clase hot como muestra de la sala
+const slides = [...clases, ...clasesHot.slice(0, 1)].map((c) => ({
   ...c,
-  meta: `${c.minutes} min · ${c.level ?? 'Sala a 35–38 °C'}`,
+  meta: `${c.minutes} min · ${c.level ?? t.metaHot}`,
 }));
 ---
 
@@ -58,9 +63,9 @@ const slides = [...clases, clasesHot[0]].map((c) => ({
   <!-- Fondo: foto a sangre con efecto película -->
   <div class="hero__bg" data-reveal="image">
     <FilmImage
-      num="01"
-      alt="Mujer haciendo una sentadilla de perfil con tacones transparentes y una mancuerna cromada"
-      position="70% center"
+      num={t.foto.num}
+      alt={t.foto.alt}
+      position={t.foto.position}
       priority
     />
   </div>
@@ -70,12 +75,12 @@ const slides = [...clases, clasesHot[0]].map((c) => ({
     <!-- Arriba: etiquetas y titular -->
     <div class="hero__top">
       <div class="hero__labels" data-reveal="up">
-        <p>Gimnasio para mujeres · Malasaña, Madrid</p>
+        <p>{t.label}</p>
         <p aria-hidden="true">{coords}</p>
       </div>
-      <h1 id="hero-title" class="hero__title" data-reveal="lines">
-        {title} <span class="hero__tagline">{tagline}</span>
-      </h1>
+      <Heading id="hero-title" class="hero__title" data-reveal="lines">
+        {title}{' '}<span class="hero__tagline">{tagline}</span>
+      </Heading>
     </div>
 
     <!-- Abajo: pantalla dividida por líneas finas -->
@@ -84,17 +89,17 @@ const slides = [...clases, clasesHot[0]].map((c) => ({
         class="hero__classes"
         role="region"
         aria-roledescription="carrusel"
-        aria-label="Nuestras clases"
+        aria-label={t.carrusel}
         data-carousel
         data-reveal="up"
       >
         <div class="hero__classes-head">
-          <p class="hero__label">Clases</p>
+          <p class="hero__label">{t.carruselLabel}</p>
           <div class="hero__controls" data-carousel-controls>
-            <button type="button" class="hero__arrow hero__arrow--prev" data-carousel-prev aria-label="Clase anterior">
+            <button type="button" class="hero__arrow hero__arrow--prev" data-carousel-prev aria-label={t.anterior}>
               <Icon name="arrow" size={18} />
             </button>
-            <button type="button" class="hero__arrow" data-carousel-next aria-label="Clase siguiente">
+            <button type="button" class="hero__arrow" data-carousel-next aria-label={t.siguiente}>
               <Icon name="arrow" size={18} />
             </button>
           </div>
@@ -106,7 +111,7 @@ const slides = [...clases, clasesHot[0]].map((c) => ({
               class="hero__slide"
               role="group"
               aria-roledescription="diapositiva"
-              aria-label={`${i + 1} de ${slides.length}: ${c.name}`}
+              aria-label={`${textos.comun.posicion(i + 1, slides.length)}: ${c.name}`}
             >
               <FilmImage num={c.photo} alt={c.alt} sizes="112px" widths={[224, 336]} class="hero__thumb" />
               <div class="hero__slide-text">
@@ -122,7 +127,7 @@ const slides = [...clases, clasesHot[0]].map((c) => ({
 
         <div class="hero__dots" data-carousel-dots>
           {slides.map((c, i) => (
-            <button type="button" class="hero__dot" aria-label={`Ver ${c.name}`} aria-current={i === 0 ? 'true' : undefined}></button>
+            <button type="button" class="hero__dot" aria-label={`${t.ver} ${c.name}`} aria-current={i === 0 ? 'true' : undefined}></button>
           ))}
         </div>
       </div>
@@ -142,8 +147,6 @@ const slides = [...clases, clasesHot[0]].map((c) => ({
 
 <style>
   .hero {
-    /* Sombra suave en el centro, detrás del H1, para que se lea sobre las zonas claras de la foto */
-    --hero-center-shade: radial-gradient(ellipse 55% 38% at 50% 42%, rgba(28, 15, 12, 0.6) 0%, rgba(28, 15, 12, 0) 100%);
     position: relative;
     isolation: isolate;
     /* Pantalla completa, por debajo de la cabecera transparente */
@@ -172,8 +175,8 @@ const slides = [...clases, clasesHot[0]].map((c) => ({
      En móvil el titular ocupa todo el ancho: se añade sombra también arriba */
   .hero__shade {
     background:
-      var(--hero-center-shade),
-      linear-gradient(180deg, rgba(28, 15, 12, 0.7) 0%, rgba(28, 15, 12, 0) 55%),
+      var(--gradient-hero-center),
+      var(--gradient-hero-top),
       var(--gradient-photo-bottom),
       var(--gradient-photo);
   }
@@ -320,7 +323,7 @@ const slides = [...clases, clasesHot[0]].map((c) => ({
     cursor: pointer;
     transition: border-color var(--duration-base) var(--ease), background-color var(--duration-base) var(--ease);
   }
-  .hero__arrow:hover { border-color: var(--color-text); background: rgba(251, 237, 218, 0.08); }
+  .hero__arrow:hover { border-color: var(--color-text); background: var(--color-hover); }
   .hero__arrow--prev :global(svg) { transform: scaleX(-1); }
 
   /* Puntos: el área táctil es de 44px aunque el punto se vea pequeño */
@@ -368,8 +371,8 @@ const slides = [...clases, clasesHot[0]].map((c) => ({
     /* Sombra fina arriba: el menú en crema caía sobre la piel iluminada de la foto */
     .hero__shade {
       background:
-        linear-gradient(180deg, rgba(28, 15, 12, 0.55) 0%, rgba(28, 15, 12, 0) 18%),
-        var(--hero-center-shade),
+        var(--gradient-hero-menu),
+        var(--gradient-hero-center),
         var(--gradient-photo-bottom),
         var(--gradient-photo);
     }

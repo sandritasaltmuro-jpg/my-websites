@@ -1,34 +1,71 @@
 /* =========================================================
-   Tema: NEUTRO (punto de partida para cualquier sector)
-   Un tema solo define personalidad: colores, fuentes y radios.
+   Tema: NEUTRO — punto de partida para otra marca (fondo claro).
+   Un tema solo define personalidad: colores, fuentes, radios y degradados.
    Para crear otro: copia este archivo y cambia los VALORES.
-   Todos los temas deben definir TODAS estas variables.
-   Contraste mínimo para texto: 4.5:1 (comprobado en este tema).
+   Todos los temas deben definir TODAS estas variables (lista en DESIGN.md).
+
+   En un tema de fondo CLARO el texto es oscuro también sobre las fotos: por eso
+   las capas que van encima de ellas (--gradient-photo, --gradient-hero-…) son velos
+   claros. En uno de fondo oscuro, como brava.css, son sombras.
+   Contraste mínimo para texto: 4,5:1.
    ========================================================= */
 :root {
   /* ---- Colores: superficies ---- */
   --color-bg: #faf9f7;           /* fondo general */
   --color-surface: #ffffff;      /* tarjetas */
-  --color-surface-alt: #f1eee9;  /* secciones alternas */
-  --color-border: #e2ddd5;
+  --color-surface-alt: #f1eee9;  /* tarifa destacada */
+  --color-border: #d3ccc1;       /* líneas finas */
+  --color-hover: rgba(28, 27, 25, 0.06);
 
   /* ---- Colores: texto ---- */
-  --color-text: #1c1b19;         /* 16.4:1 sobre el fondo */
-  --color-muted: #5f5b55;        /* 6.4:1 sobre el fondo */
+  --color-text: #1c1b19;         /* 16,4:1 sobre el fondo */
+  --color-muted: #5f5b55;        /* 6,4:1 sobre el fondo */
   --color-link: #1c1b19;
 
   /* ---- Colores: acciones ---- */
-  --color-primary: #1c1b19;      /* botón principal */
-  --color-on-primary: #ffffff;   /* texto sobre el botón principal */
-  --color-accent: #a3471f;       /* detalles: etiquetas, iconos (5.2:1 sobre secciones alternas) */
+  --color-primary: #1c1b19;
+  --color-on-primary: #ffffff;
+  --color-accent: #a3471f;       /* etiquetas; texto encima en blanco */
   --color-on-accent: #ffffff;
   --color-focus: #2563eb;
+  --color-whatsapp: #0e7a41;     /* botón flotante; blanco encima: 5,4:1 */
+  --color-on-whatsapp: #ffffff;
+
+  /* Marca en puntos del pie (en RGB, porque el canvas les añade la transparencia) */
+  --wordmark-dot: 28, 27, 25;
+  --wordmark-glow: 163, 71, 31;
 
   /* ---- Tipografía (fuentes del sistema: cero peso extra) ---- */
-  --font-display: Georgia, 'Times New Roman', serif;   /* titular del hero */
-  --font-heading: Georgia, 'Times New Roman', serif;   /* H2, H3 */
+  --font-display: Georgia, 'Times New Roman', serif;   /* marca gigante */
+  --font-title: 'Helvetica Neue', Helvetica, Arial, sans-serif; /* H2 de las secciones. Con letras más anchas, revisa que no desborden en móvil */
+  --font-heading: Georgia, 'Times New Roman', serif;   /* páginas interiores */
   --font-body: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
-  --font-mono: ui-monospace, 'SF Mono', Menlo, monospace;
+  --font-mono: ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
+
+  /* ---- Fondos de sección: lisos, sin resplandores ---- */
+  --gradient-section: linear-gradient(160deg, #faf9f7 0%, #f1eee9 100%);
+  --gradient-glow: linear-gradient(transparent, transparent);
+  --gradient-glow-corner: linear-gradient(transparent, transparent);
+  --gradient-featured: linear-gradient(transparent, transparent);
+  --gradient-heat: linear-gradient(135deg, #e2ddd5 0%, #c9c1b5 100%); /* mientras carga la foto */
+  --gradient-hot: linear-gradient(200deg, #f3e3d8 0%, #faf9f7 100%);
+  --gradient-hot-desktop: var(--gradient-hot);
+  --gradient-wellness: linear-gradient(160deg, #f1eee9 0%, #faf9f7 100%);
+  --gradient-wellness-desktop: var(--gradient-wellness);
+
+  /* ---- Velos claros sobre las fotos, para leer el texto oscuro ---- */
+  --gradient-photo: linear-gradient(90deg, rgba(250, 249, 247, 0.8) 0%, rgba(250, 249, 247, 0.5) 100%);
+  --gradient-photo-bottom: linear-gradient(0deg, rgba(250, 249, 247, 0.95) 0%, rgba(250, 249, 247, 0.8) 45%, rgba(250, 249, 247, 0) 100%);
+  --gradient-hero-center: radial-gradient(ellipse 60% 45% at 50% 42%, rgba(250, 249, 247, 0.7) 0%, rgba(250, 249, 247, 0) 100%);
+  --gradient-hero-top: linear-gradient(180deg, rgba(250, 249, 247, 0.85) 0%, rgba(250, 249, 247, 0) 55%);
+  --gradient-hero-menu: linear-gradient(180deg, rgba(250, 249, 247, 0.85) 0%, rgba(250, 249, 247, 0) 25%);
+  --gradient-stage: linear-gradient(rgba(250, 249, 247, 0.72), rgba(250, 249, 247, 0.72));
+  --gradient-strip: linear-gradient(rgba(250, 249, 247, 0.72), rgba(250, 249, 247, 0.72));
+
+  /* ---- Fotos: sin efecto película ---- */
+  --film-filter: none;
+  --film-grain: none;
+  --film-grain-opacity: 0;
 
   /* ---- Forma ---- */
   --radius: 8px;

@@ -1,6 +1,6 @@
 /**
  * comunidad.ts — Publicaciones de "You + Brava" (fotos de clientas en redes).
- * Textos: docs/brava-concepto.md (sección 9). Los @usuarios son FICTICIOS.
+ * Los @usuarios son FICTICIOS.
  * Nada de feed automático de Instagram: se añaden a mano aquí.
  * Con clientes reales: solo publicaciones con permiso de cada autora, y `url`
  * con el enlace a la publicación original.

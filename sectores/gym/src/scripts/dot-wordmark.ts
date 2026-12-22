@@ -18,9 +18,9 @@
 
 interface Options {
   word: string;
-  font: string;        // familia, p. ej. "Anton"
-  dot: string;         // color base de los puntos (rgb "251,237,218")
-  glow: string;        // color de brillo (rgb "211,128,46")
+  font: string;        // fuente de la marca en el tema (--font-display)
+  dot: string;         // color base de los puntos (--wordmark-dot del tema, en RGB)
+  glow: string;        // color de brillo (--wordmark-glow del tema, en RGB)
   step: number;        // separación entre puntos en px CSS
 }
 
@@ -30,11 +30,13 @@ export function initDotWordmark(canvas: HTMLCanvasElement) {
   const ctx = canvas.getContext('2d');
   if (!ctx) return;
 
+  // La fuente y los colores se leen del tema activo (src/themes/)
+  const theme = getComputedStyle(canvas);
   const opts: Options = {
-    word: canvas.dataset.word ?? 'BRAVA',
-    font: canvas.dataset.font ?? 'Anton',
-    dot: canvas.dataset.dot ?? '251,237,218',
-    glow: canvas.dataset.glow ?? '211,128,46',
+    word: canvas.dataset.word ?? '',
+    font: theme.getPropertyValue('--font-display').trim() || 'sans-serif',
+    dot: theme.getPropertyValue('--wordmark-dot').trim(),
+    glow: theme.getPropertyValue('--wordmark-glow').trim(),
     step: Number(canvas.dataset.step ?? 7),
   };
 
@@ -54,7 +56,7 @@ export function initDotWordmark(canvas: HTMLCanvasElement) {
     width = canvas.clientWidth;
     // Altura proporcional: la palabra ocupa todo el ancho
     const probe = document.createElement('canvas').getContext('2d')!;
-    probe.font = `100px "${opts.font}", Impact, sans-serif`;
+    probe.font = `100px ${opts.font}`;
     const m100 = probe.measureText(opts.word);
     const fontSize = (width / (m100.width || 1)) * 100 * 0.98;
     // Alto real de las letras (sin espacio vacío arriba ni abajo)
@@ -75,7 +77,7 @@ export function initDotWordmark(canvas: HTMLCanvasElement) {
     const octx = off.getContext('2d')!;
     octx.fillStyle = '#000';
     octx.textBaseline = 'alphabetic';
-    octx.font = `${fontSize}px "${opts.font}", Impact, sans-serif`;
+    octx.font = `${fontSize}px ${opts.font}`;
     octx.fillText(opts.word, (width - octx.measureText(opts.word).width) / 2, pad + ascent);
     const data = octx.getImageData(0, 0, off.width, off.height).data;
 
@@ -162,7 +164,7 @@ export function initDotWordmark(canvas: HTMLCanvasElement) {
   });
 
   // Esperar a la fuente para medir bien la palabra
-  const ready = document.fonts?.load ? document.fonts.load(`100px "${opts.font}"`) : Promise.resolve();
+  const ready = document.fonts?.load ? document.fonts.load(`100px ${opts.font}`) : Promise.resolve();
   ready.finally(() => {
     build();
     draw(2000); // primer fotograma (y el único si hay "reducir movimiento")
