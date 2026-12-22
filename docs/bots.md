@@ -9,6 +9,20 @@ Este documento es la norma común para todos. Léelo junto con `CLAUDE.md` antes
 | **UX** | Estructura de páginas, orden de secciones, textos para el cliente final, usabilidad y móvil | `rol:ux` |
 | **Diseñadora web** | Maqueta en Astro: componentes, temas, animaciones, imágenes | `rol:diseño-web` |
 | **Revisora SEO y accesibilidad** | Pasa el checklist de `docs/seo-bases.md`, contraste, encabezados, Lighthouse, móvil 375 px | `rol:seo-a11y` |
+| **Fotografía y vídeo** | Genera las fotos (y vídeos si se piden) de cada concepto con la API de Gemini | `rol:fotos` |
+| **Coordinadora** | Planifica, crea las issues, reparte el trabajo y revisa antes de pasárselo a Sandra | — |
+
+## Fotos y vídeo (bot Fotografía y vídeo)
+- Herramienta: `tools/fotos/generar-imagen.mjs` (`npm install` dentro de `tools/fotos/`). La clave de la API
+  está en la variable de entorno `GEMINI_API_KEY` del ordenador de Sandra: **nunca** se escribe en el código,
+  en un commit, en una issue ni en un chat.
+- Cada foto sale de la lista numerada del concepto (`docs/*-concepto.md`, Parte 3) con su prompt. Se guarda en
+  `src/assets/<concepto>/` con número y nombre descriptivo (ej.: `05-clase-pole.png`).
+- Antes de dar una foto por buena: sin texto, logotipos ni bordes de película con números; ninguna repetida
+  en la página; encuadre que funcione en móvil; estilo coherente con el resto de fotos del concepto.
+- Coste: genera solo las fotos de la issue, como mucho 2 intentos por foto. Si no sale, se explica en la issue.
+  Vídeo solo cuando la issue lo pida expresamente (es mucho más caro).
+- Apunta en la issue qué modelo hizo cada foto (para la lista de licencias del kit).
 
 ## Proyectos (etiquetas)
 - `proyecto:glossy` → `sectores/belleza/` (rama base: `kit-belleza`, concepto en `docs/glossy-concepto.md`)
