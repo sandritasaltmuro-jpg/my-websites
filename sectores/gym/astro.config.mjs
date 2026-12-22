@@ -13,5 +13,6 @@ export default defineConfig({
   trailingSlash: 'ignore',
 
   // Genera /sitemap-index.xml al publicar (npm run build)
-  integrations: [sitemap()],
+  // /componentes es el muestrario de la plantilla: no debe llegar a los buscadores
+  integrations: [sitemap({ filter: (page) => !page.includes('/componentes') })],
 });

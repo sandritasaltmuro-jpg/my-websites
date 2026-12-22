@@ -1,0 +1,197 @@
+---
+/**
+ * componentes.astro — Muestrario: cada pieza de la plantilla, suelta y funcionando.
+ * ---------------------------------------------------------------------------
+ * Para quien compra o edita la plantilla, no para clientes finales: lleva noindex,
+ * no está en el menú y queda fuera del sitemap (ver astro.config.mjs).
+ * Antes de publicar la web de un negocio, borra este archivo.
+ *
+ * Fichas: src/data/componentes.ts. La cabecera y el pie salen de BaseLayout,
+ * así que solo llevan su ficha (repetirlos duplicaría menús e identificadores).
+ */
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Ficha from '../components/Ficha.astro';
+import Hero from '../components/Hero.astro';
+import Manifesto from '../components/Manifesto.astro';
+import Clases from '../components/Clases.astro';
+import Estudio from '../components/Estudio.astro';
+import Wellness from '../components/Wellness.astro';
+import Horario from '../components/Horario.astro';
+import Tarifas from '../components/Tarifas.astro';
+import Equipo from '../components/Equipo.astro';
+import Comunidad from '../components/Comunidad.astro';
+import FilmImage from '../components/FilmImage.astro';
+import DotWordmark from '../components/DotWordmark.astro';
+import Icon from '../components/Icon.astro';
+import WhatsAppFloat from '../components/WhatsAppFloat.astro';
+import { site } from '../config/site';
+import { intro, piezas, fotosMuestra, iconos, verCarga } from '../data/componentes';
+
+const marca = site.name.split(' ')[0].toUpperCase();
+---
+
+<BaseLayout title={`${intro.seoTitle} | ${site.name}`} description={intro.description} noindex showPreloader={false}>
+  <div class="muestra-intro">
+    <p class="muestra-intro__label">{intro.label}</p>
+    <h1 class="muestra-intro__title">{intro.title}</h1>
+    <p class="muestra-intro__text">{intro.text}</p>
+    <p class="muestra-intro__text">{intro.aviso}</p>
+    <nav aria-label={intro.indice}>
+      <ol class="muestra-indice" role="list">
+        {Object.values(piezas).map((p) => <li><a href={`#${p.id}`}>{p.name}</a></li>)}
+      </ol>
+    </nav>
+  </div>
+
+  <Ficha pieza={piezas.header} />
+
+  <Ficha pieza={piezas.preloader} />
+  <div class="muestra">
+    <button type="button" class="muestra__boton" data-ver-carga>{verCarga}</button>
+  </div>
+
+  <Ficha pieza={piezas.hero} />
+  <!-- El Hero sube por debajo de la cabecera (margen negativo): este hueco lo compensa -->
+  <div class="muestra-hero"><Hero headingTag="h2" /></div>
+
+  <Ficha pieza={piezas.manifesto} />
+  <Manifesto />
+
+  <Ficha pieza={piezas.clases} />
+  <Clases />
+
+  <Ficha pieza={piezas.estudio} />
+  <Estudio />
+
+  <Ficha pieza={piezas.wellness} />
+  <Wellness />
+
+  <Ficha pieza={piezas.horario} />
+  <Horario />
+
+  <Ficha pieza={piezas.tarifas} />
+  <Tarifas />
+
+  <Ficha pieza={piezas.equipo} />
+  <Equipo />
+
+  <Ficha pieza={piezas.comunidad} />
+  <Comunidad />
+
+  <Ficha pieza={piezas.foto} />
+  <div class="muestra muestra-fotos">
+    {fotosMuestra.map((f) => (
+      <figure>
+        <div class="muestra-fotos__marco">
+          <FilmImage num={f.num} alt={f.alt} position={f.position} sizes="(min-width: 48rem) 33vw, 100vw" widths={[480, 800, 1200]} />
+        </div>
+        <figcaption>{f.label}</figcaption>
+      </figure>
+    ))}
+  </div>
+
+  <Ficha pieza={piezas.puntos} />
+  <div class="muestra"><DotWordmark word={marca} /></div>
+
+  <Ficha pieza={piezas.iconos} />
+  <ul class="muestra muestra-iconos" role="list">
+    {iconos.map((name) => <li><Icon name={name} size={24} /> {name}</li>)}
+  </ul>
+
+  <Ficha pieza={piezas.whatsapp} />
+  <!-- transform: el botón, que es fijo, se queda dentro de este recuadro -->
+  <div class="muestra-flotante"><WhatsAppFloat /></div>
+
+  <Ficha pieza={piezas.invisibles} />
+  <Ficha pieza={piezas.footer} />
+</BaseLayout>
+
+<script>
+  // Vuelve a enseñar la pantalla de carga: olvida la visita y abre la portada
+  document.querySelector('[data-ver-carga]')?.addEventListener('click', () => {
+    try { sessionStorage.removeItem('brava-loaded'); } catch {}
+    window.location.href = '/';
+  });
+</script>
+
+<style>
+  .muestra-intro,
+  .muestra { padding: 0 var(--space-5) var(--space-8); }
+  .muestra-intro { padding-block: var(--space-8); }
+  .muestra-intro__label,
+  .muestra-indice,
+  .muestra figcaption,
+  .muestra-iconos {
+    font-family: var(--font-mono);
+    font-size: var(--text-sm);
+  }
+  .muestra-intro__title {
+    font-family: var(--font-title);
+    font-size: clamp(2.5rem, 1.2rem + 5.5vw, 6.5rem);
+    line-height: 0.95;
+    letter-spacing: -0.045em;
+  }
+  .muestra-intro__text { font-size: var(--text-lg); }
+
+  /* Índice: enlaces de 44 px de alto */
+  .muestra-indice {
+    display: grid;
+    margin: var(--space-6) 0 0;
+    padding: 0;
+    list-style: none;
+    border-top: 1px solid var(--color-border);
+  }
+  .muestra-indice li { border-bottom: 1px solid var(--color-border); }
+  .muestra-indice a {
+    display: flex;
+    align-items: center;
+    min-height: var(--tap);
+    text-decoration: none;
+  }
+  .muestra-indice a:hover { text-decoration: underline; }
+
+  .muestra__boton {
+    min-height: var(--tap);
+    padding: var(--space-2) var(--space-5);
+    border: 1px solid var(--color-text);
+    border-radius: var(--radius);
+    background: transparent;
+    font-family: var(--font-mono);
+    font-size: var(--text-sm);
+    cursor: pointer;
+  }
+  .muestra__boton:hover { background: var(--color-hover); }
+
+  .muestra-hero { padding-top: var(--header-h); }
+
+  .muestra-fotos { display: grid; gap: var(--space-5); }
+  .muestra-fotos figure { margin: 0; }
+  .muestra-fotos__marco { aspect-ratio: 4 / 5; }
+  .muestra-fotos__marco :global(.film) { width: 100%; height: 100%; }
+  .muestra figcaption { padding-top: var(--space-2); }
+
+  .muestra-iconos {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(9rem, 1fr));
+    gap: var(--space-5);
+    margin: 0;
+    list-style: none;
+  }
+  .muestra-iconos li { display: flex; align-items: center; gap: var(--space-3); }
+
+  .muestra-flotante {
+    position: relative;
+    height: 8rem;
+    margin: 0 var(--space-5) var(--space-8);
+    border: 1px solid var(--color-border);
+    transform: translateZ(0);
+  }
+
+  @media (min-width: 48rem) {
+    .muestra-intro,
+    .muestra { padding-inline: var(--space-7); }
+    .muestra-indice { grid-template-columns: repeat(3, minmax(0, 1fr)); column-gap: var(--space-5); }
+    .muestra-fotos { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .muestra-flotante { margin-inline: var(--space-7); }
+  }
+</style>
