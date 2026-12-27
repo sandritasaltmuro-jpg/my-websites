@@ -55,6 +55,9 @@
   /* ---- Tamaño mínimo táctil ---- */
   --tap: 44px;
 
+  /* ---- Cabecera fija: el Hero empieza justo debajo ---- */
+  --header-h: 4.5rem;
+
   /* ---- Movimiento ---- */
   --duration-fast: 150ms;
   --duration-base: 250ms;
