@@ -54,11 +54,12 @@ Ninguna foto se repite en dos sitios (decisión 9 dic).
 barra fina de progreso; al terminar, el hielo se abre en dos mitades hacia los lados. Solo primera visita de la sesión, nunca con "reducir movimiento", ni en legales ni 404.
 
 ### Hero · tres paneles que se superponen al hacer scroll (frames 1, 3 y 4)
-Cada panel ocupa una pantalla y se queda fijo; el siguiente sube y lo tapa. El de debajo se
+Cabecera en blanco liso con texto violeta, igual en toda la web y sin cambios al hacer scroll (27 dic); las fotos
+empiezan debajo. Cada panel ocupa el resto de la pantalla y se queda fijo; el siguiente sube y lo tapa. El de debajo se
 encoge y oscurece un poco. Antes de que entren las fotos, el fondo es claro (escarcha), nunca violeta.
-1. **Glossy Skin**: fotos partidas de ojos y labios con píldoras. H1:
-   "Cosmética glossy · maquillaje y cuidado de la piel" + **Glossy Skin** / *Every Day*.
-   Debajo de las fotos, en una franja blanca dentro del mismo panel y con texto oscuro sin sombra (22 dic):
+1. **Glossy Skin**: fotos partidas de ojos y labios con píldoras y, encima, solo **Glossy Skin** / *Every Day*.
+   Debajo, en una franja blanca dentro del mismo panel y con texto oscuro sin sombra (27 dic): la línea
+   "Cosmética glossy · maquillaje y cuidado de la piel" (palabra clave, sigue dentro del H1) y
    *Descubre la magia de nuestra línea de maquillaje y rutina de cuidado de la piel, pensada para realzar tu brillo natural.*
 2. **Explora** (mitad y mitad): burbujas, titular *Descubre toda la colección: tonos y texturas pensados para
    todo tipo de piel* (subrayado a mano), foto pequeña de labios con hielo y, a la derecha, primer plano de pecas y rubor (22) con píldora "Piel" (9 dic: sustituye al retrato 03, que se veía borroso).
