@@ -3,12 +3,14 @@
  * HeroStack.astro (kit belleza · Glossy) — Los tres frames principales del Figma
  * que se van SUPERPONIENDO al hacer scroll, con el ÚNICO H1 de la página.
  * ---------------------------------------------------------------------------
- *   Panel 1 · "Glossy Skin"  → dos fotos partidas (ojos | labios) con etiquetas y el H1,
- *                              y debajo una franja blanca con el párrafo de entrada.
+ *   Panel 1 · "Glossy Skin"  → dos fotos partidas (ojos | labios) con etiquetas y "Glossy
+ *                              Skin / Every Day"; debajo, una franja blanca con la línea
+ *                              de la palabra clave (dentro del H1) y el párrafo de entrada.
  *   Panel 2 · "Explora"      → texto grande sobre burbujas, foto pequeña y retrato.
  *   Panel 3 · "Cool as ice"  → doble página de revista sobre fondo de hielo.
  *
- * Cómo funciona: cada panel mide una pantalla y es "sticky" (se queda fijo arriba);
+ * Cómo funciona: cada panel mide una pantalla menos la cabecera (--header-h) y es "sticky"
+ * (se queda fijo justo debajo de ella, que así no tapa nada);
  * el siguiente sube por encima y lo tapa. Solo CSS, sin JavaScript. Con "reducir
  * movimiento" se ven uno debajo de otro, sin superponerse.
  * Extra: el panel que se va quedando debajo se encoge y oscurece un poco (script
@@ -16,7 +18,8 @@
  *
  * Contraste: las fotos van limpias, sin velo de color. El titular blanco lleva detrás
  * solo una sombra pegada a las letras (sin velos sobre las fotos); nunca blanco sobre lila liso.
- * El párrafo de entrada va fuera de las fotos: texto oscuro sobre blanco, sin sombra.
+ * La línea de la palabra clave y el párrafo van fuera de las fotos: texto oscuro sobre
+ * blanco, sin sombra.
  *
  * Fotos: src/assets/glossy/ por número (ver docs/glossy-concepto.md).
  */
@@ -35,17 +38,17 @@ import GlossyImage from './GlossyImage.astro';
       <span class="pill pill--b" aria-hidden="true" data-reveal="up" data-delay="0.6">Labios</span>
     </div>
 
-    <div class="split__text">
-      <h1 id="hero-title" class="split__title" data-reveal-group>
-        <span class="eyebrow" data-reveal="up" data-delay="0.3">Cosmética glossy · maquillaje y cuidado de la piel</span>
-        <span class="split__display" data-reveal="lines" data-delay="0.35">Glossy Skin</span>
-        <span class="split__italic" data-reveal="lines" data-delay="0.5">Every Day</span>
-      </h1>
-    </div>
-
-    <!-- Franja blanca dentro del panel: las fotos le ceden la altura. Sin data-reveal a
-         propósito: queda tan abajo que en pantallas altas no entraría hasta hacer scroll -->
+    <!-- Franja blanca dentro del panel: las fotos le ceden la altura. Sus textos van sin
+         data-reveal a propósito: quedan tan abajo que en pantallas altas no entrarían hasta
+         hacer scroll. El H1 empieza sobre las fotos (split__over) y acaba en la franja -->
     <div class="split__strip">
+      <h1 id="hero-title" class="split__title" data-reveal-group>
+        <span class="split__over">
+          <span class="split__display" data-reveal="lines" data-delay="0.35">Glossy Skin</span>
+          <span class="split__italic" data-reveal="lines" data-delay="0.5">Every Day</span>
+        </span>
+        <span class="eyebrow">Cosmética glossy · maquillaje y cuidado de la piel</span>
+      </h1>
       <p class="split__intro">
         Descubre la magia de nuestra línea de maquillaje y rutina de cuidado de la piel,
         pensada para realzar tu brillo natural.
@@ -99,11 +102,12 @@ import GlossyImage from './GlossyImage.astro';
     let ticking = false;
     const update = () => {
       ticking = false;
-      const vh = window.innerHeight;
+      const top = parseFloat(getComputedStyle(panels[0]).top) || 0; // alto de la cabecera
+      const room = window.innerHeight - top;
       panels.forEach((panel, i) => {
         const next = panels[i + 1];
         if (!next) return;
-        const covered = 1 - next.getBoundingClientRect().top / vh; // 0 = sin tapar, 1 = tapado
+        const covered = 1 - (next.getBoundingClientRect().top - top) / room; // 0 = sin tapar, 1 = tapado
         panel.style.setProperty('--sink', String(Math.min(1, Math.max(0, covered))));
       });
     };
@@ -120,12 +124,13 @@ import GlossyImage from './GlossyImage.astro';
   /* =========================================================
      PILA DE PANELES
      ========================================================= */
-  .stack { position: relative; }
+  /* Deja sitio a la cabecera fija: los paneles empiezan y se pegan justo debajo */
+  .stack { position: relative; margin-top: var(--header-h); }
   .panel {
     position: sticky;
-    top: 0;
-    height: 100svh;
-    min-height: 34rem;
+    top: var(--header-h);
+    height: calc(100svh - var(--header-h));
+    min-height: calc(34rem - var(--header-h));
     overflow: hidden;
     color: #fff;
     isolation: isolate;
@@ -138,7 +143,7 @@ import GlossyImage from './GlossyImage.astro';
   }
   /* Sin superposición con "reducir movimiento" */
   @media (prefers-reduced-motion: reduce) {
-    .panel { position: relative; }
+    .panel { position: relative; top: 0; }
   }
 
   /* ---- Etiquetas en píldora (firma del Figma) ---- */
@@ -163,14 +168,13 @@ import GlossyImage from './GlossyImage.astro';
   .panel--split {
     display: grid;
     grid-template-columns: 1fr 1fr;
-    /* Fotos arriba (lo que quede) y franja del párrafo abajo (lo que ocupe): suman una pantalla */
+    /* Fotos arriba (lo que quede) y franja de texto abajo (lo que ocupe): llenan el panel */
     grid-template-rows: minmax(0, 1fr) auto;
     /* Claro: es lo que se ve antes de que las fotos se destapen */
     background: var(--glossy-frost);
   }
   .split__photo { position: relative; }
   .split__photo :global(.gimg) { position: absolute; inset: 0; }
-  /* Celdas fijas: el titular comparte fila con las fotos */
   .split__photo--a { grid-area: 1 / 1; }
   .split__photo--b { grid-area: 1 / 2; }
   .pill--a { left: 22%; top: 44%; }
@@ -178,31 +182,31 @@ import GlossyImage from './GlossyImage.astro';
 
   /* Fotos sin ningún velo encima (9 dic): el titular blanco lleva solo una sombra
      propia, pegada a las letras, para leerse sobre la piel */
-  .split__text { text-shadow: 0 1px 2px rgba(12, 8, 14, 0.55), 0 0 14px rgba(12, 8, 14, 0.45), 0 2px 30px rgba(12, 8, 14, 0.4); }
-  .split__text .eyebrow { font-weight: 400; }
-  .split__text {
-    /* Misma celda que las fotos, a lo ancho de las dos y apoyado en su borde inferior */
-    grid-area: 1 / 1 / 2 / -1;
-    place-self: end center;
-    z-index: 4;
-    margin-bottom: clamp(1.25rem, 4vh, 3rem);
-    width: min(100% - 2 * var(--space-5), 34rem);
-    text-align: center;
-  }
-  .split__title {
+  /* Se apoya en el borde de arriba de la franja (bottom: 100%), a lo ancho de las dos fotos */
+  .split__over {
+    position: absolute;
+    left: 50%;
+    bottom: 100%;
+    transform: translateX(-50%);
     display: flex;
     flex-direction: column;
     align-items: center;
-    margin: 0;
-    font-weight: 400;
+    width: min(100% - 2 * var(--space-5), 34rem);
+    margin-bottom: clamp(1.25rem, 4vh, 3rem);
+    color: #fff;
+    text-shadow: 0 1px 2px rgba(12, 8, 14, 0.55), 0 0 14px rgba(12, 8, 14, 0.45), 0 2px 30px rgba(12, 8, 14, 0.4);
   }
+  .split__title { margin: 0; font-weight: 400; }
   .eyebrow {
-    margin-bottom: var(--space-3);
+    display: block;
+    margin-bottom: var(--space-2);
     font-family: var(--font-body);
     font-size: var(--text-xs);
-    font-weight: var(--weight-light);
+    font-weight: 400;
+    line-height: var(--leading-snug);
     letter-spacing: 0.12em;
     text-transform: uppercase;
+    text-wrap: balance;
   }
   .split__display {
     font-family: var(--font-display);
@@ -219,6 +223,8 @@ import GlossyImage from './GlossyImage.astro';
     line-height: 1.1;
   }
   .split__strip {
+    position: relative;
+    z-index: 4;
     grid-column: 1 / -1;
     padding: var(--space-4) var(--space-5) var(--space-5);
     background: var(--color-surface);
@@ -247,7 +253,7 @@ import GlossyImage from './GlossyImage.astro';
     position: relative;
     display: grid;
     align-content: center;
-    padding: 6rem var(--space-5) var(--space-6);
+    padding: 1.5rem var(--space-5) var(--space-6);
   }
   .explore__bubbles :global(.explore__bg) { position: absolute; inset: 0; z-index: -1; }
   /* Las burbujas son claras: el titular va en violeta, sin velo sobre la foto */
@@ -336,14 +342,14 @@ import GlossyImage from './GlossyImage.astro';
       grid-template-rows: none;
       grid-template-columns: 1fr 1fr;
     }
-    .explore__bubbles { padding: 6rem var(--space-7) var(--space-7) clamp(3rem, 7vw, 7rem); }
+    .explore__bubbles { padding: 1.5rem var(--space-7) var(--space-7) clamp(3rem, 7vw, 7rem); }
     .explore__inset {
       right: -4.5rem;
       top: 22%;
       bottom: auto;
       width: clamp(8rem, 13vw, 12rem);
     }
-    /* Abajo, hueco para la barra escarchada fija (Footer.astro, 3.8rem): no tapa el párrafo */
+    /* Abajo, hueco para la barra escarchada fija (Footer.astro, 3.8rem): no tapa el texto */
     .split__strip { padding: var(--space-5) var(--space-7) calc(3.8rem + var(--space-5)); }
     .split__intro { max-width: 60ch; font-size: var(--text-lg); }
   }
